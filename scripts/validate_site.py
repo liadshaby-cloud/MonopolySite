@@ -37,6 +37,8 @@ class SiteMarkup(HTMLParser):
         self.inline_styles = []
         # שמירת ערך המשמש לשלבי העיבוד הבאים.
         self.labels = []
+        self.headings = []
+        self.images_without_alt = []
         self.markup = (PROJECT_ROOT / 'index.html').read_text()
         # ביצוע שלב באימות או בבניית התוצר.
         self.feed(self.markup)
@@ -45,6 +47,10 @@ class SiteMarkup(HTMLParser):
     def handle_starttag(self, tag, attributes):
         # שמירת ערך המשמש לשלבי העיבוד הבאים.
         values = dict(attributes)
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            self.headings.append(tag)
+        if tag == "img" and "alt" not in values:
+            self.images_without_alt.append(values.get("src", "unknown"))
         if 'id' in values:
             self.identifiers.append(values['id'])
         if tag == 'style' or 'style' in values:
@@ -62,6 +68,9 @@ def validate():
     """Fail before delivery if a resource, manifest, or SCORM scenario is broken."""
     # שמירת ערך המשמש לשלבי העיבוד הבאים.
     markup = SiteMarkup()
+    assert not markup.images_without_alt, 'Image without alt attribute'
+    assert markup.headings.count('h1') == 1, 'One main heading required'
+    assert all(heading in ('h1', 'h2') for heading in markup.headings), 'Unexpected heading level'
     assert not [name for name, count in Counter(markup.identifiers).items() if count > 1], 'Duplicate HTML IDs'
     assert not markup.inline_styles, 'Inline CSS in HTML'
     linked_code = [path for path in markup.resources if path.startswith(('css/', 'js/'))]
@@ -99,11 +108,14 @@ def validate():
         from javascript_runtime import JavaScript
         # שמירת ערך המשמש לשלבי העיבוד הבאים.
         runtime = JavaScript()
-        for filename in ['js/main.js', 'js/mobile.js', 'js/scorm-init.js']:
+        for filename in ['js/main.js', 'js/mobile.js', 'js/scorm-init.js', 'js/accessibility.js']:
             runtime.evaluate('new Function(' + json.dumps((PROJECT_ROOT / filename).read_text()) + ');')
+        print(runtime.evaluate('const ACCESSIBILITY_SOURCE=' + json.dumps((PROJECT_ROOT / 'js/accessibility.js').read_text()) + ';\n' + (PROJECT_ROOT / 'tests/accessibility.test.js').read_text()))
         print(runtime.evaluate('const SCORM_SOURCE=' + json.dumps(source) + ';\n' + regression_tests))
     # בחירת הפעולה לפי התנאי הנוכחי.
     else:
+        keyboard_program = 'const ACCESSIBILITY_SOURCE=' + json.dumps((PROJECT_ROOT / 'js/accessibility.js').read_text()) + ';\n' + (PROJECT_ROOT / 'tests/accessibility.test.js').read_text()
+        subprocess.run(['node', '-e', keyboard_program], check=True)
         program = 'const SCORM_SOURCE=' + json.dumps(source) + ';\n' + regression_tests
         subprocess.run(['node', '-e', program], check=True)
     print(f'PASS: HTML IDs, ARIA label targets, external CSS, resource links, {len(package_files)} SCORM resources, lifecycle cases.')

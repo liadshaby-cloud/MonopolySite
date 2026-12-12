@@ -25,6 +25,7 @@
       <file href="js/scorm-init.js" />
       <file href="js/main.js" />
       <file href="js/mobile.js" />
+      <file href="js/accessibility.js" />
       <file href="assets/images/games/checkers-upload.png" />
       <file href="assets/images/games/coop-magic-maze.png" />
       <file href="assets/images/games/coop-minecraft-cover.jpg" />
@@ -49,11 +50,11 @@
       <file href="assets/images/games/דומינו_מעודכן.png" />
       <file href="assets/images/games/שםקוד_עדכני.png" />
       <file href="assets/images/games/שרלוקהולמס_מעודכן.png" />
-      <file href="assets/images/icons/glossary-question.png" />
+      <file href="assets/images/icons/glossary-question-new.png" />
       <file href="assets/images/icons/kubiya-cube.png" />
-      <file href="assets/images/icons/light-bulb.png" />
-      <file href="assets/images/icons/lucky-chest-smooth.png" />
-      <file href="assets/images/icons/treasure-chest.png" />
+      <file href="assets/images/icons/idea-bulb.png" />
+      <file href="assets/images/icons/closed-lucky-chest-new.png" />
+      <file href="assets/images/icons/game-chest-open.png" />
     </resource>
   </resources>
 </manifest>

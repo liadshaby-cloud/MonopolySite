@@ -1533,7 +1533,7 @@ input:focus-visible,
     /* הגדרת מאפיין העיצוב height. */
     height: 3.65rem;
     /* הגדרת מאפיין העיצוב filter. */
-    filter: url("#glossary-image-cutout");
+    filter: none;
 /* סיום קבוצת כללי העיצוב. */
 }
 

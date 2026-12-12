@@ -18,7 +18,7 @@ SCORM_NAMESPACE = 'http://www.adlnet.org/xsd/adlcp_rootv1p2'
 SOURCE_FILES = ['index.html', 'css/bootstrap.rtl.min.css', 'css/style.css',
                 'css/tabletop.css', 'css/mobile.css', 'css/shelf-fronts.css',
                 'js/bootstrap.bundle.min.js', 'js/SCORM_API_wrapper.js',
-                'js/scorm-init.js', 'js/main.js', 'js/mobile.js']
+                'js/scorm-init.js', 'js/main.js', 'js/mobile.js', 'js/accessibility.js']
 
 # הגדרת פעולת עזר לבנייה או לבדיקת תקינות.
 def build_package():

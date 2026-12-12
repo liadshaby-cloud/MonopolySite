@@ -310,7 +310,7 @@
 }
 
 /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
-.game-value-card h3 {
+.game-value-card .content-heading {
     /* הגדרת מאפיין העיצוב margin. */
     margin: 0 0 1rem;
     /* הגדרת מאפיין העיצוב font-size. */
@@ -564,7 +564,7 @@ main :is(.form-control, .input-group-text) {
 /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
 .section-title + p,
 /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
-.simulation-stage-card > h3 {
+.simulation-stage-card > .content-heading {
     /* הגדרת מאפיין העיצוב text-align. */
     text-align: center;
 /* סיום קבוצת כללי העיצוב. */
@@ -3939,4 +3939,62 @@ textarea:focus-visible {
     /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
     .finder-chest-area .finder-game-category { grid-row: 3; justify-self: center; }
 /* סיום קבוצת כללי העיצוב. */
+}
+
+/* הצגת האיורים החדשים בשלמותם ללא חיתוך המותאם לאיור הקודם. */
+#findGameBtn .lucky-chest-art img {
+    /* מיקום התמונה בתוך מסגרת הכפתור. */
+    position: static;
+    /* התאמת התמונה לרוחב המסגרת. */
+    inline-size: 100%;
+    /* התאמת התמונה לגובה המסגרת. */
+    block-size: 100%;
+    /* שמירה על מלוא האיור והיחס המקורי. */
+    object-fit: contain;
+    /* ביטול ההזזה וההגדלה של האיור הקודם. */
+    transform: none;
+}
+/* גודל אחיד לסמל המילון החדש, ללא מסנן צבעים. */
+.floating-tools .floating-tool-glossary img {
+    /* רוחב התמונה כולל השוליים המקוריים שלה. */
+    width: 3.5rem;
+    /* גובה התמונה כולל השוליים המקוריים שלה. */
+    height: 3.5rem;
+    /* שמירת היחס המקורי של סימן השאלה. */
+    object-fit: contain;
+    /* שמירת צבעי האיור שהמשתמש סיפק. */
+    filter: none;
+}
+/* מדרגות טקסט אחידות לכותרות הסקשנים, לכותרות תוכן ולפסקאות. */
+.content-heading {
+    /* שימוש בפונט הכללי של האתר. */
+    font-family: inherit;
+    /* גודל אחיד לכותרת בתוך סקשן. */
+    font-size: calc(1.15rem * var(--unit-text-scale, 1));
+    /* הדגשה ברורה מבלי להוסיף דרגת כותרת סמנטית. */
+    font-weight: 700;
+    /* ריווח נוח בשורות מרובות. */
+    line-height: 1.4;
+}
+/* מצב מיקוד משותף לכל פקד מקלדת באתר. */
+:root :is(button, a, input, select, textarea, summary, [role="radio"], [role="tab"]):focus-visible {
+    /* קו חיצוני כהה שנראה גם על רקע בהיר וגם ליד כפתור צבעוני. */
+    outline: 3px solid #16445b;
+    /* רווח בין קו המיקוד לבין הפקד. */
+    outline-offset: 4px;
+    /* קו פנימי בהיר להפרדה מרקעים כהים. */
+    box-shadow: 0 0 0 2px #fffaf0;
+}
+/* תגובת ריחוף לכל הכפתורים הפעילים, בלי לשנות את גודלם. */
+@media (hover: hover) {
+    /* החלת משוב גם על כפתורים שאין להם כלל ריחוף ייעודי. */
+    button:not(:disabled):not([aria-disabled="true"]):hover {
+        /* הדגשת גבולות הפקד ללא פגיעה בניגודיות צבעי התוכן. */
+        box-shadow: 0 0 0 2px #191814;
+    }
+}
+/* צבעי טקסט ברורים בהודעות ובמידע משני. */
+.text-muted, .text-secondary-emphasis {
+    /* ניגודיות גבוהה על רקעי השמנת והפסטל באתר. */
+    color: #353126 !important;
 }

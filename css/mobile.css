@@ -36,7 +36,7 @@
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .game-value-card { flex:0 0 calc((100% - 12px)/2); min-width:0; padding:14px 10px!important; scroll-snap-align:start; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- .game-value-card h3 { font-size:16px!important; }
+ .game-value-card .content-heading { font-size:16px!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .game-value-card p { font-size:13px!important; line-height:1.55!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
@@ -112,7 +112,7 @@
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .sim-feedback-alert { display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding:10px!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- .sim-feedback-alert h4 { font-size:13px!important; margin:0!important; }
+ .sim-feedback-alert .content-heading { font-size:13px!important; margin:0!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .sim-feedback-alert p { font-size:12px!important; margin:0!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
@@ -680,7 +680,7 @@
  /* סיום קבוצת כללי העיצוב. */
  }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- .mobile-value-carousel .game-value-card h3 {  margin-bottom:12px; text-wrap:balance; }
+ .mobile-value-carousel .game-value-card .content-heading {  margin-bottom:12px; text-wrap:balance; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .mobile-value-carousel .game-value-card p {   text-wrap:pretty; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
@@ -791,15 +791,15 @@
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .section-intro p,.game-value-subtitle { font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; font-weight:400; max-inline-size:32ch; margin-inline:auto; text-wrap:pretty; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- #currentCategoryTitle,.finder-workspace-header h3 { font-size:calc(19px * var(--unit-text-scale,1)); font-weight:700; line-height:1.35; }
+ #currentCategoryTitle,.finder-workspace-header .content-heading { font-size:calc(19px * var(--unit-text-scale,1)); font-weight:700; line-height:1.35; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  #currentCategoryDescription { display:block; overflow:visible; font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; color:var(--text-secondary); }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- .mobile-value-carousel .game-value-card h3 { font-size:calc(19px * var(--unit-text-scale,1))!important; line-height:1.35; font-weight:700; }
+ .mobile-value-carousel .game-value-card .content-heading { font-size:calc(19px * var(--unit-text-scale,1))!important; line-height:1.35; font-weight:700; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .mobile-value-carousel .game-value-card p { font-size:calc(15px * var(--unit-text-scale,1))!important; line-height:1.65!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- .mobile-dialog :is(.box-inline-explanation h3,.finder-game-title) { font-size:calc(21px * var(--unit-text-scale,1)); line-height:1.35; margin-bottom:14px!important; }
+ .mobile-dialog :is(.box-inline-explanation .content-heading,.finder-game-title) { font-size:calc(21px * var(--unit-text-scale,1)); line-height:1.35; margin-bottom:14px!important; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .mobile-dialog .box-bullet-heading { font-size:calc(14px * var(--unit-text-scale,1)); font-weight:700; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
@@ -811,7 +811,7 @@
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  #simulationQuestionNumber { font-size:12px; font-weight:500!important; color:var(--text-secondary); }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
- #simulationScenario > h3,#simulationFinalHeading { font-size:calc(18px * var(--unit-text-scale,1)); line-height:1.4; }
+ #simulationScenario > .content-heading,#simulationFinalHeading { font-size:calc(18px * var(--unit-text-scale,1)); line-height:1.4; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  #participantFitScenario,.custom-check-card .form-check-label { font-size:calc(14px * var(--unit-text-scale,1)); line-height:1.6; }
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
@@ -819,4 +819,17 @@
  /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
  .finder-game-description { line-height:1.6; }
 /* סיום קבוצת כללי העיצוב. */
+}
+
+/* שמירה על גודל קריא של סימן השאלה החדש בסרגל המובייל. */
+@media (max-width:767.98px) {
+    /* התאמת מסגרת הקובץ בעל השוליים השקופים לכפתור המילון. */
+    .navbar-layout .floating-tools .floating-tool-glossary img {
+        /* רוחב מסגרת התמונה. */
+        width: 3.5rem;
+        /* גובה מסגרת התמונה. */
+        height: 3.5rem;
+        /* מניעת הקטנה אוטומטית של מסגרת האיור. */
+        max-width: none;
+    }
 }

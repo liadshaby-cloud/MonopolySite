@@ -1766,12 +1766,12 @@ function renderCategorySection(categoryKey) {
                 <button type="button" class="flip-card-trigger" aria-pressed="false"
                     aria-label="${game.name} – הצגת פרטי המשחק">
                     <div class="flip-card-face flip-card-front">
-                        <h4 class="flip-card-title">${title}</h4>
+                        <p class="content-heading flip-card-title">${title}</p>
                         ${renderShelfGameImage(game, true, categoryKey === "thinking" || categoryKey === "strategy")}
                         <span class="flip-hint"><i class="fi fi-rr-refresh" aria-hidden="true"></i> לחצו להפיכה</span>
                     </div>
                     <div class="flip-card-face flip-card-back ${meta.themeClass}" aria-hidden="true" id="details-${game.id}">
-                        <h4 class="flip-back-title">${title}</h4>
+                        <p class="content-heading flip-back-title">${title}</p>
                         <p class="flip-back-desc">${game.description}</p>
                         <dl class="flip-back-metrics">
                             <div><dt>משתתפים</dt><dd>${formatPlayerRange(game)}</dd></div>
@@ -1976,7 +1976,7 @@ function initSimulationSection() {
         // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
         document.getElementById("simulationResultTitle").textContent =
             // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
-            passed ? "עברת בהצלחה!" : "לא עברת. לך לכלא!";
+            passed ? "עברת בהצלחה!" : "לא הצלחת, נסה שוב";
         // הגדרת explanation לשימוש בתהליך הנוכחי.
         const explanation = [];
         // בחירת הפעולה לפי מצב הנתונים או הממשק.
@@ -2287,7 +2287,7 @@ function renderSimulationScenario(scenarioIdx) {
         // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
         cardButton.innerHTML = `
             <div class="sim-card-banner ${catMeta.bannerColorClass} w-100">
-                <h4 class="sim-card-title">${catalogGame.name}</h4>
+                <p class="content-heading sim-card-title">${catalogGame.name}</p>
                 ${catalogGame ? renderShelfGameImage(catalogGame, false, catalogGame.category === "thinking" || catalogGame.category === "strategy") : ""}
             </div>
             <ul class="sim-metrics-list">
@@ -2387,7 +2387,7 @@ function handleSimulationChoice(scenarioIdx, optionIdx) {
     feedbackBox.innerHTML = `
         <div class="sim-feedback-alert ${alertStateClass}">
             <p class="sim-copy-mobile mb-0">${chosenOption.isCorrect ? "נכון! המשחק מתאים ללקוח." : !roundFinished ? "נסו משחק אחר." : scenarioIdx === simulationScenarios.length - 1 ? "לא הפעם. המשיכו לשאלות הסיכום." : "לא הפעם. עברו ללקוח הבא."}</p>
-            <h4 class="sim-copy-desktop h5 fw-bold mb-1">${chosenOption.isCorrect ? "תשובה נכונה" : "תשובה שגויה"}</h4>
+            <p class="content-heading sim-copy-desktop h5 fw-bold mb-1">${chosenOption.isCorrect ? "תשובה נכונה" : "תשובה שגויה"}</p>
             <p class="sim-copy-desktop mb-0">${chosenOption.feedbackBody}</p>
             ${chosenOption.isCorrect ? "" : `<p class="sim-copy-desktop mt-2 mb-0">${!roundFinished ? "נשאר לכם ניסיון נוסף. בחרו משחק אחר." : scenarioIdx === simulationScenarios.length - 1 ? "שני הניסיונות הסתיימו. המשיכו לשאלות הסיכום." : "שני הניסיונות הסתיימו. המשיכו ללקוח הבא."}</p>`}
         </div>
@@ -2933,7 +2933,7 @@ function renderFinderGameCard(primary, fitExplanation = "", heading = "המשח�
                 <div class="game-svg-thumb">
                     ${renderGameImage(primary, "result-game-photo", primary.name)}
                 </div>
-                <h4 class="finder-game-title h4 fw-bold mb-1">${primary.name}</h4>
+                <p class="content-heading finder-game-title h4 fw-bold mb-1">${primary.name}</p>
                 <span class="finder-game-category badge bg-white text-dark border">${catMeta.title}</span>
             </div>
 
@@ -3009,7 +3009,7 @@ function showFinderStockQuestion(game) {
     panel.innerHTML = `
         <div class="mt-4">
             <fieldset class="form-section-box p-3 rounded-3 mb-3" aria-labelledby="finderReasonHeading">
-                <h3 id="finderReasonHeading" class="h5 fw-bold">5. מה גרם לכם להבין שזה המשחק המתאים ללקוח?</h3>
+                <p id="finderReasonHeading" class="content-heading h5 fw-bold">5. מה גרם לכם להבין שזה המשחק המתאים ללקוח?</p>
                 <p id="finderStockFitHelp" class="form-text">סמנו את כל התשובות הנכונות. אפשר לבחור יותר מתשובה אחת.</p>
                 ${finderStockOptions.map((option, index) => `
                     // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
