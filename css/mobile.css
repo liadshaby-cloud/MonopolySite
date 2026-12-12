@@ -866,7 +866,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         /* Use two internal columns while keeping the whole card clickable. */
         display: grid;
         /* Allocate enough width to both the game name and its data. */
-        grid-template-columns: minmax(90px, 0.9fr) minmax(0, 1.2fr);
+        grid-template-columns: minmax(84px, 0.85fr) minmax(0, 1.3fr);
         /* Align the two parts without forcing a fixed card height. */
         align-items: center;
         /* Add breathing room between the cover and the criteria. */
@@ -890,7 +890,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         /* Separate two-line titles without clipping letters. */
         line-height: 1.4 !important;
         /* Retain a balanced title band for the different game names. */
-        min-block-size: 2.8em !important;
+        min-block-size: 0 !important;
         /* Give the title its own inner spacing. */
         padding: 6px !important;
         /* Keep Hebrew words intact where possible. */
@@ -1213,3 +1213,6 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     html[data-large-text] .hero-layout {grid-template-columns:minmax(0,1fr)!important;}
     html[data-large-text] .hero-tabletop {grid-row:2;grid-column:1;max-width:240px;margin-inline:auto!important;}
 }
+
+/* צמצום הגובה של כרטיסי הבוחן בהתאם לגרסה המקומית. */
+@media(max-width:767.98px){.mobile-value-carousel .game-value-grid{gap:20px!important}.simulation-stage-card .sim-option-card{gap:8px!important;padding:8px!important}.simulation-stage-card .sim-metrics-list li{padding:3px 0!important}}
