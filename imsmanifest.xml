@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" identifier="KUBIYA_TRAINING" version="1.0.0">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="KUBIYA_ORGANIZATION">
+    <organization identifier="KUBIYA_ORGANIZATION">
+      <title>קובייה – אקדמיית המוכרים</title>
+      <item identifier="KUBIYA_LESSON" identifierref="KUBIYA_SCO">
+        <title>מתאימים משחק ללקוח</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="KUBIYA_SCO" type="webcontent" href="index.html" adlcp:scormtype="sco">
+      <file href="index.html" />
+      <file href="css/bootstrap.rtl.min.css" />
+      <file href="css/style.css" />
+      <file href="css/tabletop.css" />
+      <file href="css/mobile.css" />
+      <file href="css/shelf-fronts.css" />
+      <file href="js/bootstrap.bundle.min.js" />
+      <file href="js/SCORM_API_wrapper.js" />
+      <file href="js/scorm-init.js" />
+      <file href="js/main.js" />
+      <file href="js/mobile.js" />
+      <file href="assets/images/games/checkers-upload.png" />
+      <file href="assets/images/games/coop-magic-maze.png" />
+      <file href="assets/images/games/coop-minecraft-cover.jpg" />
+      <file href="assets/images/games/coop-mysterium-cover.jpg" />
+      <file href="assets/images/games/dinosaourescape_update.png" />
+      <file href="assets/images/games/hothowl_update.png" />
+      <file href="assets/images/games/jungle-upload.png" />
+      <file href="assets/images/games/monopoly-deal-box.jpg" />
+      <file href="assets/images/games/piccolo-upload.png" />
+      <file href="assets/images/games/rummikub-update.png" />
+      <file href="assets/images/games/speed-alias-front.png" />
+      <file href="assets/images/games/speed-dobble-toysrus.jpg" />
+      <file href="assets/images/games/speed-eretz-ir-toysrus.jpg" />
+      <file href="assets/images/games/speed-twister-toysrus.jpg" />
+      <file href="assets/images/games/strat-catan-toysrus.jpg" />
+      <file href="assets/images/games/strat-falafel-front.png" />
+      <file href="assets/images/games/strat-monopoly-toysrus.jpg" />
+      <file href="assets/images/games/strat-ticket.png" />
+      <file href="assets/images/games/taki-upload.png" />
+      <file href="assets/images/games/think-clue-toysrus.jpg" />
+      <file href="assets/images/games/think-hat-hatul-toysrus.jpg" />
+      <file href="assets/images/games/דומינו_מעודכן.png" />
+      <file href="assets/images/games/שםקוד_עדכני.png" />
+      <file href="assets/images/games/שרלוקהולמס_מעודכן.png" />
+      <file href="assets/images/icons/glossary-question.png" />
+      <file href="assets/images/icons/kubiya-cube.png" />
+      <file href="assets/images/icons/light-bulb.png" />
+      <file href="assets/images/icons/lucky-chest-smooth.png" />
+      <file href="assets/images/icons/treasure-chest.png" />
+    </resource>
+  </resources>
+</manifest>

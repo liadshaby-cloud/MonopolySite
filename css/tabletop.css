@@ -1,0 +1,3942 @@
+/* A color palette and card treatments inspired by classic tabletop games. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:root {
+    /* הגדרת מאפיין העיצוב --section-heading-size. */
+    --section-heading-size: clamp(2rem, calc(3.2vw * var(--unit-text-scale, 1)), 3rem);
+    /* הגדרת מאפיין העיצוב --intro-text-size. */
+    --intro-text-size: clamp(1.25rem, calc(1.65vw * var(--unit-text-scale, 1)), 1.6rem);
+    /* הגדרת מאפיין העיצוב --body-text-size. */
+    --body-text-size: clamp(1rem, calc(1.3vw * var(--unit-text-scale, 1)), 1.2rem);
+    /* הגדרת מאפיין העיצוב --detail-size. */
+    --detail-size: clamp(0.9rem, calc(1.08vw * var(--unit-text-scale, 1)), 1rem);
+
+    /* הגדרת מאפיין העיצוב --bg-main. */
+    --bg-main: #faf4e7;
+    /* הגדרת מאפיין העיצוב --bg-alt. */
+    --bg-alt: #faf4e7;
+    /* הגדרת מאפיין העיצוב --surface-white. */
+    --surface-white: #fffaf0;
+    /* הגדרת מאפיין העיצוב --border-subtle. */
+    --border-subtle: #d9d0bd;
+    /* הגדרת מאפיין העיצוב --border-strong. */
+    --border-strong: #83786a;
+    /* הגדרת מאפיין העיצוב --text-primary. */
+    --text-primary: #161511;
+    /* הגדרת מאפיין העיצוב --text-secondary. */
+    --text-secondary: #353126;
+    /* הגדרת מאפיין העיצוב --text-muted. */
+    --text-muted: #514a3e;
+    /* הגדרת מאפיין העיצוב --brand-primary. */
+    --brand-primary: #a5231a;
+    /* הגדרת מאפיין העיצוב --brand-primary-hover. */
+    --brand-primary-hover: #801c15;
+    /* הגדרת מאפיין העיצוב --brand-primary-soft. */
+    --brand-primary-soft: #ffe4df;
+    /* הגדרת מאפיין העיצוב --brand-accent-gold. */
+    --brand-accent-gold: var(--cat-speed-color);
+    /* הגדרת מאפיין העיצוב --board-mint. */
+    --board-mint: var(--cat-coop-bg);
+    /* הגדרת מאפיין העיצוב --board-ink. */
+    --board-ink: #191814;
+
+    /* הגדרת מאפיין העיצוב --cat-coop-color. */
+    --cat-coop-color: #0d7834;
+    /* הגדרת מאפיין העיצוב --cat-coop-bg. */
+    --cat-coop-bg: #d9f1e0;
+    /* הגדרת מאפיין העיצוב --cat-coop-border. */
+    --cat-coop-border: #a7cfb3;
+    /* הגדרת מאפיין העיצוב --cat-strategy-color. */
+    --cat-strategy-color: #ff3929;
+    /* הגדרת מאפיין העיצוב --cat-strategy-bg. */
+    --cat-strategy-bg: var(--brand-primary-soft);
+    /* הגדרת מאפיין העיצוב --cat-strategy-border. */
+    --cat-strategy-border: #e4aea1;
+    /* הגדרת מאפיין העיצוב --cat-speed-color. */
+    --cat-speed-color: #ff9f32;
+    /* הגדרת מאפיין העיצוב --cat-speed-bg. */
+    --cat-speed-bg: #ffead0;
+    /* הגדרת מאפיין העיצוב --cat-speed-border. */
+    --cat-speed-border: #dab78c;
+    /* הגדרת מאפיין העיצוב --cat-thinking-color. */
+    --cat-thinking-color: #40a9cf;
+    /* הגדרת מאפיין העיצוב --cat-thinking-bg. */
+    --cat-thinking-bg: #dff3fb;
+    /* הגדרת מאפיין העיצוב --cat-thinking-border. */
+    --cat-thinking-border: #a1c8d7;
+
+    /* הגדרת מאפיין העיצוב --shadow-soft. */
+    --shadow-soft: 0 2px 0 rgb(25 24 20 / 12%);
+    /* הגדרת מאפיין העיצוב --shadow-hover. */
+    --shadow-hover: 0 4px 0 rgb(25 24 20 / 16%);
+
+    /* הגדרת מאפיין העיצוב --bs-primary-rgb. */
+    --bs-primary-rgb: 165, 35, 26;
+    /* הגדרת מאפיין העיצוב --bs-secondary-rgb. */
+    --bs-secondary-rgb: 53, 49, 38;
+    /* הגדרת מאפיין העיצוב --bs-white-rgb. */
+    --bs-white-rgb: 255, 250, 240;
+    /* הגדרת מאפיין העיצוב --bs-light-rgb. */
+    --bs-light-rgb: 250, 244, 231;
+    /* הגדרת מאפיין העיצוב --bs-secondary-color. */
+    --bs-secondary-color: var(--text-muted);
+    /* הגדרת מאפיין העיצוב --bs-border-color. */
+    --bs-border-color: var(--border-subtle);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.custom-navbar {
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--bg-main);
+    /* הגדרת מאפיין העיצוב border-block-end. */
+    border-block-end: 3px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.4rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.custom-navbar .navbar-nav .nav-link,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.custom-navbar .navbar-brand {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.custom-navbar .navbar-nav .nav-link {
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid transparent;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.4rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (min-width: 992px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-nav {
+        /* הגדרת מאפיין העיצוב justify-content. */
+        justify-content: space-around;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.custom-navbar .navbar-nav .nav-link.active {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--cat-strategy-color);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#navbarContent {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.nav-pawn {
+    /* הגדרת מאפיין העיצוב top. */
+    top: 0;
+    /* הגדרת מאפיין העיצוב left. */
+    left: 0;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 0.95rem;
+    /* הגדרת מאפיין העיצוב block-size. */
+    block-size: 1.45rem;
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: translate(calc(var(--nav-pawn-x) + 0.95rem - 50%), calc(var(--nav-pawn-y) - 50%));
+    /* הגדרת מאפיין העיצוב filter. */
+    filter: drop-shadow(2px 2px 1px #19181455);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn.nav-pawn::before,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn.nav-pawn::after {
+    /* הגדרת מאפיין העיצוב border-width. */
+    border-width: 1px;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.nav-pawn {
+    /* הגדרת מאפיין העיצוב transform-origin. */
+    transform-origin: center bottom;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (min-width: 992px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #navbarContent {
+        /* הגדרת מאפיין העיצוב padding-block-start. */
+        padding-block-start: 1.5rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .nav-pawn {
+        /* הגדרת מאפיין העיצוב transform. */
+        transform: translate(calc(var(--nav-pawn-x) - 50%), calc(var(--nav-pawn-y) - 100%));
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 991.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-nav .nav-link {
+        /* הגדרת מאפיין העיצוב padding-inline-end. */
+        padding-inline-end: 2rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* Opening examples: visible, readable cards with no extra interaction. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-section {
+    /* הגדרת מאפיין העיצוב border-block-end. */
+    border-block-end: 1px solid var(--border-subtle);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-intro {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 76rem;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-heading {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.65rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-heading-bulb {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 0 0 auto;
+    /* הגדרת מאפיין העיצוב width. */
+    width: clamp(3.5rem, 6vw, 4.5rem);
+    /* הגדרת מאפיין העיצוב height. */
+    height: clamp(4rem, 7vw, 5.125rem);
+    /* הגדרת מאפיין העיצוב object-fit. */
+    object-fit: contain;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-intro > p {
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 0.75rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-intro .game-value-description {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-secondary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--body-text-size);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.7;
+    /* הגדרת מאפיין העיצוב text-wrap. */
+    text-wrap: pretty;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-grid {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: var(--grid-gap);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-card {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-direction. */
+    flex-direction: column;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1.15rem, 1.8vw, 1.8rem);
+    /* הגדרת מאפיין העיצוב background. */
+    background: #d8f3e4;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 1rem;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-card h3 {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 0 1rem;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.4;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-card-bulb {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(100%, 9rem);
+    /* הגדרת מאפיין העיצוב height. */
+    height: 10.25rem;
+    /* הגדרת מאפיין העיצוב object-fit. */
+    object-fit: contain;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 1.25rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-value-card p {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.75;
+    /* הגדרת מאפיין העיצוב text-wrap. */
+    text-wrap: pretty;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 1199.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .game-value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 575.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .game-value-grid { grid-template-columns: minmax(0, 1fr); }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-banner {
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--bg-main);
+    /* הגדרת מאפיין העיצוב border-block-end. */
+    border-block-end: 2px solid var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-layout {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: clamp(1.5rem, 4vw, 4rem);
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: clamp(3rem, 5.5vw, 5.5rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-copy {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+    /* הגדרת מאפיין העיצוב justify-items. */
+    justify-items: start;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: clamp(1.25rem, 2vw, 2rem);
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-title {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(2rem, calc(3.7vw * var(--unit-text-scale, 1)), 3.75rem);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.15;
+    /* הגדרת מאפיין העיצוב text-wrap. */
+    text-wrap: balance;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-title-line {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב isolation. */
+    isolation: isolate;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-title-line::after { content: none; }
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (min-width: 768px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .hero-title {
+        /* הגדרת מאפיין העיצוב inline-size. */
+        inline-size: 100%;
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: clamp(1.65rem, calc(3.3vw * var(--unit-text-scale, 1)), 3.5rem);
+        /* הגדרת מאפיין העיצוב white-space. */
+        white-space: nowrap;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-tabletop {
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 100%;
+    /* הגדרת מאפיין העיצוב justify-self. */
+    justify-self: center;
+    /* הגדרת מאפיין העיצוב pointer-events. */
+    pointer-events: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-property-cards {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 100%;
+    /* הגדרת מאפיין העיצוב height. */
+    height: auto;
+    /* הגדרת מאפיין העיצוב overflow. */
+    overflow: visible;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 767.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .hero-layout { grid-template-columns: minmax(0, 1fr); }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .hero-tabletop { max-inline-size: 30rem; }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-intro .hero-lead {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-secondary);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+main,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-intro .hero-lead,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-info,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.glossary-dialog,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-desc,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-metrics-list,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.takeaway-form-card legend,
+/* הגדרת מאפיין העיצוב main. */
+main :is(.form-control, .input-group-text) {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--body-text-size);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.customer-quote-text,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mission-prompt-box {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--intro-text-size);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.section-intro {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 76rem;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.section-intro > .section-title {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--section-heading-size);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.2;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-primary);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.section-intro > .section-title + p {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: none;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.125rem, calc(1.7vw * var(--unit-text-scale, 1)), 1.375rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 400;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.5;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-primary) !important;
+    /* הגדרת מאפיין העיצוב text-wrap. */
+    text-wrap: pretty;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.section-title + p,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card > h3 {
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-subtitle,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-metrics-list {
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-subtitle {
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: stretch;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-intro {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: none;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-intro .hero-subtitle {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.125rem, 1.8vw, 1.8rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 400;
+    /* הגדרת מאפיין העיצוב text-wrap. */
+    text-wrap: pretty;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-intro .hero-lead + .hero-lead {
+    /* הגדרת מאפיין העיצוב margin-block-start. */
+    margin-block-start: 1rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#scormLearnerGreeting {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 0.9rem;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-muted);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#scormConnectionNotice {
+    /* הגדרת מאפיין העיצוב margin-block. */
+    margin-block: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.75rem 1rem;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #d8c29a;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 0.875rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.custom-btn-primary {
+    /* הגדרת מאפיין העיצוב --bs-btn-color. */
+    --bs-btn-color: var(--surface-white);
+    /* הגדרת מאפיין העיצוב --bs-btn-hover-color. */
+    --bs-btn-hover-color: var(--surface-white);
+    /* הגדרת מאפיין העיצוב --bs-btn-hover-bg. */
+    --bs-btn-hover-bg: var(--brand-primary-hover);
+    /* הגדרת מאפיין העיצוב --bs-btn-hover-border-color. */
+    --bs-btn-hover-border-color: var(--brand-primary-hover);
+    /* הגדרת מאפיין העיצוב --bs-btn-active-color. */
+    --bs-btn-active-color: var(--surface-white);
+    /* הגדרת מאפיין העיצוב --bs-btn-active-bg. */
+    --bs-btn-active-bg: var(--brand-primary-hover);
+    /* הגדרת מאפיין העיצוב --bs-btn-active-border-color. */
+    --bs-btn-active-border-color: var(--brand-primary-hover);
+    /* הגדרת מאפיין העיצוב --bs-btn-focus-shadow-rgb. */
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+    /* הגדרת מאפיין העיצוב --bs-btn-disabled-color. */
+    --bs-btn-disabled-color: var(--text-secondary);
+    /* הגדרת מאפיין העיצוב --bs-btn-disabled-bg. */
+    --bs-btn-disabled-bg: var(--border-subtle);
+    /* הגדרת מאפיין העיצוב --bs-btn-disabled-border-color. */
+    --bs-btn-disabled-border-color: var(--border-strong);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-banner .custom-btn-primary {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.7em;
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 100%;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: #ffad39;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.65rem;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 4px 4px 0 var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.2rem, calc(1.9vw * var(--unit-text-scale, 1)), 1.75rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.25;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.65em 0.9em;
+    /* הגדרת מאפיין העיצוב margin-block-start. */
+    margin-block-start: 0.25rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-banner .custom-btn-primary:is(:hover, :focus-visible) {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--cat-speed-bg);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hero-cta-arrow {
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: none;
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: clamp(3.2rem, 6.5vw, 5.75rem);
+    /* הגדרת מאפיין העיצוב block-size. */
+    block-size: auto;
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: center;
+    /* הגדרת מאפיין העיצוב fill. */
+    fill: var(--cat-strategy-color);
+    /* הגדרת מאפיין העיצוב stroke. */
+    stroke: var(--board-ink);
+    /* הגדרת מאפיין העיצוב stroke-width. */
+    stroke-width: 3;
+    /* הגדרת מאפיין העיצוב stroke-linejoin. */
+    stroke-linejoin: round;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב z-index. */
+    z-index: 1;
+    /* הגדרת מאפיין העיצוב pointer-events. */
+    pointer-events: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn::before,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn::after {
+    /* הגדרת מאפיין העיצוב content. */
+    content: "";
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn::before {
+    /* הגדרת מאפיין העיצוב inset. */
+    inset: 28% 0 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: linear-gradient(94deg, #3d3b34 7%, #c9c6b9 32%, #fffdf2 46%, #79776d 69%, #302e29 92%);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 48% 48% 45% 45% / 88% 88% 18% 18%;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.board-pawn::after {
+    /* הגדרת מאפיין העיצוב inset. */
+    inset: 0 18% auto;
+    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    aspect-ratio: 1;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 50%;
+    /* הגדרת מאפיין העיצוב background. */
+    background: radial-gradient(circle at 37% 25%, #fffdf3, #c8c5bb 29%, #77756d 55%, #25241f 80%);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn[data-category="cooperative"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#categoryPanel[aria-labelledby="tab-coop"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-banner.banner-green,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-card-visual.theme-cooperative {
+    /* הגדרת מאפיין העיצוב --category-ink. */
+    --category-ink: var(--cat-coop-color);
+    /* הגדרת מאפיין העיצוב --category-paper. */
+    --category-paper: var(--cat-coop-bg);
+    /* הגדרת מאפיין העיצוב --category-title-color. */
+    --category-title-color: var(--surface-white);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn[data-category="strategy"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#categoryPanel[aria-labelledby="tab-strategy"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-banner.banner-purple,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-card-visual.theme-strategy {
+    /* הגדרת מאפיין העיצוב --category-ink. */
+    --category-ink: var(--cat-strategy-color);
+    /* הגדרת מאפיין העיצוב --category-paper. */
+    --category-paper: var(--cat-strategy-bg);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn[data-category="speed"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#categoryPanel[aria-labelledby="tab-speed"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-banner.banner-orange,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-card-visual.theme-speed {
+    /* הגדרת מאפיין העיצוב --category-ink. */
+    --category-ink: var(--cat-speed-color);
+    /* הגדרת מאפיין העיצוב --category-paper. */
+    --category-paper: var(--cat-speed-bg);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn[data-category="thinking"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#categoryPanel[aria-labelledby="tab-thinking"],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-banner.banner-blue,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-card-visual.theme-thinking {
+    /* הגדרת מאפיין העיצוב --category-ink. */
+    --category-ink: var(--cat-thinking-color);
+    /* הגדרת מאפיין העיצוב --category-paper. */
+    --category-paper: var(--cat-thinking-bg);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-face,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-option-card,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.matched-game-card {
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: var(--radius-sm);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: var(--shadow-soft);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#on-the-shelves {
+    /* הגדרת מאפיין העיצוב --shelf-card-radius. */
+    --shelf-card-radius: 0.9rem;
+    /* הגדרת מאפיין העיצוב --shelf-group-gap. */
+    --shelf-group-gap: clamp(2rem, 3.5vw, 3.75rem);
+    /* הגדרת מאפיין העיצוב --section-space. */
+    --section-space: clamp(4rem, 7vw, 7rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#on-the-shelves .section-intro {
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: var(--shelf-group-gap);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+
+
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tabs-wrapper {
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: clamp(0.8rem, 1.65vw, 1.65rem);
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: var(--shelf-group-gap);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-inline-header {
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: var(--shelf-group-gap);
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#currentCategoryTitle {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.25rem, calc(2vw * var(--unit-text-scale, 1)), 2rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: clamp(0.65rem, 1vw, 1rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#currentCategoryDescription {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-primary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.05rem, calc(1.6vw * var(--unit-text-scale, 1)), 1.65rem);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.7;
+    /* הגדרת מאפיין העיצוב white-space. */
+    white-space: pre-line;
+    /* הגדרת מאפיין העיצוב text-wrap. */
+    text-wrap: pretty;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn {
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: max(4.15rem, 44px);
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.65rem 0.4rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 3px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: var(--shelf-card-radius);
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn .tab-label {
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn .tab-icon,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn .tab-selection-label {
+    /* הגדרת מאפיין העיצוב display. */
+    display: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#tab-strategy {
+    /* הגדרת מאפיין העיצוב --category-ink. */
+    --category-ink: #d91f24;
+    /* הגדרת מאפיין העיצוב --category-title-color. */
+    --category-title-color: var(--surface-white);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#categoryPanel[aria-labelledby="tab-strategy"] :is(.flip-card-title, .flip-back-title) {
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: #d91f24;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--surface-white);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--category-ink);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn:hover {
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--category-paper);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn[aria-selected="true"] {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--category-title-color, var(--board-ink));
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--category-ink);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--category-ink);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: inset 0 0 0 2px var(--surface-white);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationOptionsRow {
+    /* הגדרת מאפיין העיצוב --grid-gap. */
+    --grid-gap: clamp(1rem, 1.4vw, 1.5rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-scene {
+    /* הגדרת מאפיין העיצוב container-type. */
+    container-type: inline-size;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-trigger {
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.55rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-face,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-face.flip-card-back {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.42rem;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.65rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1.5px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: inherit;
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: #fff;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 0.12rem 0.22rem rgb(25 24 20 / 14%);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* Size the card from its front and scroll longer details inside the back. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer .flip-card-back {
+    /* הגדרת מאפיין העיצוב contain. */
+    contain: size;
+    /* הגדרת מאפיין העיצוב overflow. */
+    overflow: auto;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer .flip-card-back > * {
+    /* הגדרת מאפיין העיצוב flex-shrink. */
+    flex-shrink: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.category-tab-btn:focus-visible {
+    /* הגדרת מאפיין העיצוב z-index. */
+    z-index: 2;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-front {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 1fr);
+    /* הגדרת מאפיין העיצוב grid-template-rows. */
+    grid-template-rows: auto 1fr auto;
+    /* הגדרת מאפיין העיצוב place-items. */
+    place-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.65rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.42rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-title,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-title {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב place-items. */
+    place-items: center;
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: stretch;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 3.5rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.3rem 0.4rem;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.25rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--category-ink);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--category-title-color, var(--board-ink));
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--body-text-size);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.2;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+    /* הגדרת מאפיין העיצוב overflow-wrap. */
+    overflow-wrap: anywhere;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-title {
+    /* הגדרת מאפיין העיצוב justify-self. */
+    justify-self: stretch;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(0.875rem, calc(7.2cqi * var(--unit-text-scale, 1)), 1.15rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-img-wrapper {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(100%, 78cqi, 12rem);
+    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    aspect-ratio: 1;
+    /* הגדרת מאפיין העיצוב height. */
+    height: auto;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer .flip-card-front {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(0.5rem, 0.65vw, 0.75rem);
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: clamp(0.9rem, 1.2vw, 1.5rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer .flip-card-title {
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: max(3.25em, clamp(3.5rem, 4.5vw, 5.25rem));
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.45rem;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1rem, calc(8.5cqi * var(--unit-text-scale, 1)), 1.75rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer .flip-card-img-wrapper,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .flip-card-img-wrapper {
+    /* הגדרת מאפיין העיצוב width. */
+    width: 94%;
+    /* הגדרת מאפיין העיצוב overflow. */
+    overflow: hidden;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.35rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#categoryPanel:is([aria-labelledby="tab-thinking"], [aria-labelledby="tab-strategy"]) img.flip-card-img,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card :is(.banner-blue, .banner-purple) img.flip-card-img {
+    /* הגדרת מאפיין העיצוב object-fit. */
+    object-fit: fill;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#gamesCardsContainer .flip-hint {
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.6rem 0.85rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-card-img {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב inset. */
+    inset: 0;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 100%;
+    /* הגדרת מאפיין העיצוב height. */
+    height: 100%;
+    /* הגדרת מאפיין העיצוב object-fit. */
+    object-fit: contain;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.shelf-front-source {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 230px;
+    /* הגדרת מאפיין העיצוב height. */
+    height: 230px;
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: none;
+    /* הגדרת מאפיין העיצוב object-fit. */
+    object-fit: fill;
+    /* הגדרת מאפיין העיצוב transform-origin. */
+    transform-origin: top left;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-hint {
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: center;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(0.8rem, calc(7.1cqi * var(--unit-text-scale, 1)), 1.3rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 500;
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.4rem 0.55rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-desc {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding-inline. */
+    padding-inline: 0.3rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-metrics {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0 0.3rem;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-metrics > div {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: 1fr auto;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.3rem;
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.3rem;
+    /* הגדרת מאפיין העיצוב border-block-start. */
+    border-block-start: 1px solid var(--border-subtle);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-metrics dt {
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 500;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.flip-back-metrics dd {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#box-secret {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--board-mint);
+    /* הגדרת מאפיין העיצוב border-block. */
+    border-block: 1px solid var(--border-strong);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-box-visual img {
+    /* הגדרת מאפיין העיצוב clip-path. */
+    clip-path: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-learning-layout {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב --box-column-gap. */
+    --box-column-gap: var(--section-content-gap);
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: start;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: var(--box-column-gap);
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: var(--site-width);
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-learning-layout .game-box-visual { width: min(100%, 740px); margin-inline: auto; container-type: inline-size; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-lens {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב left. */
+    left: 59.5%;
+    /* הגדרת מאפיין העיצוב bottom. */
+    bottom: 1%;
+    /* הגדרת מאפיין העיצוב width. */
+    width: max(48%, 8.25rem);
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: translateX(-50%);
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: clamp(0.15rem, 0.45vw, 0.35rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-lens button {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-rows. */
+    grid-template-rows: auto auto auto;
+    /* הגדרת מאפיין העיצוב justify-items. */
+    justify-items: center;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.25rem;
+    /* הגדרת מאפיין העיצוב min-width. */
+    min-width: 0;
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: 44px;
+    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    aspect-ratio: auto;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.4rem 0.2rem 0.5rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid #71ce42;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.55rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: white;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+    /* הגדרת מאפיין העיצוב cursor. */
+    cursor: pointer;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-lens button:is(:hover, [aria-expanded="true"]) { border-color: var(--cat-coop-color); }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-tile-icon { width: clamp(1.25rem, 7cqi, 2.5rem); height: clamp(1.25rem, 7cqi, 2.5rem); }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-tile-value { font-size: clamp(1rem, 7cqi, 2.25rem); line-height: 1.1; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-tile-label { font-size: clamp(0.65rem, 2.8cqi, 0.95rem); line-height: 1.3; white-space: nowrap; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-explanation-slot { display: grid; gap: 1rem; min-width: 0; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-explanation {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1.25rem, 3vw, 2rem);
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--border-strong);
+    /* הגדרת מאפיין העיצוב border-inline-start. */
+    border-inline-start: 5px solid var(--cat-coop-color);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--surface-white);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets { margin: 0; padding-inline-start: 1.25em; line-height: 1.8; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets li + li { margin-block-start: 0.5rem; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 1099.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .box-learning-layout { grid-template-columns: minmax(0, 1fr); }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-info {
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(34rem, calc(100% - 2rem));
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: var(--panel-space);
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--border-subtle);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: var(--radius-md);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--surface-white);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-primary);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.takeaway-form-card,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.takeaway-result-panel {
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--border-strong);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#client-simulation {
+    /* הגדרת מאפיין העיצוב --chance-orange. */
+    --chance-orange: #ff9d36;
+    /* הגדרת מאפיין העיצוב --chance-paper. */
+    --chance-paper: #ffdfba;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #ffead0;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-container {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: var(--site-width);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-progress {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב isolation. */
+    isolation: isolate;
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: space-around;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(100%, 32rem);
+    /* הגדרת מאפיין העיצוב height. */
+    height: 2rem;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 auto var(--section-content-gap);
+    /* הגדרת מאפיין העיצוב overflow. */
+    overflow: hidden;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 999px;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #fff1df;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-progress-fill {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב inset. */
+    inset: 0;
+    /* הגדרת מאפיין העיצוב z-index. */
+    z-index: -1;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #f7941d;
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: scaleX(0);
+    /* הגדרת מאפיין העיצוב transform-origin. */
+    transform-origin: right center;
+    /* הגדרת מאפיין העיצוב transition. */
+    transition: transform 320ms ease-out;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-progress-dot {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב place-items. */
+    place-items: center;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 1 1 0;
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: stretch;
+    /* הגדרת מאפיין העיצוב min-width. */
+    min-width: 0;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #713600;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 0.95rem;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 600;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1;
+    /* הגדרת מאפיין העיצוב border-inline-end. */
+    border-inline-end: 1px solid rgb(113 54 0 / 20%);
+    /* הגדרת מאפיין העיצוב transition. */
+    transition: color 450ms ease;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-progress-dot:last-child {
+    /* הגדרת מאפיין העיצוב border-inline-end. */
+    border-inline-end: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-progress-dot.is-complete {
+    /* הגדרת מאפיין העיצוב color. */
+    color: #482000;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-feedback-alert.feedback-correct {
+    /* הגדרת מאפיין העיצוב background. */
+    background: rgb(196 239 189 / 45%);
+    /* הגדרת מאפיין העיצוב border. */
+    border: 3px solid #27851d;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #174d12;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-option-card.selected-correct {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #27851d;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #f5fbf3;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 0 0 3px #27851d;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-feedback-alert.feedback-wrong {
+    /* הגדרת מאפיין העיצוב border. */
+    border: 3px solid #c62828;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-option-card.selected-wrong {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #c62828;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 0 0 3px #c62828;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (prefers-reduced-motion: reduce) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .simulation-progress-dot, .simulation-progress-fill { transition: none; }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card {
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 1rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--chance-paper);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-panel {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: clamp(17rem, 40vw, 29rem);
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: flex-start;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1.15rem, 4vw, 2.8rem) 0.35rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-panel[hidden] {
+    /* הגדרת מאפיין העיצוב display. */
+    display: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-card {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב justify-items. */
+    justify-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.6rem;
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(100%, 24rem);
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1.1rem, 4vw, 1.5rem) 1rem;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--chance-orange);
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0.32rem solid var(--surface-white);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 1.15rem;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 0 0 1px #b16119, -0.4rem 0.32rem #f1c889, 0.45rem 0.54rem #f8deb4,
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        0 0.75rem 1.1rem rgb(25 24 20 / 22%);
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: rotate(-3deg);
+    /* הגדרת מאפיין העיצוב transition. */
+    transition: transform 180ms ease;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-card::before {
+    /* הגדרת מאפיין העיצוב content. */
+    content: "";
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב inset. */
+    inset: 0.38rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--surface-white);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.52rem;
+    /* הגדרת מאפיין העיצוב pointer-events. */
+    pointer-events: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-card:hover,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-card:focus-visible {
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: rotate(0);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-title {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.35rem, 4vw, 2rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 900;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-mark {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.6rem;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--surface-white);
+    /* הגדרת מאפיין העיצוב -webkit-text-stroke. */
+    -webkit-text-stroke: 2px var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(3.5rem, 11vw, 6rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 900;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 0.95;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-mark::before,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-mark::after {
+    /* הגדרת מאפיין העיצוב content. */
+    content: "";
+    /* הגדרת מאפיין העיצוב width. */
+    width: clamp(1rem, 4vw, 2.3rem);
+    /* הגדרת מאפיין העיצוב height. */
+    height: 2.8rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background:
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        linear-gradient(28deg, transparent 44%, var(--board-ink) 48% 55%, transparent 59%) top right / 68% 33% no-repeat,
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        linear-gradient(var(--board-ink), var(--board-ink)) center right / 84% 3px no-repeat,
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        linear-gradient(-28deg, transparent 44%, var(--board-ink) 48% 55%, transparent 59%) bottom right / 68% 33% no-repeat;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-mark::before {
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: scaleX(-1);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-action,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-action-button {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.45rem 0.8rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.65rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--chance-paper);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-reveal-action span {
+    /* הגדרת מאפיין העיצוב margin-inline-start. */
+    margin-inline-start: 0.4rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .customer-label {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 400;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-customer-request {
+    /* הגדרת מאפיין העיצוב --speech-paper. */
+    --speech-paper: #ffffff;
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב isolation. */
+    isolation: isolate;
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 48rem;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 auto var(--section-content-gap);
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(0.9rem, 2.6vw, 1.35rem) clamp(1.1rem, 3vw, 1.8rem);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: clamp(1.4rem, 4vw, 2.15rem);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--speech-paper);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .customer-quote-text {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.4rem 0 0;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 400;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-customer-request::after {
+    /* הגדרת מאפיין העיצוב content. */
+    content: "";
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב z-index. */
+    z-index: -1;
+    /* הגדרת מאפיין העיצוב right. */
+    right: 0.85rem;
+    /* הגדרת מאפיין העיצוב bottom. */
+    bottom: -0.65rem;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 1.65rem;
+    /* הגדרת מאפיין העיצוב height. */
+    height: 1.42rem;
+    /* הגדרת מאפיין העיצוב clip-path. */
+    clip-path: polygon(0 0, 72% 0, 100% 100%, 67% 86%, 40% 64%);
+    /* הגדרת מאפיין העיצוב background. */
+    background: inherit;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-option-card {
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.7rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.38rem;
+    /* הגדרת מאפיין העיצוב overflow. */
+    overflow: hidden;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-card-banner {
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 1;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-card-title {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב place-items. */
+    place-items: center;
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: stretch;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 3rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.35rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.36rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--category-ink);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--category-title-color, var(--board-ink));
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.2;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-option-card {
+    /* הגדרת מאפיין העיצוב container-type. */
+    container-type: inline-size;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 100%;
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: 0;
+    /* הגדרת מאפיין העיצוב border-width. */
+    border-width: 1.5px;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.55rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(0.5rem, 0.65vw, 0.75rem);
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.65rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .flip-card-img-wrapper {
+    /* הגדרת מאפיין העיצוב width. */
+    width: 94%;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0.65rem auto 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-card-title {
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 3.25em;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1rem, calc(8.5cqi * var(--unit-text-scale, 1)), 1.75rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-card-banner {
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 0 0 auto;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-metrics-list {
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: stretch;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: 0.25rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: calc(0.875rem * var(--unit-text-scale, 1));
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-metrics-list li {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: baseline;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: space-between;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem;
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.32rem;
+    /* הגדרת מאפיין העיצוב border-block-start. */
+    border-block-start: 1px solid var(--border-subtle);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-stage-card .sim-metrics-list bdi {
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 800;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-answer-grid {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 1fr);
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 1.25rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-options-grid {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 1.25rem;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: stretch;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-options-grid > .col {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-answer-grid > #simulationFeedbackBox {
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-answer-grid > #simulationFeedbackBox:empty { display: none; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 699.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .simulation-options-grid {
+        /* הגדרת מאפיין העיצוב grid-template-columns. */
+        grid-template-columns: minmax(0, 18rem);
+        /* הגדרת מאפיין העיצוב justify-content. */
+        justify-content: center;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-actions {
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-action-button {
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: 44px;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--chance-orange);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 2px var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-action-button:hover {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב background. */
+    background: #ffc171;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-action-button span {
+    /* הגדרת מאפיין העיצוב margin-inline-start. */
+    margin-inline-start: 0.45rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-action-button i {
+    /* הגדרת מאפיין העיצוב margin-inline-end. */
+    margin-inline-end: 0.35rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (prefers-reduced-motion: reduce) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .simulation-reveal-card,
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #simulationNext {
+        /* הגדרת מאפיין העיצוב transition. */
+        transition: none;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-card-banner,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-card-visual {
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: inset 0 0.4rem var(--category-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: var(--radius-sm);
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: var(--category-paper);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.game-card-visual {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.75rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.customer-quote-text,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mission-prompt-box {
+    /* הגדרת מאפיין העיצוב border-inline-start-color. */
+    border-inline-start-color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.floating-tool {
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 3px 12px rgb(24 55 44 / 23%);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.floating-tool-glossary {
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-info::backdrop,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.accessibility-dialog::backdrop,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.glossary-dialog::backdrop {
+    /* הגדרת מאפיין העיצוב background. */
+    background: rgb(24 55 44 / 55%);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.site-footer {
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 2rem calc(1.5rem + var(--floating-tools-space));
+    /* הגדרת מאפיין העיצוב border-block-start. */
+    border-block-start: 2px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--cat-speed-bg);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.site-footer .footer-links {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-wrap. */
+    flex-wrap: wrap;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem;
+    /* הגדרת מאפיין העיצוב margin-block. */
+    margin-block: 1.25rem !important;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב list-style. */
+    list-style: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.site-footer .footer-links .list-inline-item { margin: 0; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.site-footer .footer-links a {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-block;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.45rem 0.8rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--border-strong);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.4rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--surface-white);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink) !important;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 500;
+    /* הגדרת מאפיין העיצוב text-decoration. */
+    text-decoration: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.site-footer .footer-links a:is(:hover, :focus-visible) {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--cat-speed-color);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink) !important;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב text-decoration. */
+    text-decoration: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.site-footer p.text-muted {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 52rem;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-secondary) !important;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center !important;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.8;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* One consistent treatment for all finder questions. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .form-section-box {
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1rem, 2.5vw, 1.5rem) !important;
+    /* הגדרת מאפיין העיצוב margin-block. */
+    margin-block: 0 clamp(1.5rem, 2.5vw, 2rem) !important;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--border-subtle);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem !important;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--bg-main);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-choice-grid {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-choice-grid .radio-pill-label {
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: 100%;
+    /* הגדרת מאפיין העיצוב height. */
+    height: 100%;
+    /* הגדרת מאפיין העיצוב overflow-wrap. */
+    overflow-wrap: anywhere;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .form-section-box > :is(legend, .form-label) {
+    /* הגדרת מאפיין העיצוב float. */
+    float: none;
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 100%;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 0 0.75rem !important;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-primary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--body-text-size);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700 !important;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.6;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .form-section-box .form-text {
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-muted);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.6;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) :is(.form-control, .radio-pill-label, .custom-check-card) {
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.5rem;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--border-subtle);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .form-control {
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: 2.75rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #fff;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) textarea.form-control { resize: vertical; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .custom-check-card {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.75rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .custom-check-card:has(input:checked) {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--brand-primary);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--brand-primary-soft);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#takeawayForm, #simulationFinalQuestions) .form-section-box:has(.question-error:not([hidden])) {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--state-danger-color);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationFinalQuestions #participantFitQuestion {
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid var(--brand-primary);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.required-question-header {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: baseline;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: space-between;
+    /* הגדרת מאפיין העיצוב flex-wrap. */
+    flex-wrap: wrap;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem 1rem;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 0.75rem;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: start;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.required-question-title {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-primary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--body-text-size);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.6;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.required-question-badge {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.25rem 0.65rem;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.4rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--brand-primary-soft);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--brand-primary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 600;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.required-question-notice {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 0 1rem;
+    /* הגדרת מאפיין העיצוב padding-block-end. */
+    padding-block-end: 1rem;
+    /* הגדרת מאפיין העיצוב border-block-end. */
+    border-block-end: 1px solid var(--border-subtle);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-secondary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.7;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-scoring-notice {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 1rem 1.25rem;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 1.25rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid #bf5e15;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #fffaf0;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.7;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-result-card {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב justify-items. */
+    justify-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.75rem;
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(100%, 24rem);
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 1.5rem auto;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 1.5rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0.32rem solid white;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 1.15rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--chance-orange);
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 0 0 1px #b16119, -0.4rem 0.32rem #f1c889, 0.45rem 0.54rem #f8deb4;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-result-card[hidden] { display: none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-result-score { font-size: clamp(2rem, 6vw, 3rem); }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultPanel:has(#simulationResultFeedback.feedback-wrong) .simulation-result-card[aria-expanded="true"] {
+    /* הגדרת מאפיין העיצוב background-image. */
+    background-image:
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        linear-gradient(rgb(65 33 13 / 32%), rgb(65 33 13 / 32%)),
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        linear-gradient(rgb(65 33 13 / 32%), rgb(65 33 13 / 32%)),
+        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        repeating-linear-gradient(90deg, transparent 0 1.4rem, rgb(65 33 13 / 22%) 1.4rem 1.75rem);
+    /* הגדרת מאפיין העיצוב background-size. */
+    background-size: 100% 0.22rem, 100% 0.22rem, 100% 100%;
+    /* הגדרת מאפיין העיצוב background-position. */
+    background-position: center 0.65rem, center calc(100% - 0.65rem), center;
+    /* הגדרת מאפיין העיצוב background-repeat. */
+    background-repeat: no-repeat;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultFeedback {
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultTitle {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultExplanation {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0.25rem auto 1rem;
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: 38rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultFeedback.feedback-correct {
+    /* הגדרת מאפיין העיצוב color. */
+    color: #174d12;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultFeedback.feedback-wrong {
+    /* הגדרת מאפיין העיצוב color. */
+    color: #7f1d1d;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultDetails {
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-progress-summary {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.1;
+    /* הגדרת מאפיין העיצוב padding-inline. */
+    padding-inline: 0.15rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.simulation-instructions {
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: 52rem;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 auto 1.25rem;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.7;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultScore[hidden],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultMark[hidden],
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#simulationResultPrompt[hidden] { display: none; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.context-glossary {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-wrap. */
+    flex-wrap: wrap;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem;
+    /* הגדרת מאפיין העיצוב margin-block. */
+    margin-block: 1rem 1.5rem;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.5;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.context-glossary-label {
+    /* הגדרת מאפיין העיצוב margin-inline-end. */
+    margin-inline-end: 0.35rem;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--text-secondary);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.glossary-term {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: 2.75rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.4rem 0.75rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid var(--border-strong);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.45rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--surface-white);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב font. */
+    font: inherit;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+    /* הגדרת מאפיין העיצוב text-decoration. */
+    text-decoration: none;
+    /* הגדרת מאפיין העיצוב cursor. */
+    cursor: pointer;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.glossary-term:hover {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--cat-speed-bg);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 575.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .context-glossary-label { flex-basis: 100%; margin: 0; text-align: center; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* הגדרת מאפיין העיצוב textarea. */
+textarea:focus-visible {
+    /* הגדרת מאפיין העיצוב outline. */
+    outline: 3px solid var(--brand-primary);
+    /* הגדרת מאפיין העיצוב outline-offset. */
+    outline-offset: 2px;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.hotspot-info, .accessibility-dialog, .glossary-dialog {
+    /* הגדרת מאפיין העיצוב padding-block-start. */
+    padding-block-start: 3.5rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.dialog-close {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב inset-block-start. */
+    inset-block-start: 0.5rem;
+    /* הגדרת מאפיין העיצוב inset-inline-end. */
+    inset-inline-end: 0.5rem;
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב place-items. */
+    place-items: center;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 2.75rem;
+    /* הגדרת מאפיין העיצוב height. */
+    height: 2.75rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid transparent;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.4rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 1.75rem;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1;
+    /* הגדרת מאפיין העיצוב cursor. */
+    cursor: pointer;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.dialog-close:hover {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--border-subtle);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--cat-speed-bg);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.glossary-term > span { margin-inline-start: 0.5rem; font-weight: 700; }
+
+
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#box-secret > .site-container { max-width: var(--site-width); }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-explanation { padding: 1rem 1.15rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets { line-height: 1.65; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-bullet-heading {
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 0 0.25rem;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--body-text-size);
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.5;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets p { margin: 0; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets li + li { margin-block-start: 0.75rem; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets .box-bullet-heading,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets p {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-inline-bullets .box-bullet-heading { margin-inline-end: 0.35em; }
+
+/* Center the full-size box until its explanations are opened. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-learning-layout { container-type: inline-size; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-learning-layout .game-box-visual {
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: translateX(calc(-27.5cqi - var(--box-column-gap) * 0.225));
+    /* הגדרת מאפיין העיצוב transition. */
+    transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-learning-layout.has-open-explanation .game-box-visual { transform: translateX(0); }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.box-explanation-slot {
+    /* הגדרת מאפיין העיצוב opacity. */
+    opacity: 0;
+    /* הגדרת מאפיין העיצוב visibility. */
+    visibility: hidden;
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: translateY(0.5rem);
+    /* הגדרת מאפיין העיצוב transition. */
+    transition: opacity 400ms ease, transform 500ms ease, visibility 400ms;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.has-open-explanation .box-explanation-slot {
+    /* הגדרת מאפיין העיצוב opacity. */
+    opacity: 1;
+    /* הגדרת מאפיין העיצוב visibility. */
+    visibility: visible;
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: translateY(0);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 1099.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .box-learning-layout .game-box-visual { transform: none; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .box-learning-layout:not(.has-open-explanation) .box-explanation-slot { display: none; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (prefers-reduced-motion: reduce) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .box-learning-layout .game-box-visual,
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .box-explanation-slot { transition: none; }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* Search feedback appears above the chest button, followed by the full result. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב isolation. */
+    isolation: isolate;
+    /* הגדרת מאפיין העיצוב margin-block-start. */
+    margin-block-start: 2.5rem;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+    /* הגדרת מאפיין העיצוב scroll-margin-block-start. */
+    scroll-margin-block-start: calc(var(--unit-nav-height, 72px) + 1rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-search-loading {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב inset-inline. */
+    inset-inline: 0;
+    /* הגדרת מאפיין העיצוב inset-block-end. */
+    inset-block-end: calc(100% + 0.5rem);
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-basis. */
+    flex-basis: 100%;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.6rem;
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-search-loading:has(.lucky-chest-status:empty) { display: none; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest-status {
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 1.6em;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: var(--detail-size);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest-status:empty { display: none; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest-stage {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-block;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 0 0 2rem;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 2rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest-art {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב z-index. */
+    z-index: 2;
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 2rem;
+    /* הגדרת מאפיין העיצוב block-size. */
+    block-size: 1.72rem;
+    /* הגדרת מאפיין העיצוב overflow. */
+    overflow: hidden;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב transform-origin. */
+    transform-origin: center bottom;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest-art img {
+    /* הגדרת מאפיין העיצוב position. */
+    position: absolute;
+    /* הגדרת מאפיין העיצוב inset-inline-start. */
+    inset-inline-start: auto;
+    /* הגדרת מאפיין העיצוב left. */
+    left: 50%;
+    /* הגדרת מאפיין העיצוב top. */
+    top: 50%;
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 3.57rem;
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: none;
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: none;
+    /* הגדרת מאפיין העיצוב block-size. */
+    block-size: auto;
+    /* הגדרת מאפיין העיצוב transform. */
+    transform: translate(-47%, -60%);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-actions {
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-actions > .btn {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 10rem;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 11.5rem;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: var(--control-height);
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.4rem 0.9rem;
+    /* הגדרת מאפיין העיצוב border-width. */
+    border-width: 2px;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.6rem;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 1rem;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.5;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#findGameBtn.lucky-search-button {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 0 0 auto;
+    /* הגדרת מאפיין העיצוב width. */
+    width: 11.5rem;
+    /* הגדרת מאפיין העיצוב height. */
+    height: 2.875rem;
+    /* הגדרת מאפיין העיצוב white-space. */
+    white-space: nowrap;
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: var(--control-height);
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.4rem 0.9rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #06b9dc;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid var(--board-ink);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.6rem;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 1rem;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#findGameBtn.lucky-search-button:is(:hover, :focus-visible) {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #00a8c9;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--board-ink);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#findGameBtn.lucky-search-button:disabled { opacity: 1; cursor: wait; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 575.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #takeawayForm .form-actions > .btn,
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #findGameBtn.lucky-search-button { width: 100%; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-search-spinner { display: none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.is-searching .lucky-search-spinner {
+    /* הגדרת מאפיין העיצוב display. */
+    display: inline-block;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 1rem;
+    /* הגדרת מאפיין העיצוב block-size. */
+    block-size: 1rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid currentColor;
+    /* הגדרת מאפיין העיצוב border-inline-end-color. */
+    border-inline-end-color: transparent;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 50%;
+    /* הגדרת מאפיין העיצוב animation. */
+    animation: lucky-search-spin 750ms linear infinite;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest.is-searching .lucky-chest-art { animation: lucky-chest-rock 600ms ease-in-out infinite; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.lucky-chest.is-open .lucky-chest-art { filter: drop-shadow(0 -6px 10px #06b9dc88); }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+@keyframes lucky-search-spin { to { transform: rotate(360deg); } }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+@keyframes lucky-chest-rock {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    0%, 100% { transform: rotate(-2deg); }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    50% { transform: rotate(2deg); }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (prefers-reduced-motion: reduce) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .lucky-chest.is-searching .lucky-chest-art, .is-searching .lucky-search-spinner { animation: none; }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+:is(#client-simulation, #takeaway) {
+    /* הגדרת מאפיין העיצוב --activity-width. */
+    --activity-width: 50rem;
+    /* הגדרת מאפיין העיצוב --activity-padding. */
+    --activity-padding: clamp(1rem, 2.5vw, 1.75rem);
+    /* הגדרת מאפיין העיצוב --activity-gap. */
+    --activity-gap: 1.25rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#client-simulation .simulation-stage-card,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm {
+    /* הגדרת מאפיין העיצוב width. */
+    width: 100%;
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: var(--activity-width);
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: var(--activity-padding);
+    /* הגדרת מאפיין העיצוב box-sizing. */
+    box-sizing: border-box;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#client-simulation .simulation-instructions,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#client-simulation .simulation-customer-request,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#client-simulation #simulationFinalQuestions,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#client-simulation #simulationResultPanel {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 100%;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm {
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב background. */
+    background: #8edfeb;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid #8edfeb;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-section-box {
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0 !important;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0 !important;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderNeedsFields {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 1fr);
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: var(--activity-gap);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderNeedsFields > :is([data-question="duration"], [data-question="category"]) {
+    /* הגדרת מאפיין העיצוב grid-column. */
+    grid-column: 1 / -1;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .finder-numeric-group,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm #finderNeedsFields > .form-section-box,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderStockQuestion .form-section-box {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-panel-bg, #ffffff99);
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid #ffffff40;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem !important;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1rem, 2vw, 1.25rem) !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-numeric-group {
+    /* הגדרת מאפיין העיצוב grid-column. */
+    grid-column: 1 / -1;
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 1fr);
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 1.5rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-section-box > .form-label {
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 1rem;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.5;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 0.85rem !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .finder-numeric-group .form-label { min-block-size: 1.5em; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .finder-choice-grid {
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.65rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .radio-pill-label {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 2.875rem;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 0.95rem;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.4;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.6rem 0.35rem;
+    /* הגדרת מאפיין העיצוב font-weight. */
+    font-weight: 700;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 2px solid #718997;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #303b43;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm > .border-bottom {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #ffffff70 !important;
+    /* הגדרת מאפיין העיצוב padding-block-end. */
+    padding-block-end: 1rem !important;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 1.25rem !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm #finderLuckyChest {
+    /* הגדרת מאפיין העיצוב margin-block. */
+    margin-block: 2.75rem 0 !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .question-error { font-size: 0.9rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderStockQuestion .form-check {
+    /* הגדרת מאפיין העיצוב padding-block. */
+    padding-block: 0.4rem;
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.6;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderStockQuestion { padding-block-start: 1.5rem; border-block-start: 1px solid #b6d2df; }
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 699.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #finderNeedsFields { grid-template-columns: 1fr; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-numeric-group { grid-template-columns: 1fr; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #takeawayForm .finder-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm :is(.form-control, .radio-pill-label) {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #fff;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #718997;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #243f4e;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .radio-pill-label:hover {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #e9f7fc;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #00748b;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .btn-check:checked + .radio-pill-label {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #00677f;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #00677f;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm #findGameBtn {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #00748b;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #00748b;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm #findGameBtn:is(:hover, :focus-visible) {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #005b70;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #005b70;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-control:focus,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .btn-check:focus-visible + .radio-pill-label {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #079fbe;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: 0 0 0 0.2rem #06b9dc26;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .btn-check:focus-visible + .radio-pill-label,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm #findGameBtn:focus-visible {
+    /* הגדרת מאפיין העיצוב outline. */
+    outline: 3px solid #00748b;
+    /* הגדרת מאפיין העיצוב outline-offset. */
+    outline-offset: 3px;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-check-input:checked {
+    /* הגדרת מאפיין העיצוב background-color. */
+    background-color: #007d98;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #007d98;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#submitFinderStockAnswer {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #007d98;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #007d98;
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm .form-section-box:has(.question-error:not([hidden])) {
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--state-danger-color);
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm :is(#inputAge, #inputPlayers) {
+    /* הגדרת מאפיין העיצוב width. */
+    width: 100%;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: right;
+    /* הגדרת מאפיין העיצוב field-sizing. */
+    field-sizing: fixed;
+    /* הגדרת מאפיין העיצוב max-width. */
+    max-width: 100%;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: 1rem;
+    /* הגדרת מאפיין העיצוב min-height. */
+    min-height: 2.875rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayForm :is(#inputAge, #inputPlayers)::placeholder {
+    /* הגדרת מאפיין העיצוב direction. */
+    direction: rtl;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: right;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace {
+    /* הגדרת מאפיין העיצוב --finder-panel-bg. */
+    --finder-panel-bg: rgb(255 255 255 / 60%);
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: start;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: clamp(1.5rem, 4vw, 4rem);
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: 70rem;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב background. */
+    background: rgb(92 220 233 / 65%);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 1rem;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1rem, 2.5vw, 2rem);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-form-column { display: contents; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace-header { margin: 0 !important; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #takeawayForm {
+    /* הגדרת מאפיין העיצוב max-inline-size. */
+    max-inline-size: none;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace .finder-numeric-group { gap: 1.25rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace .finder-numeric-group .form-label { display: block; min-block-size: 0; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace .finder-numeric-group .form-control { display: block; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-submit-area { display: flex; justify-content: center; margin-block-start: 1.5rem; }
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (min-width: 900px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace { row-gap: 1.25rem; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace-header { grid-column: 1; grid-row: 1; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace #takeawayForm { grid-column: 1; grid-row: 2; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace .finder-submit-area { grid-column: 1; grid-row: 3; margin-block-start: 0; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace .finder-chest-area {
+        /* הגדרת מאפיין העיצוב grid-column. */
+        grid-column: 2;
+        /* הגדרת מאפיין העיצוב grid-row. */
+        grid-row: 2;
+        /* הגדרת מאפיין העיצוב min-block-size. */
+        min-block-size: 0;
+        /* הגדרת מאפיין העיצוב contain. */
+        contain: size;
+        /* הגדרת מאפיין העיצוב overflow. */
+        overflow: auto;
+        /* הגדרת מאפיין העיצוב scrollbar-gutter. */
+        scrollbar-gutter: stable;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #takeawayForm .finder-choice-grid {
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area {
+    /* הגדרת מאפיין העיצוב align-self. */
+    align-self: stretch;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 1.5rem;
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 22rem;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid #718997;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-panel-bg, #ffffff99);
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#finderChosenGame[hidden]):has(#takeawayResultPanel.d-none) {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-direction. */
+    flex-direction: column;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: center;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderChestHeading {
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 100%;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב text-align. */
+    text-align: center;
+    /* הגדרת מאפיין העיצוב font-size. */
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    /* הגדרת מאפיין העיצוב line-height. */
+    line-height: 1.5;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-visual {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב padding-block-start. */
+    padding-block-start: 3.5rem;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 1.75rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .lucky-search-loading {
+    /* הגדרת מאפיין העיצוב position. */
+    position: static;
+    /* הגדרת מאפיין העיצוב margin-block-start. */
+    margin-block-start: 1.25rem;
+    /* הגדרת מאפיין העיצוב min-block-size. */
+    min-block-size: 2.5rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace:has(.is-searching) #findGameBtn .lucky-chest-art {
+    /* הגדרת מאפיין העיצוב animation. */
+    animation: lucky-chest-rock 600ms ease-in-out infinite;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (prefers-reduced-motion: reduce) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace:has(.is-searching) #findGameBtn .lucky-chest-art { animation: none; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .lucky-chest-stage {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: min(100%, 18rem);
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .lucky-chest-art {
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: 100%;
+    /* הגדרת מאפיין העיצוב block-size. */
+    block-size: auto;
+    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    aspect-ratio: 2 / 1.72;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .lucky-chest-art img { inline-size: 178.5%; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area #findGameBtn { background: #00748b; border-color: #00748b; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area #findGameBtn:is(:hover, :focus-visible) { background: #005b70; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderChosenGame { text-align: start; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 899.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace { grid-template-columns: minmax(0, 1fr); max-inline-size: 40rem; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-chest-area { align-self: auto; padding: 1.25rem; min-block-size: 16rem; }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderStockQuestion { text-align: start; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderStockQuestion .form-check-input:checked { background-color: #007d98; border-color: #007d98; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#takeawayResultPanel:not(.d-none)) #finderChestHeading,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#finderChosenGame:not([hidden])) #finderChestHeading { display: none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#takeawayResultPanel { text-align: start; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace > #finderStockQuestion {
+    /* הגדרת מאפיין העיצוב grid-column. */
+    grid-column: 1 / -1;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 !important;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: clamp(1rem, 2vw, 1.25rem);
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-panel-bg, #ffffff99);
+    /* הגדרת מאפיין העיצוב border. */
+    border: 1px solid #ffffff40;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace > #finderStockQuestion > div { margin-block-start: 0 !important; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace > #finderStockQuestion .form-section-box {
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0 !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderStockQuestion .form-check { padding-block: 0.5rem; line-height: 1.7; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (min-width: 900px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > #finderStockQuestion { grid-row: 4; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area #takeawayResultPanel,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .matched-game-card {
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0;
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .matched-game-card { line-height: 1.7; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .matched-game-card > .mb-3 { margin-block-end: 1.25rem !important; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .game-svg-thumb { margin-block-end: 1rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .result-game-photo {
+    /* הגדרת מאפיין העיצוב display. */
+    display: block;
+    /* הגדרת מאפיין העיצוב width. */
+    width: min(100%, 11rem);
+    /* הגדרת מאפיין העיצוב height. */
+    height: 9rem;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: auto;
+    /* הגדרת מאפיין העיצוב border. */
+    border: 0;
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .matched-game-card .bg-light {
+    /* הגדרת מאפיין העיצוב background. */
+    background: #ffffff66 !important;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: #adc9d2 !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .matched-game-card .row {
+    /* הגדרת מאפיין העיצוב row-gap. */
+    row-gap: 0.75rem;
+    /* הגדרת מאפיין העיצוב margin-block-end. */
+    margin-block-end: 1.25rem !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-round-actions {
+    /* הגדרת מאפיין העיצוב padding-block-start. */
+    padding-block-start: 1.25rem;
+    /* הגדרת מאפיין העיצוב border-block-start. */
+    border-block-start: 1px solid #adc9d2;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-round-actions .btn {
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 1 1 100%;
+    /* הגדרת מאפיין העיצוב white-space. */
+    white-space: normal;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 0.65rem 0.85rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace > #finderDecisionPanel {
+    /* הגדרת מאפיין העיצוב grid-column. */
+    grid-column: 1 / -1;
+    /* הגדרת מאפיין העיצוב padding. */
+    padding: 1.25rem;
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-panel-bg, #ffffff99);
+    /* הגדרת מאפיין העיצוב border-radius. */
+    border-radius: 0.75rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionOutput { flex: 1 1 30rem; min-inline-size: 0; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel .finder-round-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel .finder-round-actions > p:first-child { margin: 0; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel #finderRoundFeedback { flex-basis: 100%; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderRoundFeedback:empty { display: none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel .btn { padding: 0.65rem 1rem; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel #acceptFinderGame { background: #007d8b; border-color: #007d8b; color: #fff; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel :is(#rerollFinderGame, #editFinderBtn) { border-color: #007d8b; color: #005b68; background: transparent; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel :is(#rerollFinderGame, #editFinderBtn):hover { background: #d9f5f7; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (min-width: 900px) { .finder-workspace > #finderDecisionPanel { grid-row: 4; } }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-chest-loading-art {
+    /* הגדרת מאפיין העיצוב position. */
+    position: relative;
+    /* הגדרת מאפיין העיצוב inline-size. */
+    inline-size: min(100%, 20rem);
+    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    aspect-ratio: 1363 / 1154;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 2rem auto;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 0 0 auto;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-loading-art > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-front { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 48%, 50% 60%, 100% 42%, 100% 100%, 0 100%); }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-loading-game { position: absolute; z-index: 1; inset-inline-start: 43%; inset-block-end: 43%; inline-size: 23%; block-size: 33%; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-loading-cover { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px #002c4933); }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.is-searching .finder-loading-cover { animation: finder-cover-rise 400ms ease-out both; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#takeawayResultPanel:not(.d-none)) .finder-chest-loading-art,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#finderChosenGame:not([hidden])) .finder-chest-loading-art { display: none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .lucky-chest-status { font-size: 1.05rem; font-weight: 700; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+@keyframes finder-cover-rise { from { opacity: 0; transform: translateY(25%) scale(.9); } to { opacity: .9; transform: translateY(0) scale(1); } }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (prefers-reduced-motion: reduce) { .is-searching .finder-loading-cover { animation: none; } }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace:has(.finder-chest-area.is-open) .finder-submit-area { display: none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#restartFinderSearch { color: #005b68; border-color: #007d8b; background: transparent; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#restartFinderSearch:hover { background: #d9f5f7; }
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace { --finder-action: #00748b; --finder-action-hover: #005b70; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #findGameBtn,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel #acceptFinderGame,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #submitFinderStockAnswer {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-action);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--finder-action);
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+    /* הגדרת מאפיין העיצוב box-shadow. */
+    box-shadow: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #findGameBtn:hover,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel #acceptFinderGame:hover,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #submitFinderStockAnswer:hover {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-action-hover);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--finder-action-hover);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderDecisionPanel :is(#rerollFinderGame, #editFinderBtn),
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #restartFinderSearch {
+    /* הגדרת מאפיין העיצוב background. */
+    background: transparent;
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--finder-action);
+    /* הגדרת מאפיין העיצוב color. */
+    color: var(--finder-action);
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-workspace #takeawayForm .btn-check:checked + .radio-pill-label {
+    /* הגדרת מאפיין העיצוב background. */
+    background: var(--finder-action);
+    /* הגדרת מאפיין העיצוב border-color. */
+    border-color: var(--finder-action);
+    /* הגדרת מאפיין העיצוב color. */
+    color: #fff;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#takeawayResultPanel:not(.d-none)),
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area:has(#finderChosenGame:not([hidden])) {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-direction. */
+    flex-direction: column;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area #takeawayResultPanel:not(.d-none),
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area #finderDynamicOutput,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area #finderChosenGame:not([hidden]) {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-direction. */
+    flex-direction: column;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 1 1 auto;
+    /* הגדרת מאפיין העיצוב min-inline-size. */
+    min-inline-size: 0;
+    /* הגדרת מאפיין העיצוב margin. */
+    margin: 0 !important;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .matched-game-card {
+    /* הגדרת מאפיין העיצוב display. */
+    display: flex;
+    /* הגדרת מאפיין העיצוב flex-direction. */
+    flex-direction: column;
+    /* הגדרת מאפיין העיצוב flex. */
+    flex: 1 1 auto;
+    /* הגדרת מאפיין העיצוב justify-content. */
+    justify-content: space-between;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.65rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+#finderLuckyChest .matched-game-card > :is(div, p) { margin-block: 0 !important; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-identity {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* הגדרת מאפיין העיצוב grid-template-rows. */
+    grid-template-rows: auto auto;
+    /* הגדרת מאפיין העיצוב align-items. */
+    align-items: center;
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.75rem 1rem;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .game-svg-thumb { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-title { grid-column: 1; grid-row: 1; align-self: end; margin: 0; line-height: 1.5; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-category { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; white-space: normal; line-height: 1.5; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-description,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-fit { font-size: 0.9rem; line-height: 1.6; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-metrics {
+    /* הגדרת מאפיין העיצוב display. */
+    display: grid;
+    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* הגדרת מאפיין העיצוב gap. */
+    gap: 0.5rem;
+    /* הגדרת מאפיין העיצוב margin-inline. */
+    margin-inline: 0;
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-metrics > .col-4 { width: auto; padding: 0; min-inline-size: 0; display: grid; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .finder-game-metrics .fw-bold { line-height: 1.5; min-block-size: 3em; display: grid; align-items: center; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.finder-chest-area .result-game-photo { width: 100%; height: clamp(6rem, 9vw, 8rem); max-width: 10rem; object-fit: contain; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 499.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-chest-area .finder-game-identity { grid-template-columns: minmax(0, 1fr); text-align: center; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-chest-area .game-svg-thumb { grid-column: 1; grid-row: 1; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-chest-area .finder-game-title { grid-row: 2; }
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-chest-area .finder-game-category { grid-row: 3; justify-self: center; }
+/* סיום קבוצת כללי העיצוב. */
+}

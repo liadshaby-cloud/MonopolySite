@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+*.zip
+*.png
+*.webp
+!assets/**/*.png
+!assets/**/*.webp
+/generated_images/
+/library-read-*/
+/kubiya-user-source-temp/
+/צביעת הרקע בתכלת בהיר*
+/Untitled-1.mmd
+/SCORM/
+__pycache__/

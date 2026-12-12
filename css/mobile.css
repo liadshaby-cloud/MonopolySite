@@ -1,0 +1,822 @@
+/* Mobile presentation only. */
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-carousel-controls,.mobile-result-reopen { display:none; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-dialog { border:2px solid #77bdcf; border-radius:20px; padding:20px; width:min(92vw,480px);  max-height:85dvh; overflow:auto; background:#fffaf0; color:#252525; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-dialog::backdrop { background:#182c3b99; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-dialog-close { display:block; margin-inline-end:auto; border:0; background:transparent; font-size:28px; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media(max-width:767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-result-reopen:not([hidden]) { display:block; margin:16px auto; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-layout { display:grid!important; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important; gap:8px!important; text-align:right!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-copy { min-width:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-title { font-size:clamp(22px,6vw,34px)!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-tabletop { width:100%!important; min-height:0!important; margin:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-property-cards { width:100%!important; height:auto!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-subtitle,.hero-copy .btn { font-size:12px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .site-section { border:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .site-section::before,.site-section::after { border:0!important; box-shadow:none!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #navbarContent .nav-pawn { left:auto!important; right:4px!important; transform:translateY(calc(var(--nav-pawn-y) - 50%))!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #navbarContent .nav-link { padding-inline-start:30px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .game-value-grid { display:flex!important; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px!important; padding:6px 0 14px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .game-value-card { flex:0 0 calc((100% - 12px)/2); min-width:0; padding:14px 10px!important; scroll-snap-align:start; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .game-value-card h3 { font-size:16px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .game-value-card p { font-size:13px!important; line-height:1.55!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .game-value-card-bulb { width:55px!important; height:auto!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-carousel-controls { display:flex; justify-content:center; gap:18px; margin-top:10px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-carousel-controls button { border:1px solid #82bdcc; background:#dceff3; border-radius:50%; width:40px; height:40px; font-size:22px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .category-tabs-wrapper { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .category-tab-btn { min-width:0!important; padding:8px 3px!important; font-size:11px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer { display:grid!important;   margin:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer > * { width:auto!important; padding:0!important; min-width:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-scene {  min-height:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-face { padding:5px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-title, #gamesCardsContainer .flip-back-title { font-size:10px!important; line-height:1.3!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-back-metrics { font-size:9px!important;  }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .flip-back-desc { font-size:10px!important; line-height:1.4!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .flip-back-desc,#currentCategoryDescription { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-options-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:8px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-options-grid .flip-card-title { font-size:13px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-feedback-box { font-size:12px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .site-footer { background:#dceff3; border:0!important; padding:25px 12px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .footer-links { display:flex; flex-wrap:nowrap; justify-content:center; gap:8px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .footer-links li { margin:0!important;  white-space:nowrap; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .site-footer p { font-size:11px!important; text-align:center!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .finder-chest-area { width:100%!important; margin:0!important; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media(max-width:767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-banner { border-block-end:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-layout { padding-block:30px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-copy { gap:14px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-copy .btn { max-inline-size:100%; white-space:normal; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-copy .hero-cta-arrow { max-width:100%; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-back-metrics > div { grid-template-columns:1fr!important; text-align:center; padding:2px 0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-back-title { min-block-size:0!important; padding:3px 1px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-stage-card { padding:14px 10px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-options-grid .flip-card-face { padding:6px!important; gap:7px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-options-grid .flip-card-title { min-block-size:3.2em!important; padding:4px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-options-grid .flip-card-img-wrapper { min-width:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .customer-quote-text { overflow:visible!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .sim-feedback-alert { display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding:10px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .sim-feedback-alert h4 { font-size:13px!important; margin:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .sim-feedback-alert p { font-size:12px!important; margin:0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog #finderDecisionPanel { margin-top:16px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .finder-round-actions .btn { flex:1; font-size:13px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .finder-game-description { font-size:13px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .finder-game-metrics { font-size:11px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .box-inline-explanation { padding:8px!important; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media(max-width:767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-stage-card .sim-option-card { padding:6px!important; min-width:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-stage-card .sim-card-title { font-size:12px!important; line-height:1.35!important; min-block-size:3em!important; padding:5px 2px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-stage-card .sim-metrics-list { font-size:10px!important; padding:4px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-stage-card .sim-metrics-list li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px; padding:4px 0!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .simulation-stage-card .sim-card-banner { min-width:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .sim-feedback-alert { font-size:12px; }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-footer-credits,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.sim-copy-mobile,
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-finder-pause[hidden] {
+    /* הגדרת מאפיין העיצוב display. */
+    display: none;
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 767.98px) {
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    :root {
+        /* הגדרת מאפיין העיצוב --floating-tools-space. */
+        --floating-tools-space: env(safe-area-inset-bottom, 0px);
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-layout {
+        /* הגדרת מאפיין העיצוב column-gap. */
+        column-gap: 0.375rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-brand .brand-cube-icon {
+        /* הגדרת מאפיין העיצוב width. */
+        width: 38px;
+        /* הגדרת מאפיין העיצוב height. */
+        height: 38px;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-brand .brand-title {
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: 1.45rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-brand .brand-subtitle {
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: 0.7rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .custom-navbar .navbar-toggler {
+        /* הגדרת מאפיין העיצוב flex. */
+        flex: 0 0 44px;
+        /* הגדרת מאפיין העיצוב min-height. */
+        min-height: 44px;
+        /* הגדרת מאפיין העיצוב padding. */
+        padding: 0;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .navbar-layout .floating-tools {
+        /* הגדרת מאפיין העיצוב position. */
+        position: static;
+        /* הגדרת מאפיין העיצוב margin-inline-start. */
+        margin-inline-start: auto;
+        /* הגדרת מאפיין העיצוב gap. */
+        gap: 0.25rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .navbar-layout .floating-tool {
+        /* הגדרת מאפיין העיצוב inline-size. */
+        inline-size: 44px;
+        /* הגדרת מאפיין העיצוב block-size. */
+        block-size: 44px;
+        /* הגדרת מאפיין העיצוב box-shadow. */
+        box-shadow: none;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .navbar-layout .floating-tool-accessibility svg {
+        /* הגדרת מאפיין העיצוב width. */
+        width: 28px;
+        /* הגדרת מאפיין העיצוב height. */
+        height: 28px;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .navbar-layout .floating-tool-glossary img {
+        /* הגדרת מאפיין העיצוב height. */
+        height: 1.9rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) {
+        /* הגדרת מאפיין העיצוב display. */
+        display: grid !important;
+        /* הגדרת מאפיין העיצוב grid-template-columns. */
+        grid-template-columns: minmax(0, 1fr) 4rem;
+        /* הגדרת מאפיין העיצוב align-items. */
+        align-items: center;
+        /* הגדרת מאפיין העיצוב gap. */
+        gap: 0.5rem 0.75rem;
+        /* הגדרת מאפיין העיצוב min-block-size. */
+        min-block-size: 0;
+        /* הגדרת מאפיין העיצוב padding. */
+        padding: 0.65rem 0.85rem;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) #finderChestHeading {
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: 1rem;
+        /* הגדרת מאפיין העיצוב text-align. */
+        text-align: start;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .finder-chest-loading-art {
+        /* הגדרת מאפיין העיצוב inline-size. */
+        inline-size: 100%;
+        /* הגדרת מאפיין העיצוב margin. */
+        margin: 0;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .lucky-search-loading {
+        /* הגדרת מאפיין העיצוב display. */
+        display: contents;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .lucky-chest-status {
+        /* הגדרת מאפיין העיצוב grid-column. */
+        grid-column: 1 / -1;
+        /* הגדרת מאפיין העיצוב margin. */
+        margin: 0;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .lucky-chest-status:empty {
+        /* הגדרת מאפיין העיצוב display. */
+        display: none;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .desktop-footer-credits,
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .sim-copy-desktop {
+        /* הגדרת מאפיין העיצוב display. */
+        display: none;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .mobile-footer-credits,
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .sim-copy-mobile {
+        /* הגדרת מאפיין העיצוב display. */
+        display: block;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .site-footer .mobile-footer-credits {
+        /* הגדרת מאפיין העיצוב color. */
+        color: var(--text-secondary) !important;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .mobile-footer-credits p {
+        /* הגדרת מאפיין העיצוב margin. */
+        margin: 0.4rem 0 0;
+        /* הגדרת מאפיין העיצוב line-height. */
+        line-height: 1.5;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .mobile-footer-credits a {
+        /* הגדרת מאפיין העיצוב color. */
+        color: inherit;
+        /* הגדרת מאפיין העיצוב text-decoration. */
+        text-decoration: underline;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .site-footer .footer-links {
+        /* הגדרת מאפיין העיצוב flex-wrap. */
+        flex-wrap: nowrap;
+        /* הגדרת מאפיין העיצוב gap. */
+        gap: clamp(3px, 1.4vw, 8px);
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .site-footer .footer-links a {
+        /* הגדרת מאפיין העיצוב padding. */
+        padding: 0.4rem clamp(3px, 1.15vw, 8px);
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .footer-links li {
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: clamp(9px, 2.6vw, 10px);
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #gamesCardsContainer .flip-card-trigger {
+        /* הגדרת מאפיין העיצוב position. */
+        position: relative;
+        /* הגדרת מאפיין העיצוב display. */
+        display: block;
+        /* הגדרת מאפיין העיצוב height. */
+        height: 100%;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #gamesCardsContainer .flip-card-face {
+        /* הגדרת מאפיין העיצוב position. */
+        position: absolute;
+        /* הגדרת מאפיין העיצוב top. */
+        top: 0;
+        /* הגדרת מאפיין העיצוב right. */
+        right: 0;
+        /* הגדרת מאפיין העיצוב bottom. */
+        bottom: 0;
+        /* הגדרת מאפיין העיצוב left. */
+        left: 0;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #gamesCardsContainer .flip-card-back {
+        /* הגדרת מאפיין העיצוב display. */
+        display: flex;
+        /* הגדרת מאפיין העיצוב flex-direction. */
+        flex-direction: column;
+        /* הגדרת מאפיין העיצוב justify-content. */
+        justify-content: flex-start;
+        /* הגדרת מאפיין העיצוב gap. */
+        gap: 4px;
+        /* הגדרת מאפיין העיצוב padding. */
+        padding: 4px !important;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #gamesCardsContainer .flip-back-desc {
+        /* הגדרת מאפיין העיצוב display. */
+        display: -webkit-box;
+        /* הגדרת מאפיין העיצוב -webkit-box-orient. */
+        -webkit-box-orient: vertical;
+        /* הגדרת מאפיין העיצוב -webkit-line-clamp. */
+        -webkit-line-clamp: 2;
+        /* הגדרת מאפיין העיצוב flex. */
+        flex: 0 0 auto;
+        /* הגדרת מאפיין העיצוב padding-inline. */
+        padding-inline: 1px;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #gamesCardsContainer .flip-back-metrics {
+        /* הגדרת מאפיין העיצוב display. */
+        display: grid;
+        /* הגדרת מאפיין העיצוב gap. */
+        gap: 0 !important;
+        /* הגדרת מאפיין העיצוב padding. */
+        padding: 0;
+        /* הגדרת מאפיין העיצוב line-height. */
+        line-height: 1.15;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    #gamesCardsContainer .flip-back-metrics > div {
+        /* הגדרת מאפיין העיצוב gap. */
+        gap: 1px;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .simulation-stage-card .simulation-customer-request {
+        /* הגדרת מאפיין העיצוב padding-inline. */
+        padding-inline: 12px;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .customer-quote-text {
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: 13px !important;
+        /* הגדרת מאפיין העיצוב line-height. */
+        line-height: 1.4 !important;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .mobile-dialog-close {
+        /* הגדרת מאפיין העיצוב margin-inline. */
+        margin-inline: 0 auto;
+        /* הגדרת מאפיין העיצוב line-height. */
+        line-height: 1;
+        
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .finder-chest-front {
+        /* הגדרת מאפיין העיצוב top. */
+        top: 0;
+        /* הגדרת מאפיין העיצוב right. */
+        right: 0;
+        /* הגדרת מאפיין העיצוב bottom. */
+        bottom: 0;
+        /* הגדרת מאפיין העיצוב left. */
+        left: 0;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .mobile-dialog #rerollFinderGame::before {
+        /* הגדרת מאפיין העיצוב content. */
+        content: "← ";
+    /* סיום קבוצת כללי העיצוב. */
+    }
+
+    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    .mobile-finder-pause {
+        /* הגדרת מאפיין העיצוב margin-block-start. */
+        margin-block-start: 8px;
+        /* הגדרת מאפיין העיצוב font-size. */
+        font-size: 13px;
+    /* סיום קבוצת כללי העיצוב. */
+    }
+/* סיום קבוצת כללי העיצוב. */
+}
+
+/* Shelf: five compact covers with readable details on mobile. */
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width: 767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .site-container { padding-inline:12px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .section-intro { margin-bottom:18px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .site-container > br { display:none; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .category-tabs-wrapper {  margin:0 0 18px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .category-tab-btn {  border-width:2px; border-radius:10px;  line-height:1.3; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #categoryHeaderInline { margin-bottom:16px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #currentCategoryTitle { font-size:18px; margin-bottom:6px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #currentCategoryDescription { white-space:normal; text-wrap:pretty; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer {  align-items:stretch; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-trigger { border-radius:9px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-front { display:grid;    box-shadow:0 2px 4px #19181414; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-title { width:100%; min-block-size:0!important; height:100%;  line-height:1.2!important; overflow-wrap:normal;  }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-img-wrapper { width:100%!important; height:100%!important; min-height:0!important; aspect-ratio:auto; border-radius:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-img { object-fit:contain!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-hint {  padding:0!important; white-space:nowrap; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-hint i { display:none; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog .flip-card-back { display:flex; flex-direction:column; gap:16px; padding:0; background:transparent; border:0; box-shadow:none; transform:none; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog .flip-back-title { background:var(--category-ink); color:var(--category-title-color,#191814);  padding:12px; min-height:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog .flip-back-desc { display:block; font-size:16px!important; line-height:1.65!important; padding:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog .flip-back-metrics { font-size:15px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog .flip-back-metrics > div { padding:10px 0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog { text-align:start; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width:767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-hint { font-size:0!important; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* Room for readable game covers and category labels on phones. */
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width:767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .category-tabs-wrapper {
+  /* הגדרת מאפיין העיצוב grid-template-columns. */
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  /* הגדרת מאפיין העיצוב gap. */
+  gap:10px!important;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #on-the-shelves .category-tab-btn {
+  /* הגדרת מאפיין העיצוב min-height. */
+  min-height:48px;
+  /* הגדרת מאפיין העיצוב padding. */
+  padding:10px 8px!important;
+  /* הגדרת מאפיין העיצוב font-size. */
+  font-size:14px!important;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer {
+  /* הגדרת מאפיין העיצוב grid-template-columns. */
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  /* הגדרת מאפיין העיצוב gap. */
+  gap:14px!important;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-scene {
+  /* הגדרת מאפיין העיצוב height. */
+  height:clamp(215px,58vw,300px)!important;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-front {
+  /* הגדרת מאפיין העיצוב grid-template-rows. */
+  grid-template-rows:3em minmax(0,1fr) 24px;
+  /* הגדרת מאפיין העיצוב padding. */
+  padding:8px!important;
+  /* הגדרת מאפיין העיצוב gap. */
+  gap:10px!important;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-card-title {
+  /* הגדרת מאפיין העיצוב font-size. */
+  font-size:clamp(14px,3.7vw,18px)!important;
+  /* הגדרת מאפיין העיצוב padding. */
+  padding:6px!important;
+  /* הגדרת מאפיין העיצוב border-radius. */
+  border-radius:6px!important;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #gamesCardsContainer .flip-hint::after {
+  /* הגדרת מאפיין העיצוב content. */
+  content:'לפרטי המשחק';
+  /* הגדרת מאפיין העיצוב font-size. */
+  font-size:13px;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-value-carousel { display:contents; }
+/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+.mobile-carousel-position { display:none; }
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width:767.98px) {
+ /* A single complete card, with its navigation on either side. */
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel {
+  /* הגדרת מאפיין העיצוב display. */
+  display:grid;
+  /* הגדרת מאפיין העיצוב grid-template-columns. */
+  grid-template-columns:40px minmax(0,1fr) 40px;
+  /* הגדרת מאפיין העיצוב align-items. */
+  align-items:center;
+  /* הגדרת מאפיין העיצוב gap. */
+  gap:8px;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-grid {
+  /* הגדרת מאפיין העיצוב grid-column. */
+  grid-column:2;
+  /* הגדרת מאפיין העיצוב grid-row. */
+  grid-row:1;
+  /* הגדרת מאפיין העיצוב min-width. */
+  min-width:0;
+  /* הגדרת מאפיין העיצוב gap. */
+  gap:0!important;
+  /* הגדרת מאפיין העיצוב padding. */
+  padding:0!important;
+  /* הגדרת מאפיין העיצוב scrollbar-width. */
+  scrollbar-width:none;
+  /* הגדרת מאפיין העיצוב overscroll-behavior-inline. */
+  overscroll-behavior-inline:contain;
+  /* הגדרת מאפיין העיצוב scroll-snap-type. */
+  scroll-snap-type:x mandatory;
+  /* הגדרת מאפיין העיצוב border-radius. */
+  border-radius:16px;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-grid::-webkit-scrollbar { display:none; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card {
+  /* הגדרת מאפיין העיצוב flex. */
+  flex:0 0 100%;
+  /* הגדרת מאפיין העיצוב box-sizing. */
+  box-sizing:border-box;
+  /* הגדרת מאפיין העיצוב scroll-snap-align. */
+  scroll-snap-align:center;
+  /* הגדרת מאפיין העיצוב padding. */
+  padding:20px 14px!important;
+  /* הגדרת מאפיין העיצוב min-height. */
+  min-height:265px;
+  /* הגדרת מאפיין העיצוב justify-content. */
+  justify-content:center;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card h3 {  margin-bottom:12px; text-wrap:balance; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card p {   text-wrap:pretty; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card-bulb { width:70px!important; height:80px!important; margin-bottom:14px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .mobile-carousel-controls { display:contents; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .mobile-carousel-controls button { grid-row:1; width:40px; height:44px; margin:0; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .mobile-carousel-controls button:first-child { grid-column:1; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .mobile-carousel-controls button:last-child { grid-column:3; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-carousel-controls button:disabled { opacity:.35; cursor:default; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-carousel-position { display:block; grid-column:1 / -1; margin:4px 0 0; text-align:center; font-size:12px; color:var(--text-secondary); }
+ /* Move the information buttons below the artwork so labels have room. */
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .game-box-visual { display:grid; width:min(100%,360px); gap:16px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-lens {
+  /* הגדרת מאפיין העיצוב position. */
+  position:static;
+  /* הגדרת מאפיין העיצוב transform. */
+  transform:none;
+  /* הגדרת מאפיין העיצוב width. */
+  width:100%;
+  /* הגדרת מאפיין העיצוב grid-template-columns. */
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  /* הגדרת מאפיין העיצוב gap. */
+  gap:8px;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-lens button {
+  /* הגדרת מאפיין העיצוב grid-template-columns. */
+  grid-template-columns:auto 1fr;
+  /* הגדרת מאפיין העיצוב grid-template-rows. */
+  grid-template-rows:auto auto;
+  /* הגדרת מאפיין העיצוב column-gap. */
+  column-gap:6px;
+  /* הגדרת מאפיין העיצוב row-gap. */
+  row-gap:3px;
+  /* הגדרת מאפיין העיצוב min-height. */
+  min-height:70px;
+  /* הגדרת מאפיין העיצוב padding. */
+  padding:10px 6px;
+  /* הגדרת מאפיין העיצוב border-radius. */
+  border-radius:12px;
+  /* הגדרת מאפיין העיצוב box-shadow. */
+  box-shadow:0 2px 4px #19181412;
+ /* סיום קבוצת כללי העיצוב. */
+ }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-tile-icon { width:20px; height:20px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-tile-value { font-size:18px; line-height:1.2; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-tile-label { grid-column:1 / -1; font-size:12px; line-height:1.4; white-space:normal; text-wrap:balance; }
+ /* Consistent spacing and natural text flow across the mobile page. */
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .site-section { padding-block:32px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .section-intro { margin-bottom:22px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .section-title {   text-wrap:balance; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .section-intro p { line-height:1.65!important; text-wrap:pretty; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .hero-copy { overflow-wrap:break-word; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #takeawayForm { padding:16px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #takeawayForm .form-label { font-size:14px; line-height:1.5; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #takeawayForm .radio-pill-label { white-space:normal; line-height:1.45; padding:10px 6px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #takeawayForm input { font-size:16px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog { overscroll-behavior:contain; padding:16px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog-close { min-inline-size:44px; min-block-size:44px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog :is(p,li) { overflow-wrap:break-word; text-wrap:pretty; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ :is(.mobile-carousel-controls button,.hotspot-lens button):focus-visible { outline:3px solid #2383ac; outline-offset:3px; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width:359.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel { grid-template-columns:36px minmax(0,1fr) 36px; gap:5px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .mobile-carousel-controls button { width:36px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card { padding:16px 10px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-lens { gap:5px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #box-secret .hotspot-tile-label { font-size:11px; }
+/* סיום קבוצת כללי העיצוב. */
+}
+/* Mobile type scale: section heading, card heading, reading text, metadata. */
+/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+@media (max-width:767.98px) {
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .section-title { font-size:calc(28px * var(--unit-text-scale,1)); font-weight:800; line-height:1.25; letter-spacing:normal; margin-bottom:10px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .section-intro p,.game-value-subtitle { font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; font-weight:400; max-inline-size:32ch; margin-inline:auto; text-wrap:pretty; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #currentCategoryTitle,.finder-workspace-header h3 { font-size:calc(19px * var(--unit-text-scale,1)); font-weight:700; line-height:1.35; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #currentCategoryDescription { display:block; overflow:visible; font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; color:var(--text-secondary); }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card h3 { font-size:calc(19px * var(--unit-text-scale,1))!important; line-height:1.35; font-weight:700; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-value-carousel .game-value-card p { font-size:calc(15px * var(--unit-text-scale,1))!important; line-height:1.65!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog :is(.box-inline-explanation h3,.finder-game-title) { font-size:calc(21px * var(--unit-text-scale,1)); line-height:1.35; margin-bottom:14px!important; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .box-bullet-heading { font-size:calc(14px * var(--unit-text-scale,1)); font-weight:700; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .box-inline-bullets { padding-inline-start:18px; font-size:calc(15px * var(--unit-text-scale,1)); line-height:1.65; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .mobile-dialog .box-inline-bullets li + li { margin-top:12px; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .shelf-detail-dialog .flip-back-title { font-size:calc(21px * var(--unit-text-scale,1)); }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #simulationQuestionNumber { font-size:12px; font-weight:500!important; color:var(--text-secondary); }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #simulationScenario > h3,#simulationFinalHeading { font-size:calc(18px * var(--unit-text-scale,1)); line-height:1.4; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #participantFitScenario,.custom-check-card .form-check-label { font-size:calc(14px * var(--unit-text-scale,1)); line-height:1.6; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ #participantFitHeading { font-size:calc(16px * var(--unit-text-scale,1)); line-height:1.5; }
+ /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+ .finder-game-description { line-height:1.6; }
+/* סיום קבוצת כללי העיצוב. */
+}
