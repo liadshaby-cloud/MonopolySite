@@ -6,7 +6,7 @@
   </metadata>
   <organizations default="KUBIYA_ORGANIZATION">
     <organization identifier="KUBIYA_ORGANIZATION">
-      <title>קובייה – אקדמיית המוכרים</title>
+      <title>קובייה - אקדמיית המוכרים</title>
       <item identifier="KUBIYA_LESSON" identifierref="KUBIYA_SCO">
         <title>מתאימים משחק ללקוח</title>
       </item>
@@ -15,17 +15,19 @@
   <resources>
     <resource identifier="KUBIYA_SCO" type="webcontent" href="index.html" adlcp:scormtype="sco">
       <file href="index.html" />
+      <file href="README.md" />
       <file href="css/bootstrap.rtl.min.css" />
       <file href="css/style.css" />
       <file href="css/tabletop.css" />
       <file href="css/mobile.css" />
       <file href="css/shelf-fronts.css" />
       <file href="js/bootstrap.bundle.min.js" />
-      <file href="js/SCORM_API_wrapper.js" />
+      <file href="js/scorm-api-wrapper.js" />
       <file href="js/scorm-init.js" />
       <file href="js/main.js" />
       <file href="js/mobile.js" />
       <file href="js/accessibility.js" />
+      <file href="js/learning-progress.js" />
       <file href="assets/images/games/checkers-upload.png" />
       <file href="assets/images/games/coop-magic-maze.png" />
       <file href="assets/images/games/coop-minecraft-cover.jpg" />
@@ -47,9 +49,9 @@
       <file href="assets/images/games/taki-upload.png" />
       <file href="assets/images/games/think-clue-toysrus.jpg" />
       <file href="assets/images/games/think-hat-hatul-toysrus.jpg" />
-      <file href="assets/images/games/דומינו_מעודכן.png" />
-      <file href="assets/images/games/שםקוד_עדכני.png" />
-      <file href="assets/images/games/שרלוקהולמס_מעודכן.png" />
+      <file href="assets/images/games/domino-front.png" />
+      <file href="assets/images/games/codenames-front.png" />
+      <file href="assets/images/games/sherlock-front.png" />
       <file href="assets/images/icons/glossary-question-new.png" />
       <file href="assets/images/icons/kubiya-cube.png" />
       <file href="assets/images/icons/idea-bulb.png" />

@@ -1,494 +1,494 @@
 /* Adapt existing interactions without duplicating their state. */
-// חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+// Connect the event to its application handler.
 document.addEventListener('DOMContentLoaded', () => {
- // הגדרת mobile לשימוש בתהליך הנוכחי.
+ // Define mobile for the current operation.
  const mobile = matchMedia('(max-width:767.98px)');
- // הגדרת tools לשימוש בתהליך הנוכחי.
+ // Define tools for the current operation.
  const tools = document.querySelector('.floating-tools');
- // הגדרת toolsHome לשימוש בתהליך הנוכחי.
+ // Define toolsHome for the current operation.
  const toolsHome = document.createComment('floating-tools-position');
- // הגדרת menuToggle לשימוש בתהליך הנוכחי.
+ // Define menuToggle for the current operation.
  const menuToggle = document.querySelector('#mainNavbar .navbar-toggler');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  tools.before(toolsHome);
 
- // הגדרת placeTools לשימוש בתהליך הנוכחי.
+ // Define placeTools for the current operation.
  function placeTools() {
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (mobile.matches) menuToggle.before(tools);
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   else toolsHome.after(tools);
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
 
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  placeTools();
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  mobile.addEventListener('change', placeTools);
 
- // הגדרת short לשימוש בתהליך הנוכחי.
+ // Define short for the current operation.
  const short = (selector, texts) => document.querySelectorAll(selector).forEach((node,i) => {
-  // הגדרת original לשימוש בתהליך הנוכחי.
+  // Define original for the current operation.
   const original=node.innerHTML;
-  // הגדרת update לשימוש בתהליך הנוכחי.
+  // Define update for the current operation.
   const update=()=>{node.innerHTML=mobile.matches ? texts[i] : original;};
-  // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+  // Connect the event to its application handler.
   update(); mobile.addEventListener('change',update);
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  });
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  short('.game-value-card p', ['לומדים לספור ולקרוא, מפתחים זיכרון ומגלים נושאים חדשים.','מתרגלים הקשבה, שיתוף פעולה וקבלת החלטות יחד.','משחקים בכל מקום, בלי מסכים ובלי ציוד מיוחד.','מפתחים סבלנות, מתרגלים המתנה ומחזקים את הריכוז.']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  short('.game-value-subtitle',['ארבע סיבות לבחור במשחקי קופסה.<br>החליקו וגלו מה הם נותנים ללקוח.']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  short('#shelfInstructions',['בחרו קטגוריה ולחצו על משחק לפרטים.']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  short('#takeaway .section-intro > p',['הזינו את העדפות הלקוח<br>ומצאו את המשחק המתאים.']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  short('.hero-subtitle',['מכירים משחקים ומתאימים אותם ללקוח.']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  short('#simulationInstructions',['למעבר: ציון 75 ומעלה ותשובה נכונה בשאלת החובה.']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
- short('#participantFitScenario',['הלקוח מחפש משחק לשישה. המשחק מתאים ל־2–4 משתתפים, והגיל והזמן מתאימים. מה תעשו?']);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
+ short('#participantFitScenario',['הלקוח מחפש משחק לשישה. המשחק מתאים ל-2-4 משתתפים, והגיל והזמן מתאימים. מה תעשו?']);
+ // Apply the next step of the current operation.
  short('#simulationFinalHeading',['שאלת סיכום']);
- // הגדרת hotspotCopy לשימוש בתהליך הנוכחי.
+ // Define hotspotCopy for the current operation.
  const hotspotCopy = {
-  // ערך השדה players ברשומת הנתונים.
-  players: ['מספר השחקנים שהמשחק מתאים להם. בדקו שכל המשתתפים יכולים לשחק יחד.', 'מונופול דיל מתאים ל־2–4 משתתפים.'],
-  // ערך השדה duration ברשומת הנתונים.
-  duration: ['הזמן המשוער לסבב אחד. התאימו אותו לזמן שהלקוח רוצה להקדיש.', 'מונופול דיל נמשך כ־15 דקות.'],
-  // ערך השדה age ברשומת הנתונים.
+  // Apply the next step of the current operation.
+  players: ['מספר השחקנים שהמשחק מתאים להם. בדקו שכל המשתתפים יכולים לשחק יחד.', 'מונופול דיל מתאים ל-2-4 משתתפים.'],
+  // Apply the next step of the current operation.
+  duration: ['הזמן המשוער לסבב אחד. התאימו אותו לזמן שהלקוח רוצה להקדיש.', 'מונופול דיל נמשך כ-15 דקות.'],
+  // Apply the next step of the current operation.
   age: ['הגיל המינימלי המומלץ למשחק. התאימו אותו לשחקן הצעיר ביותר.', 'מונופול דיל מומלץ מגיל 8.']
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  };
- // מעבר על הפריטים הנדרשים לעדכון או לבדיקה.
+ // Process each relevant item.
  for (const [key, texts] of Object.entries(hotspotCopy)) {
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   short(`#box-${key}-explanation [data-hotspot-field="definition"]`, [texts[0]]);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   short(`#box-${key}-explanation [data-hotspot-field="example"]`, [texts[1]]);
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
- // הגדרת categoryCopy לשימוש בתהליך הנוכחי.
+ // Define categoryCopy for the current operation.
  const categoryCopy = {
-  // ערך השדה cooperative ברשומת הנתונים.
+  // Apply the next step of the current operation.
   cooperative: 'משחקים יחד למען מטרה משותפת. מתאימים לאוהבי עבודת צוות.',
-  // ערך השדה strategy ברשומת הנתונים.
+  // Apply the next step of the current operation.
   strategy: 'מתכננים מהלכים ומקבלים החלטות. מתאימים לאוהבי תכנון ואתגר.',
-  // ערך השדה speed ברשומת הנתונים.
+  // Apply the next step of the current operation.
   speed: 'מזהים מהר ומגיבים בזמן. מתאימים למי שמחפש משחק קצבי.',
-  // ערך השדה thinking ברשומת הנתונים.
+  // Apply the next step of the current operation.
   thinking: 'פותרים אתגרים בעזרת היגיון וזיכרון. מתאימים לאוהבי חידות.'
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  };
- // הגדרת categoryDescription לשימוש בתהליך הנוכחי.
+ // Define categoryDescription for the current operation.
  const categoryDescription = document.getElementById('currentCategoryDescription');
- // הגדרת updateCategoryCopy לשימוש בתהליך הנוכחי.
+ // Define updateCategoryCopy for the current operation.
  function updateCategoryCopy() {
-  // הגדרת key לשימוש בתהליך הנוכחי.
+  // Define key for the current operation.
   const key = document.querySelector('.category-tab-btn[aria-selected="true"]').dataset.category;
-  // הגדרת text לשימוש בתהליך הנוכחי.
+  // Define text for the current operation.
   const text = mobile.matches ? categoryCopy[key] : categoriesMeta[key].explanation;
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (categoryDescription.textContent !== text) categoryDescription.textContent = text;
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  new MutationObserver(updateCategoryCopy).observe(categoryDescription, {childList:true});
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  mobile.addEventListener('change',updateCategoryCopy);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  updateCategoryCopy();
- // הגדרת grid לשימוש בתהליך הנוכחי.
+ // Define grid for the current operation.
  const grid = document.querySelector('.game-value-grid');
- // הגדרת carousel לשימוש בתהליך הנוכחי.
+ // Define carousel for the current operation.
  const carousel = document.createElement('div');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  carousel.className = 'mobile-value-carousel';
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  grid.before(carousel);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  carousel.append(grid);
- // הגדרת controls לשימוש בתהליך הנוכחי.
+ // Define controls for the current operation.
  const controls = document.createElement('div');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  controls.className = 'mobile-carousel-controls';
- // הגדרת cards לשימוש בתהליך הנוכחי.
+ // Define cards for the current operation.
  const cards = [...grid.children];
- // הגדרת position לשימוש בתהליך הנוכחי.
+ // Define position for the current operation.
  const position = document.createElement('p');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  position.className = 'mobile-carousel-position';
- // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+ // Update the element attribute and accessible state.
  position.setAttribute('role', 'status');
- // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+ // Update the element attribute and accessible state.
  position.setAttribute('aria-live', 'polite');
- // הגדרת arrows לשימוש בתהליך הנוכחי.
+ // Define arrows for the current operation.
  const arrows = [];
- // הגדרת activeCard לשימוש בתהליך הנוכחי.
+ // Define activeCard for the current operation.
  let activeCard = 0;
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  grid.id = 'mobileValueCards';
- // הגדרת updateCarousel לשימוש בתהליך הנוכחי.
+ // Define updateCarousel for the current operation.
  function updateCarousel() {
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   arrows[0].disabled = activeCard === 0;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   arrows[1].disabled = activeCard === cards.length - 1;
-  // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+  // Update readable text without interpreting HTML.
   position.textContent = `${activeCard + 1} מתוך ${cards.length}`;
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
- // הגדרת nearestCard לשימוש בתהליך הנוכחי.
+ // Define nearestCard for the current operation.
  function nearestCard() {
-  // הגדרת center לשימוש בתהליך הנוכחי.
+  // Define center for the current operation.
   const center = grid.getBoundingClientRect().left + grid.clientWidth / 2;
-  // הגדרת nearest לשימוש בתהליך הנוכחי.
+  // Define nearest for the current operation.
   let nearest = 0;
-  // הגדרת distance לשימוש בתהליך הנוכחי.
+  // Define distance for the current operation.
   let distance = Infinity;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   cards.forEach((card, index) => {
-   // הגדרת rect לשימוש בתהליך הנוכחי.
+   // Define rect for the current operation.
    const rect = card.getBoundingClientRect();
-   // הגדרת delta לשימוש בתהליך הנוכחי.
+   // Define delta for the current operation.
    const delta = Math.abs(rect.left + rect.width / 2 - center);
-   // בחירת הפעולה לפי מצב הנתונים או הממשק.
+   // Choose the next step from the current state.
    if (delta < distance) { nearest = index; distance = delta; }
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   });
-  // החזרת תוצאת הפעולה לקוד שקרא לה.
+  // Return the result to the caller.
   return nearest;
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
- // מעבר על הפריטים הנדרשים לעדכון או לבדיקה.
+ // Process each relevant item.
  for (const [label, arrow, change] of [['היתרון הקודם', '→', -1], ['היתרון הבא', '←', 1]]) {
-  // הגדרת button לשימוש בתהליך הנוכחי.
+  // Define button for the current operation.
   const button = document.createElement('button');
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   button.type = 'button';
-  // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+  // Update readable text without interpreting HTML.
   button.textContent = arrow;
-  // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+  // Update the element attribute and accessible state.
   button.setAttribute('aria-label', label);
-  // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+  // Update the element attribute and accessible state.
   button.setAttribute('aria-controls', grid.id);
-  // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+  // Connect the event to its application handler.
   button.addEventListener('click', () => {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    activeCard = Math.max(0, Math.min(cards.length - 1, nearestCard() + change));
-   // הגדרת target לשימוש בתהליך הנוכחי.
+   // Define target for the current operation.
    const target = cards[activeCard];
-   // הגדרת delta לשימוש בתהליך הנוכחי.
+   // Define delta for the current operation.
    const delta = target.getBoundingClientRect().left - grid.getBoundingClientRect().left;
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    grid.scrollBy({left: delta, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    updateCarousel();
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   });
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   arrows.push(button);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   controls.append(button);
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
- // הגדרת carouselFrame לשימוש בתהליך הנוכחי.
+ // Define carouselFrame for the current operation.
  let carouselFrame;
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  grid.addEventListener('scroll', () => {
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   cancelAnimationFrame(carouselFrame);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   carouselFrame = requestAnimationFrame(() => { activeCard = nearestCard(); updateCarousel(); });
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }, {passive: true});
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  carousel.append(controls, position);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  updateCarousel();
- // הגדרת dialog לשימוש בתהליך הנוכחי.
+ // Define dialog for the current operation.
  const dialog=document.createElement('dialog');dialog.className='mobile-dialog';dialog.setAttribute('aria-label','פרטי הבחירה');
- // הגדרת close לשימוש בתהליך הנוכחי.
+ // Define close for the current operation.
  const close=document.createElement('button');close.type='button';close.className='mobile-dialog-close';close.textContent='×';close.setAttribute('aria-label','סגירה');dialog.append(close);document.body.append(dialog);
- // הגדרת restore לשימוש בתהליך הנוכחי.
+ // Define restore for the current operation.
  let restore=null;
- // הגדרת finish לשימוש בתהליך הנוכחי.
+ // Define finish for the current operation.
  const finish=()=>{if(restore){restore();restore=null;}};
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  close.onclick=()=>{dialog.close();finish();};dialog.addEventListener('close',()=>{if(!dialog.open)finish();});
- // הגדרת show לשימוש בתהליך הנוכחי.
+ // Define show for the current operation.
  function show(node,onClose=()=>{}) {
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if(dialog.open)dialog.close();finish();
-  // הגדרת marker לשימוש בתהליך הנוכחי.
+  // Define marker for the current operation.
   const marker=document.createComment('mobile-dialog-position');node.before(marker);dialog.append(node);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   restore=()=>{marker.replaceWith(node);onClose();};dialog.showModal();
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  document.querySelectorAll('.hotspot-lens button').forEach(button=>button.addEventListener('click',()=>{
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if(!mobile.matches)return;
-  // הגדרת panel לשימוש בתהליך הנוכחי.
+  // Define panel for the current operation.
   const panel=document.getElementById(button.getAttribute('aria-controls'));
-  // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+  // Update the element attribute and accessible state.
   document.querySelectorAll('.hotspot-lens button').forEach(other=>{if(other!==button){other.setAttribute('aria-expanded','false');document.getElementById(other.getAttribute('aria-controls')).hidden=true;}});
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if(!panel.hidden)show(panel,()=>{panel.hidden=true;button.setAttribute('aria-expanded','false');});
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }));
- // הגדרת result לשימוש בתהליך הנוכחי.
+ // Define result for the current operation.
  const result = document.getElementById('takeawayResultPanel');
- // הגדרת chest לשימוש בתהליך הנוכחי.
+ // Define chest for the current operation.
  const chest = document.getElementById('finderLuckyChest');
- // הגדרת decision לשימוש בתהליך הנוכחי.
+ // Define decision for the current operation.
  const decision = document.getElementById('finderDecisionPanel');
- // הגדרת question לשימוש בתהליך הנוכחי.
+ // Define question for the current operation.
  const question = document.getElementById('finderStockQuestion');
- // הגדרת submit לשימוש בתהליך הנוכחי.
+ // Define submit for the current operation.
  const submit = document.getElementById('findGameBtn');
- // הגדרת reopen לשימוש בתהליך הנוכחי.
+ // Define reopen for the current operation.
  const reopen = document.createElement('button');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  reopen.type = 'button';
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  reopen.className = 'btn btn-primary mobile-result-reopen';
- // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+ // Update readable text without interpreting HTML.
  reopen.textContent = 'הצגת המשחק שנמצא';
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  reopen.hidden = true;
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  chest.before(reopen);
 
- // הגדרת pause לשימוש בתהליך הנוכחי.
+ // Define pause for the current operation.
  const pause = document.createElement('button');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  pause.type = 'button';
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  pause.className = 'btn btn-outline-primary mobile-finder-pause';
- // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+ // Update readable text without interpreting HTML.
  pause.textContent = 'השהיית מעבר אוטומטי';
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  pause.hidden = true;
- // הגדרת alternateDelay לשימוש בתהליך הנוכחי.
+ // Define alternateDelay for the current operation.
  const alternateDelay = 7000;
- // הגדרת alternateTimer לשימוש בתהליך הנוכחי.
+ // Define alternateTimer for the current operation.
  let alternateTimer;
- // הגדרת pausedResult לשימוש בתהליך הנוכחי.
+ // Define pausedResult for the current operation.
  let pausedResult;
- // הגדרת wasSearching לשימוש בתהליך הנוכחי.
+ // Define wasSearching for the current operation.
  let wasSearching = false;
 
- // הגדרת stopAutoAdvance לשימוש בתהליך הנוכחי.
+ // Define stopAutoAdvance for the current operation.
  function stopAutoAdvance() {
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   clearTimeout(alternateTimer);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   alternateTimer = undefined;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   pause.hidden = true;
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
 
- // הגדרת openResult לשימוש בתהליך הנוכחי.
+ // Define openResult for the current operation.
  function openResult() {
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (dialog.contains(chest)) return;
-  // הגדרת marker לשימוש בתהליך הנוכחי.
+  // Define marker for the current operation.
   const marker = document.createComment('decision-position');
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   decision.before(marker);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   show(chest, () => {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    stopAutoAdvance();
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    marker.replaceWith(decision);
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    pause.remove();
-   // בחירת הפעולה לפי מצב הנתונים או הממשק.
+   // Choose the next step from the current state.
    if (mobile.matches) {
-    // בחירת הפעולה לפי מצב הנתונים או הממשק.
+    // Choose the next step from the current state.
     if (!question.hidden) question.focus({ preventScroll: true });
-    // בחירת הפעולה לפי מצב הנתונים או הממשק.
+    // Choose the next step from the current state.
     else if (!reopen.hidden) reopen.focus({ preventScroll: true });
-    // בחירת הפעולה לפי מצב הנתונים או הממשק.
+    // Choose the next step from the current state.
     else if (!submit.disabled) submit.focus({ preventScroll: true });
-   // סיום הבלוק או מבנה הנתונים הנוכחי.
+   // Finish the current block or data structure.
    }
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   });
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   dialog.append(decision, pause);
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
 
- // הגדרת syncResult לשימוש בתהליך הנוכחי.
+ // Define syncResult for the current operation.
  function syncResult() {
-  // הגדרת searching לשימוש בתהליך הנוכחי.
+  // Define searching for the current operation.
   const searching = chest.getAttribute('aria-busy') === 'true';
-  // הגדרת hasResult לשימוש בתהליך הנוכחי.
+  // Define hasResult for the current operation.
   const hasResult = !result.classList.contains('d-none');
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   reopen.hidden = !hasResult;
-  // הגדרת started לשימוש בתהליך הנוכחי.
+  // Define started for the current operation.
   const started = searching && !wasSearching;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   wasSearching = searching;
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!mobile.matches) return;
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (started) openResult();
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!dialog.open || !dialog.contains(chest)) return;
 
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!question.hidden || (!hasResult && !searching && !document.getElementById('luckyChestStatus').textContent)) {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    dialog.close();
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    finish();
-   // החזרת תוצאת הפעולה לקוד שקרא לה.
+   // Return the result to the caller.
    return;
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   }
 
-  // הגדרת nextGame לשימוש בתהליך הנוכחי.
+  // Define nextGame for the current operation.
   const nextGame = hasResult && document.getElementById('rerollFinderGame');
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!nextGame || nextGame.disabled || nextGame.dataset.outOfStock !== 'true') {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    stopAutoAdvance();
-   // החזרת תוצאת הפעולה לקוד שקרא לה.
+   // Return the result to the caller.
    return;
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   }
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (alternateTimer !== undefined || nextGame === pausedResult) return;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   pause.hidden = false;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   alternateTimer = setTimeout(() => {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    stopAutoAdvance();
-   // בחירת הפעולה לפי מצב הנתונים או הממשק.
+   // Choose the next step from the current state.
    if (dialog.open && nextGame.isConnected && !nextGame.disabled) nextGame.click();
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   }, alternateDelay);
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }
 
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  pause.addEventListener('click', () => {
-  // גישה לרכיב בדף לצורך בנייה או עדכון של הממשק.
+  // Apply the next step of the current operation.
   pausedResult = document.getElementById('rerollFinderGame');
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   stopAutoAdvance();
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   pausedResult.focus();
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  });
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  reopen.addEventListener('click', () => {
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   openResult();
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   syncResult();
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  });
- // הגדרת finderObserver לשימוש בתהליך הנוכחי.
+ // Define finderObserver for the current operation.
  const finderObserver = new MutationObserver(syncResult);
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  finderObserver.observe(chest, { attributes: true, attributeFilter: ['aria-busy'] });
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  finderObserver.observe(result, { attributes: true, attributeFilter: ['class'] });
 
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  mobile.addEventListener('change', () => {
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!mobile.matches && dialog.open) {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    dialog.close();
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    finish();
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   }
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  });
-// סיום הבלוק או מבנה הנתונים הנוכחי.
+// Finish the current block or data structure.
 });
 
 // Keep shelf covers compact; show their complete details at a readable size.
-// חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+// Connect the event to its application handler.
 document.addEventListener('DOMContentLoaded', () => {
- // הגדרת shelf לשימוש בתהליך הנוכחי.
+ // Define shelf for the current operation.
  const shelf = document.getElementById('gamesCardsContainer');
- // הגדרת dialog לשימוש בתהליך הנוכחי.
+ // Define dialog for the current operation.
  const dialog = document.createElement('dialog');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  dialog.className = 'mobile-dialog shelf-detail-dialog';
- // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+ // Update the element attribute and accessible state.
  dialog.setAttribute('aria-labelledby', 'mobileShelfTitle');
- // הגדרת close לשימוש בתהליך הנוכחי.
+ // Define close for the current operation.
  const close = document.createElement('button');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  close.type = 'button';
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  close.className = 'mobile-dialog-close';
- // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+ // Update readable text without interpreting HTML.
  close.textContent = '×';
- // עדכון מאפיין האלמנט, כולל מידע נגיש בעת הצורך.
+ // Update the element attribute and accessible state.
  close.setAttribute('aria-label', 'סגירת פרטי המשחק');
- // הגדרת content לשימוש בתהליך הנוכחי.
+ // Define content for the current operation.
  const content = document.createElement('div');
- // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+ // Apply the next step of the current operation.
  dialog.append(close, content);
- // גישה לרכיב בדף לצורך בנייה או עדכון של הממשק.
+ // Apply the next step of the current operation.
  document.body.append(dialog);
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  close.addEventListener('click', () => dialog.close());
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  shelf.addEventListener('click', event => {
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!matchMedia('(max-width:767.98px)').matches) return;
-  // הגדרת trigger לשימוש בתהליך הנוכחי.
+  // Define trigger for the current operation.
   const trigger = event.target.closest('.flip-card-trigger');
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!trigger) return;
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   event.preventDefault();
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   event.stopImmediatePropagation();
-  // הגדרת detail לשימוש בתהליך הנוכחי.
+  // Define detail for the current operation.
   const detail = trigger.querySelector('.flip-card-back').cloneNode(true);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   detail.removeAttribute('id');
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   detail.removeAttribute('aria-hidden');
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   detail.querySelector('.flip-back-title').id = 'mobileShelfTitle';
-  // הגדרת style לשימוש בתהליך הנוכחי.
+  // Define style for the current operation.
   const style = getComputedStyle(trigger);
-  // הגדרת property לשימוש בתהליך הנוכחי.
+  // Define property for the current operation.
   for (const property of ['--category-ink', '--category-title-color']) {
-   // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+   // Apply the next step of the current operation.
    dialog.style.setProperty(property, style.getPropertyValue(property));
-  // סיום הבלוק או מבנה הנתונים הנוכחי.
+  // Finish the current block or data structure.
   }
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   content.replaceChildren(detail);
-  // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+  // Apply the next step of the current operation.
   dialog.showModal();
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  }, true);
- // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+ // Connect the event to its application handler.
  matchMedia('(max-width:767.98px)').addEventListener('change', event => {
-  // בחירת הפעולה לפי מצב הנתונים או הממשק.
+  // Choose the next step from the current state.
   if (!event.matches && dialog.open) dialog.close();
- // סיום הבלוק או מבנה הנתונים הנוכחי.
+ // Finish the current block or data structure.
  });
-// סיום הבלוק או מבנה הנתונים הנוכחי.
+// Finish the current block or data structure.
 });

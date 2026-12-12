@@ -1,2264 +1,2258 @@
-/* ==========================================================================
-   KUVIYA ("קובייה") - Interactive Sales Training One-Pager Stylesheet
-   Course: Programming 3 (Stage 1)
-   Design Concept: "Playful Clean" (Modern, Accessible, RTL-first)
-   ========================================================================== */
+/* Define the following component appearance or responsive behavior. */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 :root {
-    /* הגדרת מאפיין העיצוב --site-width. */
+    /* Set --site-width for the following component. */
     --site-width: 96rem;
-    /* הגדרת מאפיין העיצוב --site-gutter. */
+    /* Set --site-gutter for the following component. */
     --site-gutter: clamp(1rem, 2vw, 1.5rem);
-    /* הגדרת מאפיין העיצוב --grid-gap. */
+    /* Set --grid-gap for the following component. */
     --grid-gap: clamp(1rem, 1.8vw, 1.75rem);
-    /* הגדרת מאפיין העיצוב --section-space. */
+    /* Set --section-space for the following component. */
     --section-space: clamp(3rem, 6vw, 6rem);
-    /* הגדרת מאפיין העיצוב --section-content-gap. */
+    /* Set --section-content-gap for the following component. */
     --section-content-gap: clamp(1.5rem, 3vw, 2.75rem);
-    /* הגדרת מאפיין העיצוב --panel-space. */
+    /* Set --panel-space for the following component. */
     --panel-space: clamp(1.25rem, 3vw, 2.5rem);
-    /* הגדרת מאפיין העיצוב --section-heading-size. */
+    /* Set --section-heading-size for the following component. */
     --section-heading-size: clamp(1.55rem, calc(2.8vw * var(--unit-text-scale, 1)), 2.15rem);
-    /* הגדרת מאפיין העיצוב --card-heading-size. */
+    /* Set --card-heading-size for the following component. */
     --card-heading-size: 1.2rem;
-    /* הגדרת מאפיין העיצוב --detail-size. */
+    /* Set --detail-size for the following component. */
     --detail-size: 0.875rem;
-    /* הגדרת מאפיין העיצוב --control-height. */
+    /* Set --control-height for the following component. */
     --control-height: 2.75rem;
-    /* הגדרת מאפיין העיצוב --floating-tools-space. */
+    /* Set --floating-tools-space for the following component. */
     --floating-tools-space: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 
     /* Core Brand & Surface Colors */
-    /* הגדרת מאפיין העיצוב --bg-main. */
+    /* Set --bg-main for the following component. */
     --bg-main: #F7F7FD;
-    /* הגדרת מאפיין העיצוב --bg-alt. */
+    /* Set --bg-alt for the following component. */
     --bg-alt: #EDEDFB;
-    /* הגדרת מאפיין העיצוב --surface-white. */
+    /* Set --surface-white for the following component. */
     --surface-white: #FFFFFF;
-    /* הגדרת מאפיין העיצוב --border-subtle. */
+    /* Set --border-subtle for the following component. */
     --border-subtle: #D5D6F1;
-    /* הגדרת מאפיין העיצוב --border-strong. */
+    /* Set --border-strong for the following component. */
     --border-strong: #ACAFE2;
 
     /* Text Colors (WCAG 2.1 AA/AAA Compliant) */
-    /* הגדרת מאפיין העיצוב --text-primary. */
+    /* Set --text-primary for the following component. */
     --text-primary: #252568;
-    /* הגדרת מאפיין העיצוב --text-secondary. */
+    /* Set --text-secondary for the following component. */
     --text-secondary: #454578;
-    /* הגדרת מאפיין העיצוב --text-muted. */
+    /* Set --text-muted for the following component. */
     --text-muted: #585882;
 
     /* Primary Brand Accent */
-    /* הגדרת מאפיין העיצוב --brand-primary. */
+    /* Set --brand-primary for the following component. */
     --brand-primary: #393CCB;
-    /* הגדרת מאפיין העיצוב --brand-primary-hover. */
+    /* Set --brand-primary-hover for the following component. */
     --brand-primary-hover: var(--text-primary);
-    /* הגדרת מאפיין העיצוב --brand-primary-soft. */
+    /* Set --brand-primary-soft for the following component. */
     --brand-primary-soft: #EEEEFC;
-    /* הגדרת מאפיין העיצוב --brand-accent-gold. */
+    /* Set --brand-accent-gold for the following component. */
     --brand-accent-gold: #FFBF47;
 
     /* Category tints */
-    /* הגדרת מאפיין העיצוב --cat-thinking-color. */
+    /* Set --cat-thinking-color for the following component. */
     --cat-thinking-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב --cat-thinking-bg. */
+    /* Set --cat-thinking-bg for the following component. */
     --cat-thinking-bg: #EEEEFC;
-    /* הגדרת מאפיין העיצוב --cat-thinking-border. */
+    /* Set --cat-thinking-border for the following component. */
     --cat-thinking-border: #C4C6F0;
 
-    /* הגדרת מאפיין העיצוב --cat-coop-color. */
+    /* Set --cat-coop-color for the following component. */
     --cat-coop-color: #00B9C7;
-    /* הגדרת מאפיין העיצוב --cat-coop-bg. */
+    /* Set --cat-coop-bg for the following component. */
     --cat-coop-bg: #E4F8F9;
-    /* הגדרת מאפיין העיצוב --cat-coop-border. */
+    /* Set --cat-coop-border for the following component. */
     --cat-coop-border: #A5E4E9;
 
-    /* הגדרת מאפיין העיצוב --cat-speed-color. */
+    /* Set --cat-speed-color for the following component. */
     --cat-speed-color: #FF7865;
-    /* הגדרת מאפיין העיצוב --cat-speed-bg. */
+    /* Set --cat-speed-bg for the following component. */
     --cat-speed-bg: #FFF0ED;
-    /* הגדרת מאפיין העיצוב --cat-speed-border. */
+    /* Set --cat-speed-border for the following component. */
     --cat-speed-border: #FFC6BD;
 
-    /* הגדרת מאפיין העיצוב --cat-strategy-color. */
+    /* Set --cat-strategy-color for the following component. */
     --cat-strategy-color: #7657E8;
-    /* הגדרת מאפיין העיצוב --cat-strategy-bg. */
+    /* Set --cat-strategy-bg for the following component. */
     --cat-strategy-bg: #F1EDFD;
-    /* הגדרת מאפיין העיצוב --cat-strategy-border. */
+    /* Set --cat-strategy-border for the following component. */
     --cat-strategy-border: #D6CAF8;
 
     /* Feedback & Validation States */
-    /* הגדרת מאפיין העיצוב --state-success-color. */
+    /* Set --state-success-color for the following component. */
     --state-success-color: #15803D;
-    /* הגדרת מאפיין העיצוב --state-success-bg. */
+    /* Set --state-success-bg for the following component. */
     --state-success-bg: #DCFCE7;
-    /* הגדרת מאפיין העיצוב --state-success-border. */
+    /* Set --state-success-border for the following component. */
     --state-success-border: #86EFAC;
 
-    /* הגדרת מאפיין העיצוב --state-warning-color. */
+    /* Set --state-warning-color for the following component. */
     --state-warning-color: #B45309;
-    /* הגדרת מאפיין העיצוב --state-warning-bg. */
+    /* Set --state-warning-bg for the following component. */
     --state-warning-bg: #FEF3C7;
-    /* הגדרת מאפיין העיצוב --state-warning-border. */
+    /* Set --state-warning-border for the following component. */
     --state-warning-border: #FDE68A;
 
-    /* הגדרת מאפיין העיצוב --state-danger-color. */
+    /* Set --state-danger-color for the following component. */
     --state-danger-color: #B91C1C;
-    /* הגדרת מאפיין העיצוב --state-danger-bg. */
+    /* Set --state-danger-bg for the following component. */
     --state-danger-bg: #FEE2E2;
-    /* הגדרת מאפיין העיצוב --state-danger-border. */
+    /* Set --state-danger-border for the following component. */
     --state-danger-border: #FCA5A5;
 
     /* Layout & Effects */
-    /* הגדרת מאפיין העיצוב --radius-sm. */
+    /* Set --radius-sm for the following component. */
     --radius-sm: 10px;
-    /* הגדרת מאפיין העיצוב --radius-md. */
+    /* Set --radius-md for the following component. */
     --radius-md: 16px;
-    /* הגדרת מאפיין העיצוב --radius-lg. */
+    /* Set --radius-lg for the following component. */
     --radius-lg: 22px;
-    /* הגדרת מאפיין העיצוב --shadow-soft. */
+    /* Set --shadow-soft for the following component. */
     --shadow-soft: 0 4px 18px rgba(30, 41, 59, 0.06);
-    /* הגדרת מאפיין העיצוב --shadow-hover. */
+    /* Set --shadow-hover for the following component. */
     --shadow-hover: 0 10px 26px rgba(37, 37, 104, 0.10);
-    /* הגדרת מאפיין העיצוב --transition-fast. */
+    /* Set --transition-fast for the following component. */
     --transition-fast: 0.2s ease-in-out;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Base & Accessibility Styles
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 html {
-    /* הגדרת מאפיין העיצוב scroll-behavior. */
+    /* Set scroll-behavior for the following component. */
     scroll-behavior: smooth;
-    /* הגדרת מאפיין העיצוב scroll-padding-top. */
+    /* Set scroll-padding-top for the following component. */
     scroll-padding-top: calc(var(--unit-nav-height, 72px) + 0.75rem);
-    /* הגדרת מאפיין העיצוב scroll-padding-bottom. */
+    /* Set scroll-padding-bottom for the following component. */
     scroll-padding-bottom: var(--floating-tools-space);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 html[data-large-text] {
-    /* הגדרת מאפיין העיצוב --unit-text-scale. */
+    /* Set --unit-text-scale for the following component. */
     --unit-text-scale: 1.25;
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: calc(100% * var(--unit-text-scale));
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 html,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 body,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 button,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 input,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 select,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 textarea {
-    /* הגדרת מאפיין העיצוב font-family. */
+    /* Set font-family for the following component. */
     font-family: 'Rubik', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 body {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1.6;
-    /* הגדרת מאפיין העיצוב overflow-x. */
+    /* Set overflow-x for the following component. */
     overflow-x: clip;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 img, svg, video, canvas {
-    /* הגדרת מאפיין העיצוב max-width. */
+    /* Set max-width for the following component. */
     max-width: 100%;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: auto;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Ensure Flaticon icons align cleanly */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .fi {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: inline-flex;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב justify-content. */
+    /* Set justify-content for the following component. */
     justify-content: center;
-    /* הגדרת מאפיין העיצוב vertical-align. */
+    /* Set vertical-align for the following component. */
     vertical-align: middle;
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .max-w-700 {
-    /* הגדרת מאפיין העיצוב max-width. */
+    /* Set max-width for the following component. */
     max-width: 720px;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .site-container,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: calc(100% - var(--site-gutter) - var(--site-gutter));
-    /* הגדרת מאפיין העיצוב max-width. */
+    /* Set max-width for the following component. */
     max-width: var(--site-width);
-    /* הגדרת מאפיין העיצוב margin-inline. */
+    /* Set margin-inline for the following component. */
     margin-inline: auto;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .site-section {
-    /* הגדרת מאפיין העיצוב padding-block. */
+    /* Set padding-block for the following component. */
     padding-block: var(--section-space);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .section-intro {
-    /* הגדרת מאפיין העיצוב margin-block-end. */
+    /* Set margin-block-end for the following component. */
     margin-block-end: var(--section-content-gap);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .site-panel {
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: var(--panel-space);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .site-grid-gap {
-    /* הגדרת מאפיין העיצוב --bs-gutter-x. */
+    /* Set --bs-gutter-x for the following component. */
     --bs-gutter-x: var(--grid-gap);
-    /* הגדרת מאפיין העיצוב --bs-gutter-y. */
+    /* Set --bs-gutter-y for the following component. */
     --bs-gutter-y: var(--grid-gap);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .btn,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .nav-link,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-toggler {
-    /* הגדרת מאפיין העיצוב min-height. */
+    /* Set min-height for the following component. */
     min-height: var(--control-height);
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .btn {
-    /* הגדרת מאפיין העיצוב --bs-btn-padding-x. */
+    /* Set --bs-btn-padding-x for the following component. */
     --bs-btn-padding-x: 1rem;
-    /* הגדרת מאפיין העיצוב --bs-btn-padding-y. */
+    /* Set --bs-btn-padding-y for the following component. */
     --bs-btn-padding-y: 0.55rem;
-    /* הגדרת מאפיין העיצוב --bs-btn-font-weight. */
+    /* Set --bs-btn-font-weight for the following component. */
     --bs-btn-font-weight: 600;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* הגדרת מאפיין העיצוב main. */
+/* Set main for the following component. */
 main :is(.form-control, .input-group-text) {
-    /* הגדרת מאפיין העיצוב min-height. */
+    /* Set min-height for the following component. */
     min-height: var(--control-height);
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Skip link for keyboard navigation */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .skip-link {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: absolute;
-    /* הגדרת מאפיין העיצוב top. */
+    /* Set top for the following component. */
     top: -100px;
-    /* הגדרת מאפיין העיצוב right. */
+    /* Set right for the following component. */
     right: 16px;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 10px 18px;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-sm);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 700;
-    /* הגדרת מאפיין העיצוב z-index. */
+    /* Set z-index for the following component. */
     z-index: 2000;
-    /* הגדרת מאפיין העיצוב text-decoration. */
+    /* Set text-decoration for the following component. */
     text-decoration: none;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: top var(--transition-fast);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .skip-link:focus {
-    /* הגדרת מאפיין העיצוב top. */
+    /* Set top for the following component. */
     top: 12px;
-    /* הגדרת מאפיין העיצוב outline. */
+    /* Set outline for the following component. */
     outline: 3px solid var(--brand-accent-gold);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Visible Focus Ring for Keyboard Accessibility (WCAG 2.1) */
-/* הגדרת מאפיין העיצוב a. */
+/* Set a for the following component. */
 a:focus-visible,
-/* הגדרת מאפיין העיצוב button. */
+/* Set button for the following component. */
 button:focus-visible,
-/* הגדרת מאפיין העיצוב summary. */
+/* Set summary for the following component. */
 summary:focus-visible,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .btn-check:focus-visible + label,
-/* הגדרת מאפיין העיצוב input. */
+/* Set input for the following component. */
 input:focus-visible,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-trigger:focus-visible,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 [role="button"]:focus-visible,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 [role="radio"]:focus-visible {
-    /* הגדרת מאפיין העיצוב outline. */
+    /* Set outline for the following component. */
     outline: 3px solid var(--brand-primary) !important;
-    /* הגדרת מאפיין העיצוב outline-offset. */
+    /* Set outline-offset for the following component. */
     outline-offset: 2px;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Navigation Bar & Header
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: rgba(255, 255, 255, 0.96);
-    /* הגדרת מאפיין העיצוב backdrop-filter. */
+    /* Set backdrop-filter for the following component. */
     backdrop-filter: blur(10px);
-    /* הגדרת מאפיין העיצוב border-bottom. */
+    /* Set border-bottom for the following component. */
     border-bottom: 3px solid var(--brand-primary);
-    /* הגדרת מאפיין העיצוב padding-top. */
+    /* Set padding-top for the following component. */
     padding-top: 0.65rem;
-    /* הגדרת מאפיין העיצוב padding-bottom. */
+    /* Set padding-bottom for the following component. */
     padding-bottom: 0.65rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-layout {
-    /* הגדרת מאפיין העיצוב max-width. */
+    /* Set max-width for the following component. */
     max-width: var(--site-width);
-    /* הגדרת מאפיין העיצוב column-gap. */
+    /* Set column-gap for the following component. */
     column-gap: clamp(0.75rem, 2vw, 1.75rem);
-    /* הגדרת מאפיין העיצוב row-gap. */
+    /* Set row-gap for the following component. */
     row-gap: 0.65rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-brand {
-    /* הגדרת מאפיין העיצוב padding-block. */
+    /* Set padding-block for the following component. */
     padding-block: 0;
-    /* הגדרת מאפיין העיצוב margin-inline. */
+    /* Set margin-inline for the following component. */
     margin-inline: 0;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .brand-cube-icon {
-    /* הגדרת מאפיין העיצוב flex-shrink. */
+    /* Set flex-shrink for the following component. */
     flex-shrink: 0;
-    /* הגדרת מאפיין העיצוב filter. */
+    /* Set filter for the following component. */
     filter: url("#brand-shelf-palette");
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .brand-palette-filter {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: absolute;
-    /* הגדרת מאפיין העיצוב pointer-events. */
+    /* Set pointer-events for the following component. */
     pointer-events: none;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .brand-title {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1.7rem;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .brand-subtitle {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 0.8rem;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 500;
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1.25;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-nav {
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.5rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-nav .nav-link {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 600;
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1.35;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.55rem 0.85rem;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-sm);
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: background-color var(--transition-fast), color var(--transition-fast);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .nav-link:hover {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary-soft);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-navbar .nav-link.active {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+/* Define the following component appearance or responsive behavior. */
 @media (min-width: 992px) {
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-collapse {
-        /* הגדרת מאפיין העיצוב min-width. */
+        /* Set min-width for the following component. */
         min-width: 0;
-        /* הגדרת מאפיין העיצוב border-inline-start. */
+        /* Set border-inline-start for the following component. */
         border-inline-start: 1px solid var(--border-subtle);
-        /* הגדרת מאפיין העיצוב padding-inline-start. */
+        /* Set padding-inline-start for the following component. */
         padding-inline-start: clamp(0.75rem, 2vw, 1.75rem);
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-nav {
-        /* הגדרת מאפיין העיצוב justify-content. */
+        /* Set justify-content for the following component. */
         justify-content: space-between;
-        /* הגדרת מאפיין העיצוב align-items. */
+        /* Set align-items for the following component. */
         align-items: stretch;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .nav-link {
-        /* הגדרת מאפיין העיצוב height. */
+        /* Set height for the following component. */
         height: 100%;
-        /* הגדרת מאפיין העיצוב justify-content. */
+        /* Set justify-content for the following component. */
         justify-content: center;
-        /* הגדרת מאפיין העיצוב text-align. */
+        /* Set text-align for the following component. */
         text-align: center;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Hero Section & Section Headers
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-banner {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: relative;
-    /* הגדרת מאפיין העיצוב overflow. */
+    /* Set overflow for the following component. */
     overflow: hidden;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #E5E8FA;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-layout {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: relative;
-    /* הגדרת מאפיין העיצוב padding-block. */
+    /* Set padding-block for the following component. */
     padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(3.25rem, 5.5vw, 4.75rem);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-copy {
-    /* הגדרת מאפיין העיצוב max-width. */
+    /* Set max-width for the following component. */
     max-width: 46rem;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: start;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: absolute;
-    /* הגדרת מאפיין העיצוב inset. */
+    /* Set inset for the following component. */
     inset: 0;
-    /* הגדרת מאפיין העיצוב pointer-events. */
+    /* Set pointer-events for the following component. */
     pointer-events: none;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes::before,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes::after,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes > span {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: absolute;
-    /* הגדרת מאפיין העיצוב content. */
+    /* Set content for the following component. */
     content: "";
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: clamp(9rem, 26vw, 24rem);
-    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    /* Set aspect-ratio for the following component. */
     aspect-ratio: 1;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 24%;
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: rotate(42deg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes::before {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-coop-color);
-    /* הגדרת מאפיין העיצוב top. */
+    /* Set top for the following component. */
     top: calc(clamp(9rem, 26vw, 24rem) * -0.65);
-    /* הגדרת מאפיין העיצוב left. */
+    /* Set left for the following component. */
     left: -9%;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes::after {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-speed-color);
-    /* הגדרת מאפיין העיצוב bottom. */
+    /* Set bottom for the following component. */
     bottom: calc(clamp(9rem, 26vw, 24rem) * -0.68);
-    /* הגדרת מאפיין העיצוב left. */
+    /* Set left for the following component. */
     left: -8%;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shapes > span {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #FFCB22;
-    /* הגדרת מאפיין העיצוב right. */
+    /* Set right for the following component. */
     right: -14%;
-    /* הגדרת מאפיין העיצוב bottom. */
+    /* Set bottom for the following component. */
     bottom: -10%;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-banner .custom-btn-primary {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #FFCB22;
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: #FFCB22;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 999px;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-banner .custom-btn-primary:hover,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-banner .custom-btn-primary:focus-visible {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-title {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: clamp(1.65rem, calc(2.6vw * var(--unit-text-scale, 1)), 2.5rem);
-    /* הגדרת מאפיין העיצוב text-wrap. */
+    /* Set text-wrap for the following component. */
     text-wrap: balance;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1.15;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-lead {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1.1rem;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: relative;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    /* Set grid-template-columns for the following component. */
     grid-template-columns: repeat(3, 1fr);
-    /* הגדרת מאפיין העיצוב margin-block. */
+    /* Set margin-block for the following component. */
     margin-block: -1.5rem 1.25rem;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.95rem 0;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-soft);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts a {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב justify-content. */
+    /* Set justify-content for the following component. */
     justify-content: center;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.6rem;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.25rem 0.55rem;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: center;
-    /* הגדרת מאפיין העיצוב text-decoration. */
+    /* Set text-decoration for the following component. */
     text-decoration: none;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 700;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts a + a {
-    /* הגדרת מאפיין העיצוב border-inline-start. */
+    /* Set border-inline-start for the following component. */
     border-inline-start: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts i {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1.45rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts a:hover {
-    /* הגדרת מאפיין העיצוב text-decoration. */
+    /* Set text-decoration for the following component. */
     text-decoration: underline;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+/* Define the following component appearance or responsive behavior. */
 @media (max-width: 575.98px) {
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hero-shapes::before {
-        /* הגדרת מאפיין העיצוב top. */
+        /* Set top for the following component. */
         top: -5rem;
-        /* הגדרת מאפיין העיצוב left. */
+        /* Set left for the following component. */
         left: -6rem;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hero-shapes::after {
-        /* הגדרת מאפיין העיצוב bottom. */
+        /* Set bottom for the following component. */
         bottom: -5.5rem;
-        /* הגדרת מאפיין העיצוב left. */
+        /* Set left for the following component. */
         left: -6.25rem;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hero-shapes > span {
-        /* הגדרת מאפיין העיצוב right. */
+        /* Set right for the following component. */
         right: -7rem;
-        /* הגדרת מאפיין העיצוב bottom. */
+        /* Set bottom for the following component. */
         bottom: -2rem;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hero-shortcuts a {
-        /* הגדרת מאפיין העיצוב flex-direction. */
+        /* Set flex-direction for the following component. */
         flex-direction: column;
-        /* הגדרת מאפיין העיצוב font-size. */
+        /* Set font-size for the following component. */
         font-size: 0.8rem;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .section-title {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: var(--section-heading-size);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .section-alt {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--bg-alt);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .btn-outline-primary {
-    /* הגדרת מאפיין העיצוב --bs-btn-color. */
+    /* Set --bs-btn-color for the following component. */
     --bs-btn-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב --bs-btn-border-color. */
+    /* Set --bs-btn-border-color for the following component. */
     --bs-btn-border-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב --bs-btn-hover-bg. */
+    /* Set --bs-btn-hover-bg for the following component. */
     --bs-btn-hover-bg: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב --bs-btn-hover-border-color. */
+    /* Set --bs-btn-hover-border-color for the following component. */
     --bs-btn-hover-border-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב --bs-btn-active-bg. */
+    /* Set --bs-btn-active-bg for the following component. */
     --bs-btn-active-bg: var(--brand-primary-hover);
-    /* הגדרת מאפיין העיצוב --bs-btn-active-border-color. */
+    /* Set --bs-btn-active-border-color for the following component. */
     --bs-btn-active-border-color: var(--brand-primary-hover);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-btn-primary {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 700;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: all var(--transition-fast);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-btn-primary:hover {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary-hover);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary-hover);
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: translateY(-2px);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* Game Details Card ("פרטי המשחק") */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
+/* Define the following component appearance or responsive behavior. */
 .criteria-showcase-card {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-lg);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-soft);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .criterion-item {
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid transparent;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: transform var(--transition-fast);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .criterion-item:hover {
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: translateX(-4px);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .criterion-age {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-thinking-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-thinking-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .criterion-players {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-coop-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .criterion-time {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-speed-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-speed-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .criterion-icon {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1.5rem;
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 48px;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 48px;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב justify-content. */
+    /* Set justify-content for the following component. */
     justify-content: center;
-    /* הגדרת מאפיין העיצוב flex-shrink. */
+    /* Set flex-shrink for the following component. */
     flex-shrink: 0;
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Section 2: On The Shelves (Category Tabs, Inline Header & 3D Flip Cards)
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tabs-wrapper {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    /* Set grid-template-columns for the following component. */
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: var(--grid-gap);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn {
-    /* הגדרת מאפיין העיצוב min-height. */
+    /* Set min-height for the following component. */
     min-height: clamp(7rem, 11vw, 10rem);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.75rem 0.5rem;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב flex-direction. */
+    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב justify-content. */
+    /* Set justify-content for the following component. */
     justify-content: center;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: clamp(0.45rem, 0.9vw, 0.75rem);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #FFB900;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 2px solid transparent;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: clamp(1rem, 2vw, 1.8rem);
-    /* הגדרת מאפיין העיצוב cursor. */
+    /* Set cursor for the following component. */
     cursor: pointer;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: background-color var(--transition-fast);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn:hover {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #F5AE00;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn .tab-icon {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב place-items. */
+    /* Set place-items for the following component. */
     place-items: center;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn .tab-icon svg {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: clamp(2.25rem, 4vw, 3.75rem);
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: clamp(2.25rem, 4vw, 3.75rem);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn .tab-label {
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: clamp(0.95rem, calc(1.5vw * var(--unit-text-scale, 1)), 1.4rem);
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1.2;
-    /* הגדרת מאפיין העיצוב overflow-wrap. */
+    /* Set overflow-wrap for the following component. */
     overflow-wrap: anywhere;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .tab-selection-label {
-    /* הגדרת מאפיין העיצוב visibility. */
+    /* Set visibility for the following component. */
     visibility: hidden;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.15em 0.6em;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 999px;
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: var(--surface-white);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 0.875rem;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 700;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn[aria-selected="true"] {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-tab-btn[aria-selected="true"] .tab-selection-label {
-    /* הגדרת מאפיין העיצוב visibility. */
+    /* Set visibility for the following component. */
     visibility: visible;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Inline Category Header (Integrated directly into page, no box/card) */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .category-inline-header {
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.5rem 0;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* 3D Flip Card Component for the 20 Games */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 #gamesCardsContainer > .col,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-scene {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    /* Set grid-template-columns for the following component. */
     grid-template-columns: minmax(0, 1fr);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-scene {
-    /* הגדרת מאפיין העיצוב perspective. */
+    /* Set perspective for the following component. */
     perspective: 1000px;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-trigger {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב grid-template-columns. */
+    /* Set grid-template-columns for the following component. */
     grid-template-columns: minmax(0, 1fr);
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 100%;
-    /* הגדרת מאפיין העיצוב transform-style. */
+    /* Set transform-style for the following component. */
     transform-style: preserve-3d;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-    /* הגדרת מאפיין העיצוב cursor. */
+    /* Set cursor for the following component. */
     cursor: pointer;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: none;
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: transparent;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: inherit;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Flip on click / keyboard toggle */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-trigger.is-flipped {
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: rotateY(180deg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-face {
-    /* הגדרת מאפיין העיצוב grid-area. */
+    /* Set grid-area for the following component. */
     grid-area: 1 / 1;
-    /* הגדרת מאפיין העיצוב min-width. */
+    /* Set min-width for the following component. */
     min-width: 0;
-    /* הגדרת מאפיין העיצוב backface-visibility. */
+    /* Set backface-visibility for the following component. */
     backface-visibility: hidden;
-    /* הגדרת מאפיין העיצוב -webkit-backface-visibility. */
+    /* Set -webkit-backface-visibility for the following component. */
     -webkit-backface-visibility: hidden;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1.5px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-soft);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1rem;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.75rem;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב flex-direction. */
+    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* הגדרת מאפיין העיצוב justify-content. */
+    /* Set justify-content for the following component. */
     justify-content: space-between;
-    /* הגדרת מאפיין העיצוב overflow. */
+    /* Set overflow for the following component. */
     overflow: hidden;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Front Face: Game Photo + Game Title */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-front {
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: center;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-img-wrapper {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 100%;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 12.125rem;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב place-items. */
+    /* Set place-items for the following component. */
     place-items: center;
-    /* הגדרת מאפיין העיצוב flex-shrink. */
+    /* Set flex-shrink for the following component. */
     flex-shrink: 0;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.5rem;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-img {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: min(100%, 9rem);
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 11rem;
-    /* הגדרת מאפיין העיצוב object-fit. */
+    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: block;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-title {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: var(--card-heading-size);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב margin-bottom. */
+    /* Set margin-bottom for the following component. */
     margin-bottom: 0.25rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-hint {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: var(--detail-size);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-muted);
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: inline-flex;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.3rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Back Face: Short Description + Age, Players & Duration */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-back {
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: rotateY(180deg);
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: right;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-cooperative {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-coop-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-strategy {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-strategy-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-strategy-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-speed {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-speed-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-speed-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-thinking {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-thinking-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-thinking-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-back-title {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: var(--card-heading-size);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב border-bottom. */
+    /* Set border-bottom for the following component. */
     border-bottom: 1px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב padding-bottom. */
+    /* Set padding-bottom for the following component. */
     padding-bottom: 0.4rem;
-    /* הגדרת מאפיין העיצוב margin-bottom. */
+    /* Set margin-bottom for the following component. */
     margin-bottom: 0.5rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-back-desc {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1rem;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* הגדרת מאפיין העיצוב line-height. */
+    /* Set line-height for the following component. */
     line-height: 1.45;
-    /* הגדרת מאפיין העיצוב margin-bottom. */
+    /* Set margin-bottom for the following component. */
     margin-bottom: 0.6rem;
-    /* הגדרת מאפיין העיצוב flex-grow. */
+    /* Set flex-grow for the following component. */
     flex-grow: 1;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .flip-back-metrics {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.55rem 0.65rem;
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 0.95rem;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב flex-direction. */
+    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.25rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Section 3: Box Secret (Interactive Hotspot)
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 #box-secret {
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background:
-        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        /* Define the following component appearance or responsive behavior. */
         radial-gradient(ellipse 15rem 11rem at 0 0, #FFCB22 99%, transparent),
-        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        /* Define the following component appearance or responsive behavior. */
         radial-gradient(ellipse 12rem 9rem at 0 100%, var(--cat-coop-color) 99%, transparent),
-        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        /* Define the following component appearance or responsive behavior. */
         radial-gradient(ellipse 14rem 9rem at 100% 100%, var(--cat-speed-color) 99%, transparent),
-        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        /* Define the following component appearance or responsive behavior. */
         #E9EEFB;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .game-box-visual {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: relative;
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: min(100%, 740px);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .game-box-visual img {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: block;
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 100%;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: auto;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-pin {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב place-items. */
+    /* Set place-items for the following component. */
     place-items: center;
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: max(44px, 2.5rem);
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: max(44px, 2.5rem);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 3px solid var(--surface-white);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 50%;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #FFCB22;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: absolute;
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: translate(-50%, -50%);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-pin-1 { left: 69.3%; top: 85%; }
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-pin-2 { left: 58.4%; top: 85%; }
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-pin-3 { left: 47.9%; top: 85%; }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-pin:hover {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+/* Define the following component appearance or responsive behavior. */
 @media (max-width: 519.98px) {
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hotspot-pin-1 { left: 74%; }
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hotspot-pin-2 { top: 80%; }
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .hotspot-pin-3 { left: 43%; }
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-detail {
-    /* הגדרת מאפיין העיצוב --crop-left. */
+    /* Set --crop-left for the following component. */
     --crop-left: 493;
-    /* הגדרת מאפיין העיצוב --crop-top. */
+    /* Set --crop-top for the following component. */
     --crop-top: 1171;
-    /* הגדרת מאפיין העיצוב --crop-width. */
+    /* Set --crop-width for the following component. */
     --crop-width: 380;
-    /* הגדרת מאפיין העיצוב --crop-height. */
+    /* Set --crop-height for the following component. */
     --crop-height: 153;
-    /* הגדרת מאפיין העיצוב aspect-ratio. */
+    /* Set aspect-ratio for the following component. */
     aspect-ratio: var(--crop-width) / var(--crop-height);
-    /* הגדרת מאפיין העיצוב margin-inline. */
+    /* Set margin-inline for the following component. */
     margin-inline: auto;
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: url("../assets/images/games/monopoly-deal-box.jpg") no-repeat;
     /* Crop to the three printed symbols as one strip. */
-    /* הגדרת מאפיין העיצוב background-size. */
+    /* Set background-size for the following component. */
     background-size: calc(114900% / var(--crop-width)) auto;
-    /* הגדרת מאפיין העיצוב background-position. */
+    /* Set background-position for the following component. */
     background-position:
-        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        /* Define the following component appearance or responsive behavior. */
         calc(100% * var(--crop-left) / (1149 - var(--crop-width)))
-        /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+        /* Define the following component appearance or responsive behavior. */
         calc(100% * var(--crop-top) / (1369 - var(--crop-height)));
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .hotspot-explanation {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.5rem;
-    /* הגדרת מאפיין העיצוב padding-inline-start. */
+    /* Set padding-inline-start for the following component. */
     padding-inline-start: 1.35em;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: start;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .floating-tools {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: fixed;
-    /* הגדרת מאפיין העיצוב inset-block-end. */
+    /* Set inset-block-end for the following component. */
     inset-block-end: calc(0.85rem + env(safe-area-inset-bottom, 0px));
-    /* הגדרת מאפיין העיצוב inset-inline-end. */
+    /* Set inset-inline-end for the following component. */
     inset-inline-end: calc(0.85rem + env(safe-area-inset-left, 0px));
-    /* הגדרת מאפיין העיצוב z-index. */
+    /* Set z-index for the following component. */
     z-index: 1035;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.5rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .floating-tool {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: grid;
-    /* הגדרת מאפיין העיצוב place-items. */
+    /* Set place-items for the following component. */
     place-items: center;
-    /* הגדרת מאפיין העיצוב inline-size. */
+    /* Set inline-size for the following component. */
     inline-size: max(64px, 4rem);
-    /* הגדרת מאפיין העיצוב block-size. */
+    /* Set block-size for the following component. */
     block-size: max(64px, 4rem);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 2px solid var(--surface-white);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 50%;
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: 0 3px 12px rgb(37 37 104 / 25%);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .floating-tool-accessibility {
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .floating-tool-accessibility:hover {
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .floating-tool-glossary {
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 0;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 0.6rem;
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: transparent;
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: none;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-image-filter {
-    /* הגדרת מאפיין העיצוב position. */
+    /* Set position for the following component. */
     position: absolute;
-    /* הגדרת מאפיין העיצוב pointer-events. */
+    /* Set pointer-events for the following component. */
     pointer-events: none;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .floating-tool-glossary img {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: block;
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: auto;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 3.65rem;
-    /* הגדרת מאפיין העיצוב filter. */
+    /* Set filter for the following component. */
     filter: none;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog #unitTextSize[aria-pressed="true"] {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: min(25rem, calc(100% - 2rem));
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1.5rem;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: center;
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: var(--surface-white);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog::backdrop,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog::backdrop {
-    /* הגדרת מאפיין העיצוב background. */
+    /* Set background for the following component. */
     background: rgba(37, 37, 104, 0.55);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: min(23rem, calc(100% - 2rem));
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 2.75rem 2rem 2rem;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: center;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog-header {
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: block;
-    /* הגדרת מאפיין העיצוב padding-inline. */
+    /* Set padding-inline for the following component. */
     padding-inline: 1.5rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog-header form {
-    /* הגדרת מאפיין העיצוב margin. */
+    /* Set margin for the following component. */
     margin: 0;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog .dialog-close,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog .dialog-close {
-    /* הגדרת מאפיין העיצוב inset-inline-start. */
+    /* Set inset-inline-start for the following component. */
     inset-inline-start: 0.5rem;
-    /* הגדרת מאפיין העיצוב inset-inline-end. */
+    /* Set inset-inline-end for the following component. */
     inset-inline-end: auto;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog #unitTextSize {
-    /* הגדרת מאפיין העיצוב min-inline-size. */
+    /* Set min-inline-size for the following component. */
     min-inline-size: 10rem;
-    /* הגדרת מאפיין העיצוב min-block-size. */
+    /* Set min-block-size for the following component. */
     min-block-size: 2.75rem;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.6rem 1.25rem;
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1.05rem;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 600;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: min(34rem, calc(100% - 1rem));
-    /* הגדרת מאפיין העיצוב max-height. */
+    /* Set max-height for the following component. */
     max-height: calc(100dvh - 1rem);
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: start;
-    /* הגדרת מאפיין העיצוב overscroll-behavior. */
+    /* Set overscroll-behavior for the following component. */
     overscroll-behavior: contain;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog details {
-    /* הגדרת מאפיין העיצוב border-top. */
+    /* Set border-top for the following component. */
     border-top: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog summary {
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.65rem 0.4rem;
-    /* הגדרת מאפיין העיצוב min-height. */
+    /* Set min-height for the following component. */
     min-height: var(--control-height);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 600;
-    /* הגדרת מאפיין העיצוב cursor. */
+    /* Set cursor for the following component. */
     cursor: pointer;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .glossary-dialog details p {
-    /* הגדרת מאפיין העיצוב margin. */
+    /* Set margin for the following component. */
     margin: 0 0.4rem 0.75rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .simulation-feedback-box:not(:empty) {
-    /* הגדרת מאפיין העיצוב margin-block-start. */
+    /* Set margin-block-start for the following component. */
     margin-block-start: 1.5rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Section 4: Client Simulation (Matches User Attached Screenshot)
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .simulation-stage-card {
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .customer-label {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1.05rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .customer-quote-text {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: clamp(1.15rem, calc(2.2vw * var(--unit-text-scale, 1)), 1.45rem);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 500;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1rem 1.25rem;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב border-right. */
+    /* Set border-right for the following component. */
     border-right: 5px solid var(--brand-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Simulation Option Card (Exact layout from screenshot) */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-option-card {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 2px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.85rem;
-    /* הגדרת מאפיין העיצוב cursor. */
+    /* Set cursor for the following component. */
     cursor: pointer;
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 100%;
-    /* הגדרת מאפיין העיצוב text-align. */
+    /* Set text-align for the following component. */
     text-align: center;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: all var(--transition-fast);
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב flex-direction. */
+    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* הגדרת מאפיין העיצוב justify-content. */
+    /* Set justify-content for the following component. */
     justify-content: space-between;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-option-card:hover {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב transform. */
+    /* Set transform for the following component. */
     transform: translateY(-3px);
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-hover);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-option-card.selected-correct {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-success-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #F8FFF9;
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: 0 0 0 3px var(--state-success-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-option-card.selected-wrong {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-danger-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: #FFF9F9;
-    /* הגדרת מאפיין העיצוב box-shadow. */
+    /* Set box-shadow for the following component. */
     box-shadow: 0 0 0 3px var(--state-danger-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-banner {
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1.15rem 0.85rem;
-    /* הגדרת מאפיין העיצוב margin-bottom. */
+    /* Set margin-bottom for the following component. */
     margin-bottom: 1rem;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב flex-direction. */
+    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* הגדרת מאפיין העיצוב align-items. */
+    /* Set align-items for the following component. */
     align-items: center;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.45rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-blue {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-thinking-bg);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--cat-thinking-color);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-green {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-orange {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-speed-bg);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-purple {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-strategy-bg);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-photo {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 100%;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 110px;
-    /* הגדרת מאפיין העיצוב object-fit. */
+    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 10px;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-title {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: var(--card-heading-size);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב margin. */
+    /* Set margin for the following component. */
     margin: 0;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-card-subtitle {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 0.8rem;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 600;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-metrics-list {
-    /* הגדרת מאפיין העיצוב list-style. */
+    /* Set list-style for the following component. */
     list-style: none;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0;
-    /* הגדרת מאפיין העיצוב margin. */
+    /* Set margin for the following component. */
     margin: 0;
-    /* הגדרת מאפיין העיצוב display. */
+    /* Set display for the following component. */
     display: flex;
-    /* הגדרת מאפיין העיצוב flex-direction. */
+    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* הגדרת מאפיין העיצוב gap. */
+    /* Set gap for the following component. */
     gap: 0.5rem;
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 1rem;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 500;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-feedback-alert {
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1.25rem;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1.5px solid transparent;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-feedback-alert.feedback-correct {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--state-success-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-success-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: #064E3B;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .sim-feedback-alert.feedback-wrong {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--state-danger-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-danger-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: #7F1D1D;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* ==========================================================================
-   Section 5: Takeaway ("צידה לדרך") Form & Result Cards
-   ========================================================================== */
+/* Define the following component appearance or responsive behavior. */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .takeaway-form-card,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .takeaway-result-panel {
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .mission-prompt-box {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary-soft);
-    /* הגדרת מאפיין העיצוב border-right. */
+    /* Set border-right for the following component. */
     border-right: 4px solid var(--brand-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--text-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .form-section-box {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .question-error {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--state-danger-color);
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 600;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 [data-question]:has(.question-error:not([hidden])),
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 [data-question] .form-control[aria-invalid="true"] {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-danger-color);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-check-card {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-sm);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.6rem 2rem 0.6rem 0.75rem;
-    /* הגדרת מאפיין העיצוב transition. */
+    /* Set transition for the following component. */
     transition: border-color var(--transition-fast);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .custom-check-card:hover {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .radio-pill-label {
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 600;
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 0.6rem 0.5rem;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .btn-check:checked + .radio-pill-label {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .empty-state-icon {
-    /* הגדרת מאפיין העיצוב font-size. */
+    /* Set font-size for the following component. */
     font-size: 2.5rem;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Validation & Feedback Boxes in Result Panel */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .assessment-status-box {
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1rem 1.15rem;
-    /* הגדרת מאפיין העיצוב margin-bottom. */
+    /* Set margin-bottom for the following component. */
     margin-bottom: 1rem;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1.5px solid transparent;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .status-complete-success {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--state-success-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-success-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: #064E3B;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .status-partial {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--state-warning-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-warning-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: #78350F;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .status-error {
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--state-danger-bg);
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--state-danger-border);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: #7F1D1D;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Matched Game Result Card */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .matched-game-card {
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 2px solid var(--border-subtle);
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* הגדרת מאפיין העיצוב padding. */
+    /* Set padding for the following component. */
     padding: 1.25rem;
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .matched-game-card.alternative-card {
-    /* הגדרת מאפיין העיצוב border-color. */
+    /* Set border-color for the following component. */
     border-color: var(--cat-coop-color);
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .result-game-photo {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 140px;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 110px;
-    /* הגדרת מאפיין העיצוב object-fit. */
+    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .alt-game-photo {
-    /* הגדרת מאפיין העיצוב width. */
+    /* Set width for the following component. */
     width: 90px;
-    /* הגדרת מאפיין העיצוב height. */
+    /* Set height for the following component. */
     height: 75px;
-    /* הגדרת מאפיין העיצוב object-fit. */
+    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* הגדרת מאפיין העיצוב border-radius. */
+    /* Set border-radius for the following component. */
     border-radius: 8px;
-    /* הגדרת מאפיין העיצוב border. */
+    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Footer & Responsive Adjustments
    ========================================================================== */
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .site-footer {
-    /* הגדרת מאפיין העיצוב padding-block. */
+    /* Set padding-block for the following component. */
     padding-block: 3rem calc(3rem + var(--floating-tools-space));
-    /* הגדרת מאפיין העיצוב background-color. */
+    /* Set background-color for the following component. */
     background-color: var(--text-primary);
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white);
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .site-footer .text-muted,
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .footer-links a {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--surface-white) !important;
-    /* הגדרת מאפיין העיצוב text-decoration. */
+    /* Set text-decoration for the following component. */
     text-decoration: none;
-    /* הגדרת מאפיין העיצוב font-weight. */
+    /* Set font-weight for the following component. */
     font-weight: 500;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .footer-links a:hover {
-    /* הגדרת מאפיין העיצוב color. */
+    /* Set color for the following component. */
     color: var(--brand-accent-gold) !important;
-    /* הגדרת מאפיין העיצוב text-decoration. */
+    /* Set text-decoration for the following component. */
     text-decoration: underline;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+/* Define the following component appearance or responsive behavior. */
 @media (max-width: 991.98px) {
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-collapse.show {
-        /* הגדרת מאפיין העיצוב max-height. */
+        /* Set max-height for the following component. */
         max-height: calc(100dvh - var(--unit-nav-height, 72px) - 1rem);
-        /* הגדרת מאפיין העיצוב overflow-y. */
+        /* Set overflow-y for the following component. */
         overflow-y: auto;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-nav {
-        /* הגדרת מאפיין העיצוב padding. */
+        /* Set padding for the following component. */
         padding: 0.6rem 0.25rem 0.25rem;
-        /* הגדרת מאפיין העיצוב border-block-start. */
+        /* Set border-block-start for the following component. */
         border-block-start: 1px solid var(--border-subtle);
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .category-tabs-wrapper {
-        /* הגדרת מאפיין העיצוב grid-template-columns. */
+        /* Set grid-template-columns for the following component. */
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+/* Define the following component appearance or responsive behavior. */
 @media (max-width: 575.98px) {
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .category-tab-btn {
-        /* הגדרת מאפיין העיצוב padding. */
+        /* Set padding for the following component. */
         padding: 0.75rem 0.5rem;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .form-actions > .btn {
-        /* הגדרת מאפיין העיצוב width. */
+        /* Set width for the following component. */
         width: 100%;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .radio-pill-label {
-        /* הגדרת מאפיין העיצוב height. */
+        /* Set height for the following component. */
         height: 100%;
-        /* הגדרת מאפיין העיצוב padding-inline. */
+        /* Set padding-inline for the following component. */
         padding-inline: 0.35rem;
-        /* הגדרת מאפיין העיצוב overflow-wrap. */
+        /* Set overflow-wrap for the following component. */
         overflow-wrap: anywhere;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
-/* החלת הכללים הבאים רק כאשר תנאי התצוגה מתקיים. */
+/* Define the following component appearance or responsive behavior. */
 @media (prefers-reduced-motion: reduce) {
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     html {
-        /* הגדרת מאפיין העיצוב scroll-behavior. */
+        /* Set scroll-behavior for the following component. */
         scroll-behavior: auto;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .flip-card-trigger,
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .sim-option-card,
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .category-tab-btn,
-    /* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+    /* Define the following component appearance or responsive behavior. */
     .skip-link {
-        /* הגדרת מאפיין העיצוב transition. */
+        /* Set transition for the following component. */
         transition: none;
-    /* סיום קבוצת כללי העיצוב. */
+    /* Define the following component appearance or responsive behavior. */
     }
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
 
 /* Keyboard focus stays visible on the native glossary and dialog controls. */
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 :is(.footer-brand, .nav-link, .footer-links a, .glossary-dialog summary, .dialog-close, #unitTextSize):focus-visible {
-    /* הגדרת מאפיין העיצוב outline. */
+    /* Set outline for the following component. */
     outline: 3px solid #2383ac;
-    /* הגדרת מאפיין העיצוב outline-offset. */
+    /* Set outline-offset for the following component. */
     outline-offset: 4px;
-/* סיום קבוצת כללי העיצוב. */
+/* Define the following component appearance or responsive behavior. */
 }
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .footer-brand { color: inherit; text-decoration: none; }
-/* כללי עיצוב לרכיבים המצוינים בבורר הבא. */
+/* Define the following component appearance or responsive behavior. */
 .learner-greeting { font-weight: 600; font-size: 1rem; }

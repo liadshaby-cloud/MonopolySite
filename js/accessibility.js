@@ -1,32 +1,36 @@
-// הגדרת התנהגות מקלדת משלימה לאחר יצירת ממשק האתר.
+// Connect the event to its application handler.
 document.addEventListener('DOMContentLoaded', () => {
-    // איתור תפריט הניווט המתקפל במובייל.
+    // Define navigationMenu for the current operation.
     const navigationMenu = document.getElementById('navbarContent');
-    // איתור הכפתור שפתח את תפריט הניווט.
+    // Define navigationToggle for the current operation.
     const navigationToggle = document.querySelector('[data-bs-target="#navbarContent"]');
-    // סגירת התפריט באמצעות Escape והחזרת המיקוד לכפתור הפתיחה.
+    // Connect the event to its application handler.
     navigationMenu.addEventListener('keydown', event => {
-        // טיפול רק במקש הסגירה כאשר התפריט מוצג.
+        // Choose the next step from the current state.
         if (event.key !== 'Escape' || !navigationMenu.classList.contains('show')) return;
-        // מניעת פעולה נוספת של אותו מקש.
+        // Apply the next step of the current operation.
         event.preventDefault();
-        // סגירת תפריט Bootstrap דרך הממשק הציבורי שלו.
+        // Apply the next step of the current operation.
         bootstrap.Collapse.getOrCreateInstance(navigationMenu).hide();
-        // שמירת רצף מקלדת ברור לאחר הסגירה.
+        // Apply the next step of the current operation.
         navigationToggle.focus();
+    // Finish the current block or data structure.
     });
-    // מעבר מיקוד לתוכן המבוקש לאחר הפעלת קישור ניווט פנימי.
+    // Apply the next step of the current operation.
     document.querySelectorAll('.nav-link, .footer-links a, .skip-link').forEach(navigationLink => {
-        // תמיכה בהפעלה בעכבר או במקש Enter באמצעות אירוע click הטבעי.
+        // Connect the event to its application handler.
         navigationLink.addEventListener('click', () => {
-            // איתור סקשן היעד מתוך הקישור הפנימי.
+            // Define destination for the current operation.
             const destination = document.getElementById(navigationLink.hash.slice(1));
-            // דילוג על קישור ללא יעד תקין בדף.
+            // Choose the next step from the current state.
             if (!destination) return;
-            // אפשרות למיקוד יזום בלי להוסיף תחנת Tab נוספת.
+            // Update the element attribute and accessible state.
             destination.setAttribute('tabindex', '-1');
-            // העברת המיקוד לאחר הטיפול הטבעי בקישור.
+            // Apply the next step of the current operation.
             requestAnimationFrame(() => destination.focus({preventScroll: true}));
+        // Finish the current block or data structure.
         });
+    // Finish the current block or data structure.
     });
+// Finish the current block or data structure.
 });

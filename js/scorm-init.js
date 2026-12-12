@@ -1,134 +1,138 @@
 /* SCORM 1.2 session lifecycle and learner personalization. */
-// ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+// Apply the next step of the current operation.
 (function () {
-    // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+    // Apply the next step of the current operation.
     "use strict";
-    // הגדרת state לשימוש בתהליך הנוכחי.
+    // Define state for the current operation.
     const state = { connected: false, closed: false, mode: "normal" };
-    // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+    // Apply the next step of the current operation.
     window.kubiyaScorm = state;
 
-    // הגדרת showNotice לשימוש בתהליך הנוכחי.
+    // Define showNotice for the current operation.
     function showNotice(message) {
-        // הגדרת notice לשימוש בתהליך הנוכחי.
+        // Define notice for the current operation.
         const notice = document.getElementById("scormConnectionNotice");
-        // בחירת הפעולה לפי מצב הנתונים או הממשק.
+        // Choose the next step from the current state.
         if (!notice) return;
-        // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+        // Update readable text without interpreting HTML.
         notice.textContent = message;
-        // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+        // Apply the next step of the current operation.
         notice.hidden = false;
-    // סיום הבלוק או מבנה הנתונים הנוכחי.
+    // Finish the current block or data structure.
     }
 
-    // הגדרת displayName לשימוש בתהליך הנוכחי.
+    // Define displayName for the current operation.
     function displayName(rawName) {
-        // בחירת הפעולה לפי מצב הנתונים או הממשק.
+        // Choose the next step from the current state.
         if (typeof rawName !== "string" || !rawName.trim()) return "ברוכים הבאים!";
-        // הגדרת parts לשימוש בתהליך הנוכחי.
+        // Define parts for the current operation.
         const parts = rawName.split(",");
-        // בחירת הפעולה לפי מצב הנתונים או הממשק.
+        // Choose the next step from the current state.
         if (parts.length < 2) return "ברוכים הבאים, " + rawName.trim() + "!";
-        // הגדרת given לשימוש בתהליך הנוכחי.
+        // Define given for the current operation.
         const given = parts.slice(1).join(",").trim();
-        // הגדרת family לשימוש בתהליך הנוכחי.
+        // Define family for the current operation.
         const family = parts[0].trim();
-        // החזרת תוצאת הפעולה לקוד שקרא לה.
-        return "ברוכים הבאים, " + [given, family].filter(Boolean).join(" ") + "!";
-    // סיום הבלוק או מבנה הנתונים הנוכחי.
+        // Define fullName for the current operation.
+        const fullName = [given, family].filter(Boolean).join(" ");
+        // Return the result to the caller.
+        return fullName ? "ברוכים הבאים, " + fullName + "!" : "ברוכים הבאים!";
+    // Finish the current block or data structure.
     }
 
-    // הגדרת start לשימוש בתהליך הנוכחי.
+    // Define start for the current operation.
     function start() {
-        // הגדרת greeting לשימוש בתהליך הנוכחי.
+        // Define greeting for the current operation.
         const greeting = document.getElementById("scormLearnerGreeting");
-        // הגדרת api לשימוש בתהליך הנוכחי.
+        // Define api for the current operation.
         const api = window.pipwerks && window.pipwerks.SCORM;
-        // בחירת הפעולה לפי מצב הנתונים או הממשק.
+        // Choose the next step from the current state.
         if (!api) {
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             showNotice("האתר פועל במצב תרגול. אפשר לבצע את הפעילויות, אך התשובות והציון לא יישמרו במודל.");
-            // החזרת תוצאת הפעולה לקוד שקרא לה.
+            // Return the result to the caller.
             return;
-        // סיום הבלוק או מבנה הנתונים הנוכחי.
+        // Finish the current block or data structure.
         }
-        // ניסיון לבצע פעולה שעלולה להיכשל בסביבת המשתמש.
+        // Apply the next step of the current operation.
         try {
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             api.version = "1.2";
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             state.closed = false;
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             state.connected = api.init() === true;
-            // בחירת הפעולה לפי מצב הנתונים או הממשק.
+            // Choose the next step from the current state.
             if (!state.connected) {
-                // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+                // Apply the next step of the current operation.
                 showNotice("האתר פועל במצב תרגול. אפשר לבצע את הפעילויות, אך התשובות והציון לא יישמרו במודל.");
-                // החזרת תוצאת הפעולה לקוד שקרא לה.
+                // Return the result to the caller.
                 return;
-            // סיום הבלוק או מבנה הנתונים הנוכחי.
+            // Finish the current block or data structure.
             }
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             state.mode = api.get("cmi.core.lesson_mode") || "normal";
-            // הגדרת name לשימוש בתהליך הנוכחי.
+            // Define name for the current operation.
             const name = api.get("cmi.core.student_name") || "";
-            // בחירת הפעולה לפי מצב הנתונים או הממשק.
+            // Choose the next step from the current state.
             if (greeting) {
-                // עדכון טקסט האלמנט ללא פירוש תוכן כקוד HTML.
+                // Update readable text without interpreting HTML.
                 greeting.textContent = displayName(name);
-                // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+                // Apply the next step of the current operation.
                 greeting.hidden = false;
-            // סיום הבלוק או מבנה הנתונים הנוכחי.
+            // Finish the current block or data structure.
             }
-            // בחירת הפעולה לפי מצב הנתונים או הממשק.
+            // Choose the next step from the current state.
             if (state.mode === "review" || state.mode === "preview" || state.mode === "browse") {
-                // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+                // Apply the next step of the current operation.
                 showNotice("היחידה פתוחה במצב צפייה או תצוגה מקדימה. נתוני ההערכה לא יישלחו למודל.");
-            // סיום הבלוק או מבנה הנתונים הנוכחי.
+            // Finish the current block or data structure.
             }
-        // סיום הבלוק או מבנה הנתונים הנוכחי.
+        // Finish the current block or data structure.
         } catch (error) {
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             console.warn("SCORM initialization failed:", error);
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             showNotice("לא ניתן להתחבר למודל. ניתן לתרגל באתר, אך התשובות והציון לא יישמרו.");
-        // סיום הבלוק או מבנה הנתונים הנוכחי.
+        // Finish the current block or data structure.
         }
-    // סיום הבלוק או מבנה הנתונים הנוכחי.
+    // Finish the current block or data structure.
     }
 
-    // הגדרת close לשימוש בתהליך הנוכחי.
+    // Define close for the current operation.
     function close() {
-        // בחירת הפעולה לפי מצב הנתונים או הממשק.
+        // Choose the next step from the current state.
         if (!state.connected || state.closed) return;
-        // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+        // Apply the next step of the current operation.
+        window.kubiyaProgress?.save();
+        // Apply the next step of the current operation.
         state.closed = true;
-        // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+        // Apply the next step of the current operation.
         state.connected = false;
-        // ניסיון לבצע פעולה שעלולה להיכשל בסביבת המשתמש.
+        // Apply the next step of the current operation.
         try {
-            // הגדרת api לשימוש בתהליך הנוכחי.
+            // Define api for the current operation.
             const api = window.pipwerks && window.pipwerks.SCORM;
-            // בחירת הפעולה לפי מצב הנתונים או הממשק.
+            // Choose the next step from the current state.
             if (api) api.quit();
-        // סיום הבלוק או מבנה הנתונים הנוכחי.
+        // Finish the current block or data structure.
         } catch (error) {
-            // ביצוע שלב נוסף בפעולה הנוכחית של היחידה.
+            // Apply the next step of the current operation.
             console.warn("SCORM session closing failed:", error);
-        // סיום הבלוק או מבנה הנתונים הנוכחי.
+        // Finish the current block or data structure.
         }
-    // סיום הבלוק או מבנה הנתונים הנוכחי.
+    // Finish the current block or data structure.
     }
-    // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+    // Connect the event to its application handler.
     document.addEventListener("DOMContentLoaded", start);
-    // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+    // Connect the event to its application handler.
     window.addEventListener("pagehide", close);
     // A page restored from the back/forward cache needs a fresh LMS session.
-    // חיבור פעולת המשתמש או אירוע הדפדפן לטיפול המתאים.
+    // Connect the event to its application handler.
     window.addEventListener("pageshow", event => {
-        // בחירת הפעולה לפי מצב הנתונים או הממשק.
+        // Choose the next step from the current state.
         if (event.persisted && state.closed) start();
-    // סיום הבלוק או מבנה הנתונים הנוכחי.
+    // Finish the current block or data structure.
     });
-// סיום הבלוק או מבנה הנתונים הנוכחי.
+// Finish the current block or data structure.
 }());
