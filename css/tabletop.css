@@ -4125,3 +4125,65 @@ textarea:focus-visible {
     #hero .hero-mobile-art, #hero .hero-desktop-art { display: none !important; }
     #hero .hero-layout { background: transparent; }
 }
+
+/* Keep the packaging centered until a hotspot is opened; use grid placement
+   instead of a width-dependent translation on desktop. */
+@media (min-width: 768px) {
+    #box-secret .box-learning-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(16px, 2.5vw, 36px);
+        align-items: start;
+    }
+    #box-secret .box-learning-layout .game-box-visual {
+        grid-column: 1;
+        grid-row: 1;
+        transform: none;
+        min-width: 0;
+        width: min(100%, 740px);
+        margin-inline: auto;
+    }
+    #box-secret .box-learning-layout:not(.has-open-explanation) .box-explanation-slot {
+        display: none;
+    }
+    #box-secret .box-learning-layout.has-open-explanation {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    }
+    #box-secret .box-explanation-slot {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        max-width: 100%;
+    }
+    #box-secret .box-inline-explanation {
+        min-width: 0;
+        overflow-wrap: break-word;
+        padding: clamp(12px, 1.6vw, 24px);
+    }
+    #box-secret .hotspot-lens button { min-width: 0; }
+    #box-secret .hotspot-tile-label { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    #box-secret .box-learning-layout .game-box-visual {
+        width: min(100%, 460px);
+    }
+    #box-secret .hotspot-lens {
+        width: 60%;
+        gap: 4px;
+    }
+    #box-secret .hotspot-lens button { padding: 4px 2px; gap: 3px; }
+    #box-secret .hotspot-tile-icon { width: clamp(18px, 5cqi, 26px); height: clamp(18px, 5cqi, 26px); }
+    #box-secret .hotspot-tile-value { font-size: calc(clamp(16px, 5cqi, 25px) * var(--unit-text-scale, 1)); }
+    #box-secret .hotspot-tile-label { font-size: calc(12px * var(--unit-text-scale, 1)); }
+}
+@media (min-width: 768px) and (max-width: 899.98px) {
+    #box-secret .box-learning-layout.has-open-explanation { grid-template-columns: minmax(0, 1fr); }
+    #box-secret .box-explanation-slot { grid-column: 1; grid-row: 2; }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+    #box-secret .box-learning-layout .game-box-visual {
+        width: min(100%, clamp(280px, 54vh, 540px));
+    }
+}
+@media (min-width: 768px) {
+    html[data-large-text] #box-secret .hotspot-lens { width: 65%; }
+}
