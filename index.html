@@ -51,7 +51,7 @@
     
     <link rel="icon" type="image/png" href="assets/images/icons/kubiya-cube.png">
 
-    <!-- טעינת גופן רוביק מגוגל -->
+    <!-- Load the Rubik font from Google Fonts. -->
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     
@@ -59,14 +59,14 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- טעינת ספריית האייקונים של Flaticon -->
+    <!-- Load the Flaticon icon library. -->
     
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 
-    <!-- טעינת Bootstrap 5 עם תמיכה בכיוון כתיבה מימין לשמאל -->
+    <!-- Load Bootstrap 5 with right-to-left layout support. -->
     
     <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
-    <!-- טעינת גיליונות העיצוב של האתר, כולל התאמות למובייל -->
+    <!-- Load project stylesheets, including mobile overrides. -->
     
     <link rel="stylesheet" href="css/style.css?v=20261212-21">
     
@@ -81,11 +81,11 @@
 
 <body>
 
-    <!-- קישור דילוג לתוכן הראשי עבור משתמשי מקלדת -->
+    <!-- Skip link for keyboard users to reach the main content. -->
     
     <a href="#mainContent" class="skip-link">דלג לתוכן הראשי</a>
 
-    <!-- תפריט ניווט ראשי הנשאר בראש המסך בעת גלילה -->
+    <!-- Sticky navigation across the learning sections. -->
     
     <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top custom-navbar" aria-label="תפריט ניווט ראשי ביחידת הלמידה">
         
@@ -159,7 +159,7 @@
     </nav>
 
     
-    <!-- כלי נגישות ומילון מושגים הזמינים לאורך יחידת הלמידה -->
+    <!-- Accessibility and glossary tools available throughout the unit. -->
     <div class="floating-tools" role="group" aria-label="כלי היחידה">
         
         <button id="openAccessibility" class="floating-tool floating-tool-accessibility" type="button"
@@ -173,7 +173,7 @@
                 <path d="M14 10l1 9h8l3 6 3-1M15 14h6M10 14a7.5 7.5 0 1 0 10.5 10"/>
             
             </svg>
-            <!-- כיתוב חזותי מתחת לאייקון, ללא הקראה כפולה בקורא מסך -->
+            <!-- Visible icon caption without duplicate screen reader announcements. -->
             <span class="floating-tool-label" aria-hidden="true">נגישות</span>
         
         </button>
@@ -184,7 +184,7 @@
             
             
             <img src="assets/images/icons/glossary-question-new.png" width="1261" height="1247" alt="מילון מושגים">
-            <!-- כיתוב קבוע למילון המושגים גם ללא חלונית ריחוף -->
+            <!-- Keep the glossary caption visible without a tooltip. -->
             <span class="floating-tool-label" aria-hidden="true">מילון מושגים</span>
         
         </button>
@@ -206,7 +206,7 @@
     
     </svg>
 
-    <!-- מסך פתיחה והנעה לתחילת הלמידה -->
+    <!-- Opening screen and learning entry point. -->
     
     <header class="site-header" id="hero">
         
@@ -222,7 +222,7 @@
                     
                     </h1>
                     
-                    <!-- מקום להצגת ברכה אישית כאשר פרטי הלומד זמינים -->
+                    <!-- Display a personalized greeting when learner details are available. -->
                     <p id="scormLearnerGreeting" class="learner-greeting mb-0" role="status" hidden></p>
                     
                     <div class="hero-intro">
@@ -239,12 +239,12 @@
                     
                     </a>
                     
-                    <!-- הודעה על מצב החיבור למערכת הלמידה -->
+                    <!-- Show the learning management system connection status. -->
                     <div id="scormConnectionNotice" class="alert alert-warning mb-0" role="status" hidden></div>
                 
                 </div>
                 
-                <!-- איור דקורטיבי המוסתר מקוראי מסך -->
+                <!-- Decorative artwork hidden from assistive technology. -->
                 <div class="hero-tabletop hero-desktop-art" aria-hidden="true">
                     
                     <svg class="hero-property-cards" viewBox="0 0 680 520" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -352,11 +352,11 @@
     
     </header>
 
-    <!-- תוכן הלמידה הראשי לפי סדר הסקשנים -->
+    <!-- Main learning content in section order. -->
     
     <main id="mainContent" tabindex="-1">
 
-        <!-- מחוץ לקופסא: הצגת יתרונות משחקי הקופסה ללקוח -->
+        <!-- Outside the box: explain the benefits of board games to customers. -->
         
         <section id="game-value" class="site-section game-value-section" aria-labelledby="gameValueHeading">
             
@@ -376,7 +376,7 @@
                         
                         <p class="content-heading">אמצעי למידה</p>
                         
-                        <!-- איורי הנורות דקורטיביים ולכן הטקסט החלופי שלהם ריק -->
+                        <!-- Decorative bulb images use empty alternative text. -->
                         <img class="game-value-card-bulb" src="assets/images/icons/idea-bulb.png?v=20261212-2" width="1176" height="1337" alt="" loading="lazy">
                         
                         <p class="game-value-description">דרך המשחק אפשר ללמוד לספור ולקרוא, לפתח זיכרון, לזהות צבעים וצורות ולהיחשף לנושאים חדשים כמו גיאוגרפיה.</p>
@@ -419,7 +419,7 @@
         
         </section>
 
-        <!-- מדף המשחקים: קטגוריות וכרטיסיות משחק מתהפכות -->
+        <!-- Game shelf: categories and interactive flip cards. -->
         
         <section id="on-the-shelves" class="site-section section-alt" aria-labelledby="shelvesHeading">
             
@@ -435,7 +435,7 @@
                 
                 <br/>
 
-                <!-- לשוניות לסינון משחקים לפי קטגוריה; מצב הבחירה מסומן גם באמצעות מאפייני נגישות -->
+                <!-- Category filter tabs expose the selected state to assistive technology. -->
                 
                 <div class="category-tabs-wrapper" role="tablist" aria-label="קטגוריות משחקים בחנות קובייה" aria-describedby="shelfInstructions">
                     
@@ -505,9 +505,9 @@
                 </div>
                 
                 <br/>
-                <!-- כותרת ותיאור המשתנים לפי הקטגוריה הנבחרת -->
+                <!-- Update the title and description for the selected category. -->
                 
-                <!-- אזור תוכן המקושר ללשונית הפעילה וניתן למיקוד באמצעות המקלדת -->
+                <!-- Focusable content panel associated with the active tab. -->
                 <div id="categoryPanel" role="tabpanel" aria-labelledby="tab-strategy" tabindex="0">
                     
                     <div id="categoryHeaderInline" class="category-inline-header">
@@ -520,10 +520,10 @@
                     
                     </div>
 
-                    <!-- מכל להצגת חמש כרטיסיות משחק הנוצרות באמצעות JavaScript -->
+                    <!-- Container for five game cards rendered dynamically by JavaScript. -->
                     
                     <div id="gamesCardsContainer" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 site-grid-gap">
-                        <!-- תוכן הכרטיסיות נטען מתוך main.js -->
+                        <!-- Card content is populated by main.js. -->
                     
                     </div>
                 
@@ -534,7 +534,7 @@
         
         </section>
 
-        <!-- מה בקופסא: לחיצה על סמלי האריזה חושפת הסבר על מאפייני המשחק -->
+        <!-- Packaging hotspots reveal explanations of game characteristics. -->
         
         <section id="box-secret" class="site-section" aria-labelledby="boxSecretHeading">
             
@@ -555,7 +555,7 @@
                         
                         <img src="assets/images/games/monopoly-deal-box.jpg" alt="אריזת מונופול דיל בעברית" width="1149" height="1369">
                         
-                        <!-- כפתורים נגישים לפתיחת הסברים על סמלי האריזה -->
+                        <!-- Accessible buttons for revealing packaging information. -->
                         <div class="hotspot-lens" role="group" aria-label="סמלי המידע על האריזה">
                             
                             <button type="button" data-spot="players" aria-label="כמות משתתפים" aria-expanded="false" aria-controls="box-players-explanation"><svg viewBox="0 0 24 24" class="hotspot-tile-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M15 14a5 5 0 0 1 7 4v3"/></svg><strong class="hotspot-tile-value" dir="ltr">2-4</strong><span class="hotspot-tile-label">משתתפים</span></button>
@@ -568,7 +568,7 @@
                     
                     </div>
                     
-                    <!-- הסברים המוסתרים עד לבחירת הסמל המתאים -->
+                    <!-- Explanations remain hidden until the corresponding hotspot is selected. -->
                     <div class="box-explanation-slot">
                         
                         <div id="box-players-explanation" class="box-inline-explanation" role="region" aria-labelledby="box-players-title" hidden>
@@ -624,7 +624,7 @@
 
         
         
-        <!-- בוחן האקדמיה: תרגול התאמת משחקים ללקוחות ובדיקת הישגים -->
+        <!-- Academy quiz: practice game recommendations and assess learning. -->
         <section id="client-simulation" class="site-section section-alt" aria-labelledby="simulationHeading">
             
             <div class="site-container simulation-container">
@@ -642,10 +642,10 @@
                 
                 <div class="simulation-stage-card site-panel">
                     
-                    <!-- מד התקדמות הכולל ערך נגיש לקורא מסך -->
+                    <!-- Progress indicator exposes the current value to screen readers. -->
                     <div id="simulationProgress" class="simulation-progress" role="progressbar" aria-label="התקדמות בתרגול" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"></div>
                     
-                    <!-- כרטיס הפתעה לחשיפת תרחיש הלקוח -->
+                    <!-- Reveal the customer scenario using a surprise card. -->
                     <div id="simulationRevealPanel" class="simulation-reveal-panel">
                         
                         <button id="simulationReveal" type="button" class="simulation-reveal-card"
@@ -666,7 +666,7 @@
                     </div>
 
                     
-                    <!-- אזור להצגת תרחיש הלקוח ואפשרויות התשובה -->
+                    <!-- Display the customer scenario and answer choices. -->
                     <div id="simulationScenario" hidden>
                         
                         <p id="simulationQuestionNumber" class="fw-bold text-center mb-3"></p>
@@ -686,7 +686,7 @@
                             <div id="simulationOptionsRow" class="simulation-options-grid" role="radiogroup" aria-label="אפשרויות משחק להמלצה ללקוח"></div>
 
                             
-                            <!-- אזור משוב דינמי המוכרז לקורא מסך -->
+                            <!-- Announce dynamic feedback to screen readers. -->
                             <div id="simulationFeedbackBox" class="simulation-feedback-box" role="status" aria-atomic="true"></div>
                         
                         </div>
@@ -702,12 +702,12 @@
                     
                     </div>
                     
-                    <!-- שלב השאלה המסכמת לאחר תרחישי הלקוחות -->
+                    <!-- Final assessment question after the customer scenarios. -->
                     <div id="simulationFinalQuestions" hidden>
                         
                         <p id="simulationFinalHeading" class="content-heading h4 fw-bold mb-3" tabindex="-1">מסכמים את התאמת המשחק ללקוח</p>
                 
-                <!-- שאלת חובה הבודקת התאמה למספר המשתתפים -->
+                <!-- Mandatory question checks the number of participants. -->
                 <div role="group" aria-labelledby="participantFitHeading" aria-describedby="participantFitScenario" id="participantFitQuestion" class="mb-4 form-section-box p-3 rounded-3" data-question="participant-fit" data-required-message="שדה חובה. בחרו תשובה">
                     
                     <div class="required-question-header">
@@ -759,7 +759,7 @@
                     
                     </div>
                     
-                    <!-- כרטיס חשיפת ציון וסיכום תוצאות הבוחן -->
+                    <!-- Reveal the score and assessment summary. -->
                     <div id="simulationResultPanel" hidden aria-label="שלב 7: סיכום וציון">
                         
                         <button id="simulationResultCard" type="button" class="simulation-reveal-card simulation-result-card" aria-expanded="false" aria-controls="simulationResultScore simulationResultDetails" hidden>
@@ -784,7 +784,7 @@
                             
                             </div>
                             
-                            <!-- אזור להצגת מצב דיווח תוצאות הבוחן למערכת הלמידה -->
+                            <!-- Display the status of assessment reporting to the LMS. -->
                             <div id="assessmentReport" class="mb-3" aria-live="polite" aria-atomic="true"></div>
                             
                             <button id="retryAssessmentReport" type="button" class="btn btn-outline-primary mb-3" hidden>ניסיון נוסף לשליחה למודל</button>
@@ -803,7 +803,7 @@
 
         
         
-        <!-- דרך צלחה: תרגול מעשי של איתור משחק מתאים -->
+        <!-- Practical activity for finding a suitable game. -->
         <section id="takeaway" class="site-section" aria-labelledby="takeawayHeading">
             
             <div class="site-container">
@@ -816,7 +816,7 @@
                 
                 </div>
 
-                <!-- מחולל התאמת משחק לפי העדפות הלקוח -->
+                <!-- Game finder based on customer preferences. -->
                 
                 <div class="finder-workspace">
                 
@@ -834,13 +834,13 @@
                     </div>
 
                 
-                <!-- טופס איסוף העדפות הלקוח; בדיקת הקלט מנוהלת בקוד האתר -->
+                <!-- Collect customer preferences; custom JavaScript validates the input. -->
                 <form id="takeawayForm" class="takeaway-form-card site-panel rounded-4 shadow-sm" novalidate>
                     
                     <div id="finderNeedsFields">
                     
                     <div class="finder-numeric-group">
-                    <!-- שדה חובה לגיל השחקן הצעיר ביותר, עם הגבלת טווח הערכים -->
+                    <!-- Required youngest-player age with a bounded numeric range. -->
                     
                     <div class="form-section-box p-3 rounded-3 mb-4" data-question="age" data-required-message="שדה חובה. יש להזין את גיל השחקן הצעיר ביותר.">
                         
@@ -855,7 +855,7 @@
                     
                     </div>
 
-                    <!-- שדה חובה למספר המשתתפים, עם הגבלת טווח הערכים -->
+                    <!-- Required participant count with a bounded numeric range. -->
                     
                     <div class="form-section-box p-3 rounded-3 mb-4" data-question="players" data-required-message="שדה חובה. יש להזין את כמות המשתתפים.">
                         
@@ -872,7 +872,7 @@
 
                     
                     </div>
-                    <!-- בחירה יחידה של משך המשחק הרצוי -->
+                    <!-- Single-choice selection of the desired game duration. -->
                     
                     <div class="mb-4 form-section-box p-3 rounded-3" role="group" aria-labelledby="finderDurationHeading" data-question="duration" data-required-message="שדה חובה. יש לבחור את משך המשחק.">
                         
@@ -935,7 +935,7 @@
                     
                     </div>
 
-                    <!-- בחירה יחידה של ז׳אנר המשחק -->
+                    <!-- Single-choice selection of the desired game category. -->
                     
                     <div class="mb-4 form-section-box p-3 rounded-3" role="group" aria-labelledby="finderCategoryHeading" data-question="category" data-required-message="שדה חובה. יש לבחור את ז׳אנר המשחק.">
                         
@@ -1023,7 +1023,7 @@
                 
                 </div>
                 
-                <!-- תיבת המזל להצגת מצב החיפוש והמשחק המתאים -->
+                <!-- Lucky chest displays the search state and matching game. -->
                 <aside id="finderLuckyChest" class="lucky-chest finder-chest-area" aria-labelledby="finderChestHeading" aria-busy="false">
                     
                     <p id="finderChestHeading" class="content-heading h5 fw-bold">כאן יופיע המשחק המתאים</p>
@@ -1046,7 +1046,7 @@
         
         <div id="takeawayResultPanel" class="takeaway-result-panel d-none">
             
-            <!-- אזור תוצאות דינמי שניתן למיקוד לאחר החיפוש -->
+            <!-- Dynamic result region can receive keyboard focus after searching. -->
             <div id="finderDynamicOutput" tabindex="-1"></div>
         
         </div>
@@ -1055,7 +1055,7 @@
                 
                 </aside>
                     
-                    <!-- אזור להצגת החלטת המשתמש ביחס למשחק שנמצא -->
+                    <!-- Display the learner's decision about the recommended game. -->
                     <section id="finderDecisionPanel" hidden>
                         
                         <div id="finderDecisionOutput"></div>
@@ -1064,7 +1064,7 @@
                     
                     </section>
                     
-                    <!-- אזור לשאלת המשך הנוגעת למשחק שנמצא -->
+                    <!-- Follow-up question about the recommended game. -->
                     <section id="finderStockQuestion" class="mt-4" tabindex="-1" hidden></section>
                 
                 </div>
@@ -1078,7 +1078,7 @@
     </main>
 
     
-    <!-- חלונית הגדרות נגישות בעלת כותרת מזוהה לקוראי מסך -->
+    <!-- Accessibility settings dialog with an accessible title. -->
     <dialog aria-modal="true" id="accessibilityDialog" class="accessibility-dialog" aria-labelledby="accessibilityHeading">
         
         <div class="accessibility-dialog-header mb-3">
@@ -1098,7 +1098,7 @@
     </dialog>
 
     
-    <!-- חלונית מילון מושגים הנפתחת מעל תוכן האתר -->
+    <!-- Glossary dialog opens without leaving the learning unit. -->
     <dialog aria-modal="true" id="glossaryDialog" class="glossary-dialog" aria-labelledby="glossaryHeading">
         
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -1118,7 +1118,7 @@
     
     </dialog>
 
-    <!-- תחתית האתר ופרטי הקרדיט -->
+    <!-- Site footer and credits. -->
     
     <footer class="site-footer">
         
@@ -1177,20 +1177,20 @@
     
     </footer>
 
-    <!-- טעינת רכיבי JavaScript של Bootstrap -->
+    <!-- Load the Bootstrap JavaScript bundle. -->
     
     <script src="js/bootstrap.bundle.min.js"></script>
-    <!-- טעינת ממשק SCORM 1.2 ואתחול החיבור למערכת הלמידה -->
+    <!-- Load the SCORM 1.2 interface and initialize the LMS connection. -->
     
     <script src="js/scorm-api-wrapper.js"></script>
     
     <script src="js/scorm-init.js?v=20261212-2"></script>
-    <!-- טעינת הלוגיקה הראשית של האתר -->
+    <!-- Load the main application logic. -->
     
     <script src="js/main.js?v=20261212-sync-1"></script>
     
     
-    <!-- שחזור התקדמות הבוחן לאחר אתחול רכיבי הממשק -->
+    <!-- Restore assessment progress after initializing the interface. -->
     <script src="js/learning-progress.js?v=20261212-2"></script>
     <script src="js/accessibility.js?v=20261212-1"></script>
     <script src="js/mobile.js?v=20261212-sync-1"></script>
