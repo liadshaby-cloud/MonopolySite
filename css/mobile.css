@@ -1240,3 +1240,12 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
  html[data-large-text] #hero .hero-mobile-art {grid-column:1!important;grid-row:2!important;max-width:170px!important;justify-self:center;}
  html[data-large-text] #hero .hero-copy {padding-block-start:0;}
 }
+
+/* Mobile hero shows only the dice, with the text and all controls still accessible. */
+@media(max-width:767.98px){
+ #hero .hero-mobile-art .hero-reference-art {position:absolute;width:0;height:0;min-height:0;overflow:hidden;}
+ #hero .hero-mobile-die {display:block;width:100%;height:auto;}
+ #hero .hero-mobile-art {overflow:visible!important;}
+ #client-simulation .simulation-stage-card {border-radius:14px;}
+ #simulationReveal {max-width:100%;transform:none;}
+}
