@@ -57,6 +57,9 @@
       <file href="assets/images/icons/idea-bulb.png" />
       <file href="assets/images/icons/closed-lucky-chest-new.png" />
       <file href="assets/images/icons/game-chest-open.png" />
-    </resource>
+        <file href="css/opening.css"/>
+    <file href="assets/images/bar-background-mobile.webp"/>
+    <file href="assets/images/bar-dice.webp"/>
+</resource>
   </resources>
 </manifest>
