@@ -583,3 +583,25 @@ function initMobileFinderSteps() {
     renderStep();
 }
 document.addEventListener('DOMContentLoaded', initMobileFinderSteps);
+
+/* Page through the shelf without changing card selection or detail dialogs. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const track=document.getElementById('gamesCardsContainer');
+ const previous=document.querySelector('[data-shelf-prev]'),next=document.querySelector('[data-shelf-next]');
+ if(!track||!previous||!next)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function update(){const p=Math.abs(track.scrollLeft),max=Math.max(0,track.scrollWidth-track.clientWidth);previous.disabled=p<2;next.disabled=p>=max-2;}
+ function move(direction){
+  const cards=[...track.children],last=Math.max(0,cards.length-2),starts=cards.filter((_,i)=>i<=last&&i%2===0);
+  if(last%2)starts.push(cards[last]);if(starts.length<2)return;
+  const right=track.getBoundingClientRect().right,distance=c=>c.getBoundingClientRect().right-right;
+  const current=starts.reduce((best,c,i)=>Math.abs(distance(c))<Math.abs(distance(starts[best]))?i:best,0);
+  const target=starts[Math.max(0,Math.min(starts.length-1,current+direction))];
+  track.scrollBy({left:distance(target),behavior:reduced.matches?'auto':'smooth'});
+ }
+ previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ track.addEventListener('scroll',update,{passive:true});
+ new ResizeObserver(update).observe(track);
+ new MutationObserver(()=>{track.scrollLeft=0;requestAnimationFrame(update);}).observe(track,{childList:true});
+ update();
+});
