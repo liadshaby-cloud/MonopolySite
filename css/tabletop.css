@@ -4097,3 +4097,15 @@ textarea:focus-visible {
 #on-the-shelves .category-tab-btn[aria-selected="true"]:is(#tab-speed,#tab-thinking) {color:#fff;}
 #on-the-shelves .flip-card-face {border-radius:9px;}
 #simulationReveal .simulation-reveal-mark {width:auto;min-width:7rem;max-width:100%;height:auto;min-height:4.5rem;}
+
+/* Keep the three decorative elements in a single horizontal row. */
+#simulationReveal .simulation-reveal-mark {display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;min-width:0;width:100%;}
+#simulationReveal .simulation-reveal-mark::before,
+#simulationReveal .simulation-reveal-mark::after {flex:0 0 clamp(18px,3vw,32px);}
+#simulationReveal .simulation-reveal-mark svg {flex:0 1 100px;width:100px;height:auto;min-width:0;}
+@media(min-width:768px){
+ #hero .hero-layout {min-height:clamp(400px,30.8vw,540px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-inline:clamp(24px,4vw,64px);}
+ #hero .hero-copy {gap:22px;}
+ #hero .hero-mobile-art {position:absolute;inset:0;grid-area:auto;overflow:hidden;}
+ #hero .hero-reference-art {width:100%;height:100%;}
+}
