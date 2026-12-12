@@ -4116,3 +4116,12 @@ textarea:focus-visible {
     #hero .hero-mobile-art::after { content: ""; position: absolute; inset: 0; background: url("../assets/images/hero-reference.webp") left center / cover no-repeat; }
     #hero .hero-copy { z-index: 2; }
 }
+
+/* Render the uploaded desktop artwork directly on the hero banner. */
+@media (min-width: 768px) {
+    #hero .hero-banner {
+        background: #faf0e5 url("../assets/images/hero-reference.webp?v=9") left center / cover no-repeat;
+    }
+    #hero .hero-mobile-art, #hero .hero-desktop-art { display: none !important; }
+    #hero .hero-layout { background: transparent; }
+}
