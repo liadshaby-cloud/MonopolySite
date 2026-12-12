@@ -1413,13 +1413,13 @@ main :is(.form-control, .input-group-text) {
     /* Set padding for the following component. */
     padding: clamp(1.25rem, 3vw, 2rem);
     /* Set border for the following component. */
-    border: 1px solid var(--border-strong);
+    border: 1px solid #e4d9c7;
     /* Set border-inline-start for the following component. */
-    border-inline-start: 5px solid var(--cat-coop-color);
+    border-inline-start: 1px solid #e4d9c7;
     /* Set border-radius for the following component. */
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     /* Set background for the following component. */
-    background: var(--surface-white);
+    background: #fffaf0;
 /* Define the following component appearance or responsive behavior. */
 }
 /* Define the following component appearance or responsive behavior. */
@@ -2496,23 +2496,7 @@ main :is(.form-control, .input-group-text) {
 .simulation-result-score { font-size: calc((clamp(2rem, 6vw, 3rem)) * var(--unit-text-scale, 1)); }
 
 /* Define the following component appearance or responsive behavior. */
-#simulationResultPanel:has(#simulationResultFeedback.feedback-wrong) .simulation-result-card[aria-expanded="true"] {
-    /* Set background-image for the following component. */
-    background-image:
-        /* Define the following component appearance or responsive behavior. */
-        linear-gradient(rgb(65 33 13 / 32%), rgb(65 33 13 / 32%)),
-        /* Define the following component appearance or responsive behavior. */
-        linear-gradient(rgb(65 33 13 / 32%), rgb(65 33 13 / 32%)),
-        /* Define the following component appearance or responsive behavior. */
-        repeating-linear-gradient(90deg, transparent 0 1.4rem, rgb(65 33 13 / 22%) 1.4rem 1.75rem);
-    /* Set background-size for the following component. */
-    background-size: 100% 0.22rem, 100% 0.22rem, 100% 100%;
-    /* Set background-position for the following component. */
-    background-position: center 0.65rem, center calc(100% - 0.65rem), center;
-    /* Set background-repeat for the following component. */
-    background-repeat: no-repeat;
-/* Define the following component appearance or responsive behavior. */
-}
+
 
 /* Define the following component appearance or responsive behavior. */
 #simulationResultFeedback {
@@ -4033,3 +4017,13 @@ textarea:focus-visible {
     /* Keep both words of the glossary label together. */
     white-space: nowrap;
 }
+
+/* עיצוב אחיד לחלוניות, ניגודיות כפתורים ומיקוד נגיש. */
+.floating-tool-accessibility { background:transparent; border:0; color:#2686a1; box-shadow:none; }
+.floating-tool-accessibility:hover { background:transparent; color:#005b70; box-shadow:none; }
+.floating-tool-accessibility:focus-visible { outline:3px solid #005b70; outline-offset:4px; }
+.mobile-dialog:has(.box-inline-explanation) { border:1px solid #e4d9c7; }
+.glossary-dialog .glossary-example { font:inherit; line-height:1.65; margin-block:8px 0; color:var(--text-primary); }
+#findGameBtn.lucky-search-button { background:#00748b; color:#fff; }
+#findGameBtn.lucky-search-button:is(:hover,:focus-visible) { background:#005b70; color:#fff; }
+.sim-card-banner:is(.banner-purple,.banner-orange,.banner-blue) { --category-title-color:#191814; }
