@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Finish the current block or data structure.
 });
 
-// חלוקת טופס התאמת המשחק לשלושה שלבים במובייל, ללא שכפול שדות או שינוי ערכיהם.
+// Split the game finder into three mobile steps without duplicating fields or changing values.
 function initMobileFinderSteps() {
     const form = document.getElementById('takeawayForm');
     const fields = document.getElementById('finderNeedsFields');
@@ -578,7 +578,7 @@ function initMobileFinderSteps() {
     if (steps.some(step => !step)) return;
     const titles = ['מי משחקים?', 'כמה זמן משחקים?', 'איזה סוג משחק מחפשים?'];
     let currentStep = 0;
-    // תיאור השלב מוכרז לקוראי מסך.
+    // Announce the current step to screen readers.
     const heading = document.createElement('p');
     heading.className = 'finder-step-heading';
     heading.tabIndex = -1;
@@ -594,7 +594,7 @@ function initMobileFinderSteps() {
     next.textContent = 'הבא';
     controls.append(previous, next);
     fields.after(controls);
-    // במחשב מוצגים כל השדות; במובייל רק השלב הפעיל.
+    // Show all fields on desktop and only the active step on mobile.
     function renderStep(focus = false) {
         steps.forEach((step, index) => step.classList.toggle('finder-step-hidden', mobile.matches && index !== currentStep));
         submitArea.classList.toggle('finder-step-hidden', mobile.matches && currentStep !== steps.length - 1);
@@ -603,7 +603,7 @@ function initMobileFinderSteps() {
         next.hidden = currentStep === steps.length - 1;
         if (focus && mobile.matches) heading.focus({preventScroll:true});
     }
-    // בדיקת קלט לפני מעבר לשלב הבא.
+    // Validate input before advancing to the next step.
     function advanceStep() {
         const questions = currentStep === 0 ? steps[0].querySelectorAll('[data-question]') : [steps[currentStep]];
         const invalid = Array.from(questions, question => validateTakeawayQuestion(question)).find(Boolean);
@@ -613,7 +613,7 @@ function initMobileFinderSteps() {
     }
     next.addEventListener('click', advanceStep);
     previous.addEventListener('click', () => { currentStep = Math.max(0, currentStep - 1); renderStep(true); });
-    // לחיצה על Enter בשלב מוקדם מקדמת את הטופס במקום להפעיל חיפוש.
+    // Pressing Enter in an earlier step advances instead of submitting the search.
     form.addEventListener('submit', event => {
         if (!mobile.matches) return;
         if (currentStep < steps.length - 1) {
@@ -631,7 +631,7 @@ function initMobileFinderSteps() {
             invalid.focus();
         }
     }, true);
-    // שחזור השלב הראשון בחיפוש חדש ועדכון בעת שינוי גודל המסך.
+    // Reset to the first step for a new search and update when the viewport changes.
     form.addEventListener('reset', () => { currentStep = 0; renderStep(); });
     document.getElementById('editFinderBtn')?.addEventListener('click', () => { currentStep = 0; renderStep(); }, true);
     mobile.addEventListener('change', () => renderStep());
