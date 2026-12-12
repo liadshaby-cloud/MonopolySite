@@ -1231,3 +1231,12 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
  html[data-large-text] #hero .hero-copy {grid-column:1; padding-block-start:120px;}
  html[data-large-text] #hero .hero-tabletop {opacity:.25;}
 }
+
+/* במובייל מוצגת קובייה בלבד לצד הטקסט, ללא הקלפים ועיטורי הרקע. */
+@media(max-width:767.98px){
+ #hero .hero-desktop-art {display:none!important;}
+ #hero .hero-mobile-art {display:block!important;position:relative!important;inset:auto!important;grid-column:2!important;grid-row:1!important;height:auto!important;width:100%!important;align-self:center;opacity:1;}
+ #hero .hero-mobile-art .hero-reference-art {position:static;width:100%;height:auto;min-height:0;overflow:hidden;}
+ html[data-large-text] #hero .hero-mobile-art {grid-column:1!important;grid-row:2!important;max-width:170px!important;justify-self:center;}
+ html[data-large-text] #hero .hero-copy {padding-block-start:0;}
+}
