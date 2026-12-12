@@ -964,13 +964,7 @@ main :is(.form-control, .input-group-text) {
 }
 
 /* Define the following component appearance or responsive behavior. */
-#categoryPanel[aria-labelledby="tab-strategy"] :is(.flip-card-title, .flip-back-title) {
-    /* Set background-color for the following component. */
-    background-color: #d91f24;
-    /* Set color for the following component. */
-    color: #fff;
-/* Define the following component appearance or responsive behavior. */
-}
+#categoryPanel[aria-labelledby="tab-strategy"] :is(.flip-card-title, .flip-back-title) { background-color: var(--cat-strategy-color); color: var(--board-ink); }
 
 /* Define the following component appearance or responsive behavior. */
 .category-tab-btn {

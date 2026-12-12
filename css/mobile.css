@@ -1382,7 +1382,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
 .shelf-carousel-arrow {display:none;}
 @media(max-width:767.98px){
  #hero {max-width:100%;overflow:visible;}
- #hero .hero-banner {background-image:none!important;background-color:#faf0e5;overflow:visible;border-radius:8px;box-shadow:inset 0 0 0 1px #d9cbb7;}
+ #hero .hero-banner {background-image:none!important;background-color:#faf0e5;overflow:visible;border-radius:8px;box-shadow:none;}
  #hero .hero-layout {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:12px!important;padding:26px 16px!important;align-items:center;}
  #hero .hero-copy {min-width:0;display:contents;}
  #hero .hero-title {grid-column:1;grid-row:1;font-size:calc(clamp(22px,6vw,34px)*var(--unit-text-scale,1))!important;align-self:center;overflow-wrap:break-word;}
@@ -1399,7 +1399,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
  #hero .dice-action {display:block;width:fit-content;margin:-30% auto 0;position:relative;padding:4px 8px;border:1px solid #90521b;border-radius:999px;background:#fff2d9;color:#452908;font-size:calc(12px*var(--unit-text-scale,1));font-weight:700;text-align:center;}
  #hero .reference-die-games {display:flex;justify-content:center;gap:4px;padding:8px 0;}
  #hero .reference-die-games img {width:30%;height:auto;object-fit:contain;}
- #mainContent>.site-section {background-color:#fbf5e9;border-radius:8px;box-shadow:inset 0 0 0 1px #e9dcc8;margin-block-start:12px;}
+ 
  #box-secret .hotspot-lens button {border:2px solid #78bb55;background:#fff;border-radius:12px;}
  #box-secret .game-box-visual {max-width:100%;margin-inline:auto;}
  #simulationRevealPanel:not([hidden]) {padding:24px 10px;overflow:visible;}
