@@ -1155,3 +1155,61 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         display: none;
     }
 }
+
+/* התאמת המובייל לגרסה המקומית: ניווט, טופס מדורג, בוחן ונגישות. */
+@media (max-width:767.98px) {
+    .custom-navbar .navbar-layout { display:grid; grid-template-columns:minmax(0,1fr) 44px; grid-template-areas:"brand menu" "tools tools" "links links"; gap:8px 16px; }
+    .custom-navbar .navbar-brand { grid-area:brand; justify-self:start; }
+    .custom-navbar .navbar-toggler { grid-area:menu; }
+    #navbarContent { grid-area:links; }
+    .navbar-layout .floating-tools { grid-area:tools; justify-self:center; margin:0; gap:24px; padding:0; align-items:start; }
+    .navbar-layout .floating-tool { display:grid; grid-template-rows:40px auto; gap:4px; inline-size:96px; block-size:auto; min-block-size:62px; border-radius:12px; }
+    .navbar-layout .floating-tool-label { position:static; transform:none; font-size:calc(13px * var(--unit-text-scale,1)); line-height:1.35; white-space:normal; text-align:center; }
+    .navbar-layout .floating-tools .floating-tool-glossary img { width:48px; height:48px; object-fit:contain; }
+    .navbar-layout .floating-tool-accessibility svg { width:32px; height:32px; }
+    .hero-title { white-space:normal!important; text-wrap:balance; }
+    #takeawayForm .finder-step-hidden, .finder-submit-area.finder-step-hidden { display:none!important; }
+    .finder-step-heading { margin:0 0 12px; font-size:calc(17px * var(--unit-text-scale,1)); font-weight:700; text-wrap:balance; }
+    .finder-step-controls { display:flex; justify-content:space-between; gap:12px; margin-top:16px; }
+    .finder-step-controls button { border:1px solid #00748b; border-radius:12px; padding:10px 20px; min-height:44px; font:inherit; font-weight:600; background:#00748b; color:white; }
+    .finder-step-controls button:first-child { background:#fffaf0; color:#005b70; }
+    .finder-step-controls button[hidden] { display:none!important; }
+    .finder-step-controls button:hover { background:#dceff3; color:#005b70; }
+    .finder-step-controls button:focus-visible { outline:3px solid #252525; outline-offset:3px; }
+    #takeawayForm .form-section-box { margin-bottom:0!important; }
+    .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) { display:none!important; }
+    #simulationOptionsRow, #simulationFeedbackBox { overflow-anchor:none; }
+    .mobile-finder-dialog #editFinderBtn {font-size:calc(14px * var(--unit-text-scale,1));margin-block-start:18px;display:block;width:100%;min-height:44px;padding:10px 12px;white-space:normal;}
+    .simulation-stage-card .flip-card-img-wrapper {width:58px;height:58px;}
+    html[data-large-text] :is(.customer-quote-text,.sim-metrics-list,.radio-pill-label,.form-label,.category-tab-btn,.footer-links a) { font-size:1rem!important; }
+    html[data-large-text] .navbar-layout .floating-tools { width:100%; max-width:19rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    html[data-large-text] .navbar-layout .floating-tool { inline-size:100%; min-inline-size:0; }
+    html[data-large-text] .floating-tool-label { width:auto; max-width:100%; }
+    html[data-large-text] :is(.btn,.category-tab-btn,.radio-pill-label,.form-label,.footer-links a,.brand-subtitle) { white-space:normal!important; overflow-wrap:anywhere; height:auto; }
+    html[data-large-text] .category-tabs-wrapper { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+    html[data-large-text] :is(#currentCategoryDescription,.flip-back-desc) { display:block; -webkit-line-clamp:unset; overflow:visible; }
+    html[data-large-text] .finder-workspace #takeawayForm .finder-choice-grid { grid-template-columns:minmax(0,1fr); }
+    html[data-large-text] .site-footer .footer-links { flex-wrap:wrap; gap:12px 16px; }
+    html[data-large-text] :is(.mobile-dialog,.accessibility-dialog,.glossary-dialog) { box-sizing:border-box; width:min(94vw,480px); max-width:94vw; max-height:88dvh; overflow-y:auto; overflow-x:hidden; padding:16px; }
+    html[data-large-text] .mobile-finder-dialog[open] { display:block; }
+    html[data-large-text] .mobile-finder-dialog #finderLuckyChest { overflow:visible; }
+    html[data-large-text] .mobile-finder-dialog .mobile-dialog-close { margin-block-end:12px; }
+    html[data-large-text] :is(.section-title,.content-heading,.finder-game-title,.hero-title) { max-width:100%; white-space:normal!important; overflow-wrap:anywhere; }
+    html[data-large-text] .simulation-stage-card .sim-metrics-list li { gap:4px 12px; }
+    html[data-large-text] .finder-step-controls { flex-wrap:wrap; }
+    html[data-large-text] .finder-step-controls button { flex:1 1 100px; white-space:normal; }
+    html[data-large-text] .mobile-value-carousel .game-value-card { height:auto; min-height:265px; }
+}
+@media (min-width:768px) {
+    .finder-step-heading, .finder-step-controls { display:none; }
+}
+/* מסך פתיחה: טקסט מימין, קלפים משמאל, כמו בתצוגת המחשב. */
+@media (max-width:767.98px) {
+    .hero-layout {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:8px!important;text-align:right!important;}
+    .hero-copy {grid-row:1;grid-column:1;justify-items:start;text-align:right;gap:10px!important;}
+    .hero-tabletop {grid-row:1;grid-column:2;width:100%!important;margin:0!important;}
+    .hero-title {font-size:calc(clamp(20px,5.2vw,30px) * var(--unit-text-scale,1))!important;}
+    .hero-subtitle,.hero-copy .btn {font-size:calc(clamp(12px,3.2vw,16px) * var(--unit-text-scale,1))!important;}
+    html[data-large-text] .hero-layout {grid-template-columns:minmax(0,1fr)!important;}
+    html[data-large-text] .hero-tabletop {grid-row:2;grid-column:1;max-width:240px;margin-inline:auto!important;}
+}
