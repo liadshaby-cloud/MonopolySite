@@ -4226,3 +4226,20 @@ textarea:focus-visible {
 @media (min-width: 768px) and (max-width: 899.98px) {
     #box-secret .box-learning-layout.has-open-explanation { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Integrate Bar's visual refinements without altering layout or assessment behavior. */
+#game-value .game-value-card { background-color: #f3dc91; }
+#game-value .game-value-card-bulb { mix-blend-mode: multiply; }
+@media (min-width: 768px) {
+    #game-value .game-value-card { padding-block-start: clamp(.75rem, 1.15vw, 1.15rem); }
+    #game-value .game-value-card .content-heading { margin-block-end: .55rem; }
+    #game-value .game-value-card-bulb { margin-block-end: .7rem; }
+}
+#client-simulation {
+    --cat-strategy-color: #e88c21;
+    --cat-speed-color: #bb285b;
+    --cat-thinking-color: #209cb7;
+    --cat-coop-color: #efb743;
+}
+#client-simulation .sim-card-banner .sim-card-title { color: #191814; }
+#client-simulation .sim-card-banner.banner-orange .sim-card-title { color: #fff; }
