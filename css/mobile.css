@@ -1328,3 +1328,30 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     #hero .hero-layout { grid-template-columns: minmax(0, 1fr) !important; }
     #hero .hero-mobile-art { grid-column: 1 !important; grid-row: 2 !important; max-width: 140px !important; }
 }
+
+/* Apply the reference card colors, typography and footer styling without changing interactions. */
+@media (max-width:767.98px) {
+    #on-the-shelves #categoryPanel[aria-labelledby="tab-strategy"] {--category-ink:#a65c0b;--category-paper:#fff0db;--reference-border:#e88c21;}
+    #on-the-shelves #categoryPanel[aria-labelledby="tab-speed"] {--category-ink:#a62150;--category-paper:#fce4ec;--reference-border:#bb285b;}
+    #on-the-shelves #categoryPanel[aria-labelledby="tab-thinking"] {--category-ink:#126b80;--category-paper:#e1f4f7;--reference-border:#209cb7;}
+    #on-the-shelves #categoryPanel[aria-labelledby="tab-coop"] {--category-ink:#89600d;--category-paper:#fff3d6;--reference-border:#efb743;}
+    #on-the-shelves #gamesCardsContainer .flip-card-face {border:1px solid var(--reference-border,#c79540);background:var(--category-paper);border-radius:9px;box-shadow:none;}
+    #on-the-shelves #gamesCardsContainer .flip-card-title {background:transparent;border:0;color:var(--category-ink);font-weight:800;box-shadow:none;}
+    #on-the-shelves #gamesCardsContainer .flip-card-front {gap:8px;padding:10px!important;}
+    #game-value .game-value-card {background:#f3dc91;border:2px solid #292318;border-radius:16px;box-shadow:none;}
+    #game-value .game-value-card-bulb {mix-blend-mode:multiply;}
+    html:not([data-large-text]) #game-value .game-value-card .content-heading {font-size:calc(16px * var(--unit-text-scale,1))!important;line-height:1.3;margin-bottom:6px;}
+    html:not([data-large-text]) #game-value .game-value-card p {font-size:calc(13px * var(--unit-text-scale,1))!important;line-height:1.6!important;}
+    html:not([data-large-text]) #game-value .game-value-card {padding:12px 10px!important;}
+    #game-value .mobile-carousel-controls button {background:#fff;border:1px solid #d1c4af;}
+    #takeaway .finder-workspace {background:#f8e6aa;}
+    #takeaway .finder-step-controls button:not(:first-child) {background:#e2b43e;border-color:#94701b;color:#251d0d;}
+    #takeaway .finder-step-controls button:not(:first-child):hover {background:#f0cd70;color:#251d0d;}
+    .site-footer {background:#f8f2e6!important;border:0!important;padding:30px 12px 84px!important;color:#28251f;}
+    .site-footer .footer-brand {color:#29203b;font-weight:800;}
+    .site-footer .footer-brand .brand-cube-icon {width:36px;height:36px;object-fit:contain;}
+    .site-footer .footer-links {gap:6px;flex-wrap:wrap;justify-content:center;margin-block:14px!important;}
+    .site-footer .footer-links a {background:#faf6ed;border:1px solid #8b8174;border-radius:7px;min-height:44px;padding:6px 9px;color:#29251e!important;box-shadow:none;}
+    .site-footer p.text-muted,.site-footer .mobile-footer-credits p {color:#38342e!important;line-height:1.7;}
+    html[data-large-text] .site-footer p {font-size:1rem!important;}
+}
