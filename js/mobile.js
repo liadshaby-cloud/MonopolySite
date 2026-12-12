@@ -116,97 +116,42 @@ document.addEventListener('DOMContentLoaded', () => {
  controls.className = 'mobile-carousel-controls';
  // Define cards for the current operation.
  const cards = [...grid.children];
- // Define position for the current operation.
  const position = document.createElement('p');
- // Apply the next step of the current operation.
  position.className = 'mobile-carousel-position';
- // Update the element attribute and accessible state.
- position.setAttribute('role', 'status');
- // Update the element attribute and accessible state.
- position.setAttribute('aria-live', 'polite');
- // Define arrows for the current operation.
+ position.setAttribute('role','status');
+ position.setAttribute('aria-live','polite');
  const arrows = [];
- // Define activeCard for the current operation.
- let activeCard = 0;
- // Apply the next step of the current operation.
  grid.id = 'mobileValueCards';
- // Define updateCarousel for the current operation.
+ function pages() {
+  const two = matchMedia('(min-width:360px) and (max-width:767.98px)').matches && !document.documentElement.hasAttribute('data-large-text');
+  return cards.filter((_,index)=>!two || index%2===0);
+ }
+ function nearestPage() {
+  const items=pages(), right=grid.getBoundingClientRect().right;
+  return items.reduce((best,card,index)=>Math.abs(card.getBoundingClientRect().right-right)<Math.abs(items[best].getBoundingClientRect().right-right)?index:best,0);
+ }
  function updateCarousel() {
-  // Apply the next step of the current operation.
-  arrows[0].disabled = activeCard === 0;
-  // Apply the next step of the current operation.
-  arrows[1].disabled = activeCard === cards.length - 1;
-  // Update readable text without interpreting HTML.
-  position.textContent = `${activeCard + 1} מתוך ${cards.length}`;
- // Finish the current block or data structure.
+  const items=pages(), active=nearestPage();
+  arrows[0].disabled=active===0;
+  arrows[1].disabled=active===items.length-1;
+  position.textContent=`${active+1} מתוך ${items.length}`;
  }
- // Define nearestCard for the current operation.
- function nearestCard() {
-  // Define center for the current operation.
-  const center = grid.getBoundingClientRect().left + grid.clientWidth / 2;
-  // Define nearest for the current operation.
-  let nearest = 0;
-  // Define distance for the current operation.
-  let distance = Infinity;
-  // Apply the next step of the current operation.
-  cards.forEach((card, index) => {
-   // Define rect for the current operation.
-   const rect = card.getBoundingClientRect();
-   // Define delta for the current operation.
-   const delta = Math.abs(rect.left + rect.width / 2 - center);
-   // Choose the next step from the current state.
-   if (delta < distance) { nearest = index; distance = delta; }
-  // Finish the current block or data structure.
+ for(const [label,arrow,change] of [['הכרטיסיות הקודמות','→',-1],['הכרטיסיות הבאות','←',1]]) {
+  const button=document.createElement('button');
+  button.type='button';button.textContent=arrow;
+  button.setAttribute('aria-label',label);button.setAttribute('aria-controls',grid.id);
+  button.addEventListener('click',()=>{
+   const items=pages(),target=items[Math.max(0,Math.min(items.length-1,nearestPage()+change))];
+   const delta=target.getBoundingClientRect().right-grid.getBoundingClientRect().right;
+   grid.scrollBy({left:delta,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   });
-  // Return the result to the caller.
-  return nearest;
- // Finish the current block or data structure.
+  arrows.push(button);controls.append(button);
  }
- // Process each relevant item.
- for (const [label, arrow, change] of [['היתרון הקודם', '→', -1], ['היתרון הבא', '←', 1]]) {
-  // Define button for the current operation.
-  const button = document.createElement('button');
-  // Apply the next step of the current operation.
-  button.type = 'button';
-  // Update readable text without interpreting HTML.
-  button.textContent = arrow;
-  // Update the element attribute and accessible state.
-  button.setAttribute('aria-label', label);
-  // Update the element attribute and accessible state.
-  button.setAttribute('aria-controls', grid.id);
-  // Connect the event to its application handler.
-  button.addEventListener('click', () => {
-   // Apply the next step of the current operation.
-   activeCard = Math.max(0, Math.min(cards.length - 1, nearestCard() + change));
-   // Define target for the current operation.
-   const target = cards[activeCard];
-   // Define delta for the current operation.
-   const delta = target.getBoundingClientRect().left - grid.getBoundingClientRect().left;
-   // Apply the next step of the current operation.
-   grid.scrollBy({left: delta, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
-   // Apply the next step of the current operation.
-   updateCarousel();
-  // Finish the current block or data structure.
-  });
-  // Apply the next step of the current operation.
-  arrows.push(button);
-  // Apply the next step of the current operation.
-  controls.append(button);
- // Finish the current block or data structure.
- }
- // Define carouselFrame for the current operation.
  let carouselFrame;
- // Connect the event to its application handler.
- grid.addEventListener('scroll', () => {
-  // Apply the next step of the current operation.
-  cancelAnimationFrame(carouselFrame);
-  // Apply the next step of the current operation.
-  carouselFrame = requestAnimationFrame(() => { activeCard = nearestCard(); updateCarousel(); });
- // Finish the current block or data structure.
- }, {passive: true});
- // Apply the next step of the current operation.
- carousel.append(controls, position);
- // Apply the next step of the current operation.
+ grid.addEventListener('scroll',()=>{cancelAnimationFrame(carouselFrame);carouselFrame=requestAnimationFrame(updateCarousel);},{passive:true});
+ window.addEventListener('resize',updateCarousel);
+ new MutationObserver(()=>requestAnimationFrame(updateCarousel)).observe(document.documentElement,{attributes:true,attributeFilter:['data-large-text']});
+ carousel.append(controls,position);
  updateCarousel();
  // Define dialog for the current operation.
  const dialog=document.createElement('dialog');dialog.className='mobile-dialog';dialog.setAttribute('aria-label','פרטי הבחירה');
