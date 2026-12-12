@@ -1249,3 +1249,45 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
  #client-simulation .simulation-stage-card {border-radius:14px;}
  #simulationReveal {max-width:100%;transform:none;}
 }
+
+/* Reflow enlarged text on phones without changing the standard layout. */
+@media (max-width: 767.98px) {
+ html[data-large-text] #hero .hero-layout {grid-template-columns:minmax(0,1fr)!important;gap:16px!important;min-height:0;padding-block:24px!important;}
+ html[data-large-text] #hero .hero-copy {min-width:0;width:100%;padding:0;}
+ html[data-large-text] #hero .hero-mobile-art {opacity:1;max-width:170px!important;}
+ html[data-large-text] :is(.site-container,.section-intro,.hero-copy,.form-section-box,.simulation-stage-card,.simulation-answer-grid,.finder-workspace,.finder-numeric-group,.finder-choice-grid,.custom-check-card) {min-width:0;max-width:100%;box-sizing:border-box;}
+ html[data-large-text] :is(.section-intro p,.content-heading,.customer-quote-text,.form-label,.form-check-label,.radio-pill-label,.simulation-reveal-action,.finder-game-description,.flip-card-title,.flip-hint) {white-space:normal!important;overflow-wrap:break-word;line-height:1.5;}
+ html[data-large-text] #on-the-shelves .category-tabs-wrapper {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html[data-large-text] #on-the-shelves .category-tab-btn {min-height:52px;height:auto!important;white-space:normal;overflow-wrap:anywhere;}
+ html[data-large-text] #gamesCardsContainer {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html[data-large-text] #gamesCardsContainer .flip-card-scene {height:clamp(265px,76vw,360px)!important;}
+ html[data-large-text] #gamesCardsContainer .flip-card-front {grid-template-rows:auto minmax(0,1fr) auto!important;}
+ html[data-large-text] #gamesCardsContainer .flip-card-title {height:auto!important;min-height:3em!important;overflow-wrap:anywhere;}
+ html[data-large-text] #gamesCardsContainer .flip-hint {white-space:normal!important;text-align:center;}
+ html[data-large-text] .mobile-value-carousel .game-value-card {height:auto!important;max-height:none;min-height:265px;overflow:visible;}
+ html[data-large-text] .mobile-value-carousel .game-value-card p {display:block;-webkit-line-clamp:unset;overflow:visible;}
+ html[data-large-text] #box-secret .hotspot-lens {grid-template-columns:repeat(2,minmax(0,1fr));}
+ html[data-large-text] #box-secret .hotspot-lens button {min-width:0;height:auto;}
+ html[data-large-text] #box-secret .hotspot-tile-label {overflow-wrap:anywhere;}
+ html[data-large-text] #client-simulation .simulation-stage-card {height:auto!important;max-height:none;min-height:0;overflow:visible;padding-inline:12px;}
+ html[data-large-text] #simulationRevealPanel:not([hidden]) {min-height:0;padding-block:24px;}
+ html[data-large-text] #simulationReveal {min-width:0;width:100%;height:auto;max-width:100%;transform:none;}
+ html[data-large-text] #simulationReveal .simulation-reveal-mark {gap:8px;}
+ html[data-large-text] #simulationOptionsRow, html[data-large-text] .simulation-stage-card .sim-option-card {grid-template-columns:minmax(0,1fr)!important;}
+ html[data-large-text] .simulation-stage-card .sim-option-card {height:auto!important;max-height:none;overflow:visible;}
+ html[data-large-text] .simulation-stage-card .sim-card-title {overflow-wrap:anywhere;}
+ html[data-large-text] .simulation-stage-card .sim-metrics-list li {flex-wrap:wrap;overflow-wrap:anywhere;}
+ html[data-large-text] .required-question-header {display:flex;flex-wrap:wrap;gap:8px;}
+ html[data-large-text] .required-question-badge {white-space:normal;max-width:100%;}
+ html[data-large-text] .custom-check-card {height:auto!important;max-height:none;}
+ html[data-large-text] #takeawayForm .finder-numeric-group, html[data-large-text] #takeawayForm .finder-choice-grid {grid-template-columns:minmax(0,1fr)!important;}
+ html[data-large-text] #takeawayForm input {min-width:0;max-width:100%;}
+ html[data-large-text] #takeawayForm .radio-pill-label {height:auto!important;min-height:44px;}
+ html[data-large-text] :is(.mobile-dialog,.accessibility-dialog,.glossary-dialog) {max-width:94vw;max-height:88dvh;overflow-y:auto;}
+ html[data-large-text] .mobile-finder-dialog[open] {display:block;overflow-y:auto;}
+ html[data-large-text] .mobile-finder-dialog #finderLuckyChest {height:auto!important;max-height:none;overflow:visible;}
+ html[data-large-text] .footer-links li {white-space:normal;}
+}
+@media (max-width:359.98px) {
+ html[data-large-text] #gamesCardsContainer, html[data-large-text] #box-secret .hotspot-lens {grid-template-columns:minmax(0,1fr)!important;}
+}
