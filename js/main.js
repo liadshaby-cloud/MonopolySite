@@ -1458,7 +1458,7 @@ function initUnitAccessibility() {
         { title: categoriesMeta.thinking.title, definition: "משחקים המשלבים היגיון, זיכרון וזיהוי דפוסים לפתרון אתגרים, חידות ובעיות." }
     // Finish the current block or data structure.
     ];
-    // שימוש בדוגמאות המקוריות של האריזה ובתיאורי המשחקים מהמדף.
+    // Use the original packaging examples and descriptions from the game shelf.
     const shopExamples = [
         hotspotData.age.example,
         hotspotData.players.example,
@@ -1482,7 +1482,7 @@ function initUnitAccessibility() {
         const paragraph = document.createElement("p");
         // Update readable text without interpreting HTML.
         paragraph.textContent = term.definition;
-        // הצגת הדוגמה בנפרד מההגדרה לצורך קריאות.
+        // Display each example separately from its definition for readability.
         const example = document.createElement("p");
         example.className = "glossary-example";
         example.textContent = "לדוגמה: " + shopExamples[index];
@@ -2034,7 +2034,7 @@ function initSimulationSection() {
         document.getElementById("simulationReplay").hidden = passed;
         // Apply the next step of the current operation.
         renderSimulationProgress();
-        // העברת מיקוד רק בעקבות פעולה של הלומד, ולא בעת שחזור תוצאות מ-SCORM.
+        // Move focus only after a learner action, not when restoring SCORM results.
         if (event.isTrusted) document.getElementById("simulationResultCard").focus();
     // Finish the current block or data structure.
     });
@@ -2317,7 +2317,7 @@ function renderSimulationScenario(scenarioIdx) {
             moveWithinControl(event, optionsRow.querySelectorAll(".sim-option-card"), i, true);
         // Finish the current block or data structure.
         });
-        // שמירת מיקום הגלילה בעת בחירת תשובה באמצעות מגע או עכבר.
+        // Record the scroll position when selecting an answer with a pointer.
         let pointerViewport = null;
         cardButton.addEventListener("pointerdown", function () {
             pointerViewport = {top: window.scrollY, left: window.scrollX};
@@ -2342,7 +2342,7 @@ function renderSimulationScenario(scenarioIdx) {
  * @param {number} scenarioIdx - Current scenario index.
  * @param {number} optionIdx - Chosen option index (0, 1, or 2).
  */
-// שמירת מיקום הגלילה במובייל בעת הצגת המשוב; ניווט מקלדת נשאר ללא שינוי.
+// Preserve the mobile viewport when displaying feedback without changing keyboard navigation.
 function chooseSimulationAnswer(event, scenarioIdx, optionIdx, pointerViewport) {
     const preserveViewport = event.detail > 0 && window.matchMedia("(max-width:767.98px)").matches;
     const viewport = preserveViewport ? (pointerViewport || {top: window.scrollY, left: window.scrollX}) : null;
@@ -2392,7 +2392,7 @@ function handleSimulationChoice(scenarioIdx, optionIdx) {
         allCards[i].tabIndex = i === optionIdx ? 0 : -1;
         // Update the element attribute and accessible state.
         allCards[i].setAttribute("aria-disabled", String(roundFinished));
-        // נעילת כפתורי התשובות לאחר השלמת הסבב.
+        // Disable answer buttons after the round is complete.
         allCards[i].disabled = roundFinished;
     // Finish the current block or data structure.
     }
