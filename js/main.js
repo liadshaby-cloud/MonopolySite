@@ -137,7 +137,8 @@ function renderShelfGameImage(game, lazy = false, square = false) {
 // Define formatPlayerRange for the current operation.
 function formatPlayerRange(game) {
     // Return the result to the caller.
-    return game.maxPlayers === Infinity ? `${game.minPlayers} ומעלה` : `${game.maxPlayers}-${game.minPlayers}`;
+    return game.maxPlayers === Infinity ? `${game.minPlayers} ומעלה` :
+        game.minPlayers === game.maxPlayers ? String(game.minPlayers) : `${game.minPlayers}-${game.maxPlayers}`;
 // Finish the current block or data structure.
 }
 

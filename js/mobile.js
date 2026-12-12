@@ -31,13 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Define original for the current operation.
   const original=node.innerHTML;
   // Define update for the current operation.
-  const update=()=>{node.innerHTML=mobile.matches ? texts[i] : original;};
+  const update=()=>{node.innerHTML=mobile.matches && typeof texts[i] === "string" ? texts[i] : original;};
   // Connect the event to its application handler.
   update(); mobile.addEventListener('change',update);
  // Finish the current block or data structure.
  });
  // Apply the next step of the current operation.
- short('.game-value-card p', ['לומדים לספור ולקרוא, מפתחים זיכרון ומגלים נושאים חדשים.','מתרגלים הקשבה, שיתוף פעולה וקבלת החלטות יחד.','משחקים בכל מקום, בלי מסכים ובלי ציוד מיוחד.','מפתחים סבלנות, מתרגלים המתנה ומחזקים את הריכוז.']);
+ short('.game-value-card .game-value-description', ['לומדים לספור ולקרוא, מפתחים זיכרון ומגלים נושאים חדשים.','מתרגלים הקשבה, שיתוף פעולה וקבלת החלטות יחד.','משחקים בכל מקום, בלי מסכים ובלי ציוד מיוחד.','מפתחים סבלנות, מתרגלים המתנה ומחזקים את הריכוז.']);
  // Apply the next step of the current operation.
  short('.game-value-subtitle',['ארבע סיבות לבחור במשחקי קופסה.<br>החליקו וגלו מה הם נותנים ללקוח.']);
  // Apply the next step of the current operation.

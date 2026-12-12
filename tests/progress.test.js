@@ -64,7 +64,7 @@
     // Apply the next step of the current operation.
     window.kubiyaScorm.mode = 'review';
     // Choose the next step from the current state.
-    if (window.kubiyaProgress.save() || window.kubiyaProgress.restore()) throw Error('Read-only mode mutated state');
+    if (window.kubiyaProgress.save() || !window.kubiyaProgress.restore()) throw Error('Review must restore without writing');
     // Apply the next step of the current operation.
     window.kubiyaScorm.mode = 'normal';
     // Define completed for the current operation.
@@ -81,6 +81,15 @@
     stored = JSON.stringify(completed);
     // Choose the next step from the current state.
     if (!window.kubiyaProgress.restore() || !learningUnitState.finalScoreSaved || elements.simulationFinalQuestions.hidden) throw Error('Completed attempt resume failed');
+    // Reopening a completed Moodle attempt in review mode must restore its result without committing.
+    window.kubiyaScorm.mode = 'review';
+    const commitsBeforeReview = commits;
+    let resultReveals = 0;
+    elements.simulationResultCard = {click() {resultReveals++;}};
+    if (!window.kubiyaProgress.restore() || !learningUnitState.finalScoreSaved || resultReveals !== 1) throw Error('Completed review result missing');
+    if (commits !== commitsBeforeReview || window.kubiyaProgress.save()) throw Error('Review wrote to the LMS');
+    // Return to the normal session before checking disconnected behavior.
+    window.kubiyaScorm.mode = 'normal';
     // Apply the next step of the current operation.
     window.kubiyaScorm.connected = false;
     // Choose the next step from the current state.

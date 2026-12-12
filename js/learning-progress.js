@@ -3,6 +3,13 @@
 (function () {
     // Apply the next step of the current operation.
     "use strict";
+    // Review mode may read saved results, but must never send new data to the LMS.
+    function readableApi() {
+        // Accept only a connected session that has not already terminated.
+        const session = window.kubiyaScorm;
+        // Separate read access from the stricter write permissions below.
+        return session?.connected && !session.closed ? window.pipwerks?.SCORM : null;
+    }
     // Return an active writable session without depending on a surrounding LMS frame.
     // Define writableApi for the current operation.
     function writableApi() {
@@ -59,7 +66,7 @@
     // Define restoreProgress for the current operation.
     function restoreProgress() {
         // Define api for the current operation.
-        const api = writableApi();
+        const api = readableApi();
         // Choose the next step from the current state.
         if (!api) return false;
         // Apply the next step of the current operation.
@@ -128,6 +135,8 @@
                     learningUnitState.finalScoreSaved = snapshot.reported === true;
                     // Apply the next step of the current operation.
                     document.getElementById("simulationCheckAnswers").click();
+                    // Reveal the previous result immediately when Moodle reopens a completed attempt in review mode.
+                    if (window.kubiyaScorm.mode !== "normal") document.getElementById("simulationResultCard").click();
                     // Choose the next step from the current state.
                     if (learningUnitState.finalScoreSaved) document.getElementById("assessmentReport").textContent = "התוצאה השמורה נטענה ממערכת הלמידה.";
                 // Finish the current block or data structure.
