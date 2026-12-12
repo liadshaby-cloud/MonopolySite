@@ -1458,23 +1458,15 @@ function initUnitAccessibility() {
         { title: categoriesMeta.thinking.title, definition: "משחקים המשלבים היגיון, זיכרון וזיהוי דפוסים לפתרון אתגרים, חידות ובעיות." }
     // Finish the current block or data structure.
     ];
-    // Define shopExamples for the current operation.
+    // שימוש בדוגמאות המקוריות של האריזה ובתיאורי המשחקים מהמדף.
     const shopExamples = [
-        // Apply the next step of the current operation.
-        "לדוגמה: לילד בן 6 בוחרים משחק שמתאים לגילו.",
-        // Apply the next step of the current operation.
-        "לדוגמה: לשישה חברים נחפש משחק שמאפשר שישה משתתפים.",
-        // Apply the next step of the current operation.
-        "לדוגמה: להפסקה של רבע שעה בוחרים משחק קצר.",
-        // Apply the next step of the current operation.
-        "לדוגמה: קבוצה שרוצה לנצח יחד תבחר משחק שיתופי.",
-        // Apply the next step of the current operation.
-        "לדוגמה: לאוהבי תכנון נציע משחק אסטרטגיה.",
-        // Apply the next step of the current operation.
-        "לדוגמה: למשפחה שמחפשת קצב נציע משחק תגובה מהירה.",
-        // Apply the next step of the current operation.
-        "לדוגמה: לחובבי חידות נציע משחק חשיבה."
-    // Finish the current block or data structure.
+        hotspotData.age.example,
+        hotspotData.players.example,
+        hotspotData.duration.example,
+        ...["cooperative", "strategy", "speed", "thinking"].map(category => {
+            const game = gamesCatalog.find(game => game.category === category && game.showOnShelf !== false);
+            return `${game.name}: ${game.description}`;
+        })
     ];
     // Apply the next step of the current operation.
     glossaryTerms.replaceChildren(...terms.map((term, index) => {
@@ -1489,9 +1481,12 @@ function initUnitAccessibility() {
         // Define paragraph for the current operation.
         const paragraph = document.createElement("p");
         // Update readable text without interpreting HTML.
-        paragraph.textContent = term.definition + " " + shopExamples[index];
-        // Apply the next step of the current operation.
-        details.append(summary, paragraph);
+        paragraph.textContent = term.definition;
+        // הצגת הדוגמה בנפרד מההגדרה לצורך קריאות.
+        const example = document.createElement("p");
+        example.className = "glossary-example";
+        example.textContent = "לדוגמה: " + shopExamples[index];
+        details.append(summary, paragraph, example);
         // Connect the event to its application handler.
         details.addEventListener("toggle", () => {
             // Choose the next step from the current state.
@@ -2322,11 +2317,15 @@ function renderSimulationScenario(scenarioIdx) {
             moveWithinControl(event, optionsRow.querySelectorAll(".sim-option-card"), i, true);
         // Finish the current block or data structure.
         });
-        // Connect the event to its application handler.
-        cardButton.addEventListener("click", function () {
-            // Apply the next step of the current operation.
-            handleSimulationChoice(scenarioIdx, i);
-        // Finish the current block or data structure.
+        // שמירת מיקום הגלילה בעת בחירת תשובה באמצעות מגע או עכבר.
+        let pointerViewport = null;
+        cardButton.addEventListener("pointerdown", function () {
+            pointerViewport = {top: window.scrollY, left: window.scrollX};
+        });
+        cardButton.addEventListener("click", function (event) {
+            const viewport = event.detail > 0 ? pointerViewport : null;
+            pointerViewport = null;
+            chooseSimulationAnswer(event, scenarioIdx, i, viewport);
         });
 
         // Apply the next step of the current operation.
@@ -2343,6 +2342,21 @@ function renderSimulationScenario(scenarioIdx) {
  * @param {number} scenarioIdx - Current scenario index.
  * @param {number} optionIdx - Chosen option index (0, 1, or 2).
  */
+// שמירת מיקום הגלילה במובייל בעת הצגת המשוב; ניווט מקלדת נשאר ללא שינוי.
+function chooseSimulationAnswer(event, scenarioIdx, optionIdx, pointerViewport) {
+    const preserveViewport = event.detail > 0 && window.matchMedia("(max-width:767.98px)").matches;
+    const viewport = preserveViewport ? (pointerViewport || {top: window.scrollY, left: window.scrollX}) : null;
+    handleSimulationChoice(scenarioIdx, optionIdx);
+    if (!viewport) return;
+    const restoreViewport = () => {
+        if (Math.abs(window.scrollY - viewport.top) > 1 || Math.abs(window.scrollX - viewport.left) > 1) {
+            window.scrollTo({top: viewport.top, left: viewport.left, behavior: "instant"});
+        }
+    };
+    restoreViewport();
+    requestAnimationFrame(restoreViewport);
+}
+
 // Define handleSimulationChoice for the current operation.
 function handleSimulationChoice(scenarioIdx, optionIdx) {
     // Define scenario for the current operation.
@@ -2378,6 +2392,8 @@ function handleSimulationChoice(scenarioIdx, optionIdx) {
         allCards[i].tabIndex = i === optionIdx ? 0 : -1;
         // Update the element attribute and accessible state.
         allCards[i].setAttribute("aria-disabled", String(roundFinished));
+        // נעילת כפתורי התשובות לאחר השלמת הסבב.
+        allCards[i].disabled = roundFinished;
     // Finish the current block or data structure.
     }
 
