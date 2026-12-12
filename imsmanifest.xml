@@ -60,6 +60,7 @@
         <file href="css/opening.css"/>
     <file href="assets/images/bar-background-mobile.webp"/>
     <file href="assets/images/bar-dice.webp"/>
-</resource>
+    <file href="assets/images/icons/kubiya-favicon.svg"/>
+  </resource>
   </resources>
 </manifest>
