@@ -4243,3 +4243,16 @@ textarea:focus-visible {
 }
 #client-simulation .sim-card-banner .sim-card-title { color: #191814; }
 #client-simulation .sim-card-banner.banner-orange .sim-card-title { color: #fff; }
+
+/* Reference palette and plain card titles, scoped to the game shelf. */
+#on-the-shelves {--cat-strategy-color:#e88c21;--cat-strategy-bg:#fff0db;--cat-speed-color:#bb285b;--cat-speed-bg:#fce4ec;--cat-thinking-color:#209cb7;--cat-thinking-bg:#e1f4f7;--cat-coop-color:#efb743;--cat-coop-bg:#fff3d6;}
+#on-the-shelves .category-tab-btn[aria-selected="true"] {color:#191814;}
+#on-the-shelves .category-tab-btn[data-category="speed"][aria-selected="true"] {color:white;}
+#on-the-shelves #gamesCardsContainer .flip-card-front {background:var(--category-paper);border:1px solid var(--reference-border,var(--category-ink));box-shadow:none;}
+#on-the-shelves #gamesCardsContainer .flip-card-front .flip-card-title {background:transparent;border:0;color:#191814;box-shadow:none;font-weight:800;}
+#on-the-shelves #categoryPanel[aria-labelledby="tab-strategy"] #gamesCardsContainer .flip-card-title {color:#a65c0b;}
+#on-the-shelves #categoryPanel[aria-labelledby="tab-speed"] #gamesCardsContainer .flip-card-title {color:#a62150;}
+#on-the-shelves #categoryPanel[aria-labelledby="tab-thinking"] #gamesCardsContainer .flip-card-title {color:#126b80;}
+#on-the-shelves #categoryPanel[aria-labelledby="tab-coop"] #gamesCardsContainer .flip-card-title {color:#89600d;}
+.site-footer {background:#f8f2e6;border-block-start:1px solid #d6cbb8;}
+.site-footer .footer-brand .brand-title {font-weight:800;color:#29203b;}
