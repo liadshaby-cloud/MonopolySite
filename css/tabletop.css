@@ -4027,3 +4027,9 @@ textarea:focus-visible {
 #findGameBtn.lucky-search-button { background:#00748b; color:#fff; }
 #findGameBtn.lucky-search-button:is(:hover,:focus-visible) { background:#005b70; color:#fff; }
 .sim-card-banner:is(.banner-purple,.banner-orange,.banner-blue) { --category-title-color:#191814; }
+
+/* מסך פתיחה: החץ משמש קו תחתון לטקסט ההנעה לפעולה. */
+.hero-banner .custom-btn-primary {display:inline-flex;flex-direction:column;align-items:center;gap:0.12em;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0.25em 0;color:var(--board-ink);}
+.hero-banner .custom-btn-primary:is(:hover,:focus-visible) {background:transparent;color:var(--board-ink);box-shadow:none;}
+.hero-banner .custom-btn-primary:focus-visible {outline:3px solid #005b70;outline-offset:4px;}
+.hero-banner .hero-cta-arrow {inline-size:100%;max-inline-size:15rem;block-size:0.8em;}
