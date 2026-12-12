@@ -839,3 +839,15 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     /* A rem-based floor also scales when the root font-size is increased. */
     font-size: calc((max(1rem, 16px)) * var(--unit-text-scale, 1)) !important;
 }
+/* Reserve caption space when the tool buttons move into the mobile navigation. */
+@media (max-width: 767.98px) {
+    /* Prevent the two Hebrew captions from overlapping each other. */
+    .navbar-layout .floating-tools {
+        /* Increase only the gap between the icon buttons. */
+        gap: 16px;
+        /* Include the below-icon captions in the navigation height. */
+        padding-block-end: 22px;
+        /* Reset the desktop floating offset for the static toolbar. */
+        inset-block-end: auto;
+    }
+}

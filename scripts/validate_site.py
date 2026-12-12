@@ -68,6 +68,8 @@ def validate():
     # Prepare or validate the following build step.
     markup = SiteMarkup()
     assert not markup.images_without_alt, 'Image without alt attribute'
+    assert markup.markup.count('class="floating-tool-label"') == 2, 'Two visible tool captions required'
+    assert '>נגישות</span>' in markup.markup and '>מילון מושגים</span>' in markup.markup, 'Tool caption text missing'
     assert markup.headings.count('h1') == 1, 'One main heading required'
     assert all(heading in ('h1', 'h2') for heading in markup.headings), 'Unexpected heading level'
     assert not [name for name, count in Counter(markup.identifiers).items() if count > 1], 'Duplicate HTML IDs'

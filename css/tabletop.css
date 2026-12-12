@@ -3998,3 +3998,38 @@ textarea:focus-visible {
     /* Define the following component appearance or responsive behavior. */
     color: #353126 !important;
 }
+/* Leave room for the visible captions beneath the floating tool icons. */
+.floating-tools {
+    /* Keep both captions above the bottom edge of the desktop viewport. */
+    inset-block-end: calc(2.2rem + env(safe-area-inset-bottom, 0px));
+}
+/* Anchor each caption to its existing button without changing the icon artwork. */
+.floating-tool {
+    /* Position the caption relative to the icon button. */
+    position: relative;
+    /* Allow the caption to extend below the circular icon. */
+    overflow: visible;
+}
+/* Visible names complement the existing accessible button labels. */
+.floating-tool-label {
+    /* Place the text immediately below the icon. */
+    position: absolute;
+    /* Keep both captions at the same baseline. */
+    inset-block-start: calc(100% + 4px);
+    /* Center the label under its button. */
+    left: 50%;
+    /* Align the midpoint rather than the start of the text. */
+    transform: translateX(-50%);
+    /* Let the full Hebrew label remain on one line. */
+    width: max-content;
+    /* Preserve a compact, readable caption. */
+    font-size: 0.75rem;
+    /* Make labels readable on the cream background. */
+    color: var(--board-ink);
+    /* Distinguish captions from nearby body text. */
+    font-weight: 600;
+    /* Avoid tall line boxes under the tool icons. */
+    line-height: 1.4;
+    /* Keep both words of the glossary label together. */
+    white-space: nowrap;
+}
