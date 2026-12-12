@@ -1291,3 +1291,24 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
 @media (max-width:359.98px) {
  html[data-large-text] #gamesCardsContainer, html[data-large-text] #box-secret .hotspot-lens {grid-template-columns:minmax(0,1fr)!important;}
 }
+
+/* Refine mobile presentation without changing carousel navigation or assessment behavior. */
+@media (max-width: 767.98px) {
+    html:not([data-large-text]) #hero .hero-layout { gap: 12px !important; align-items: center; }
+    html:not([data-large-text]) #hero .hero-copy { gap: 12px !important; }
+    #game-value .game-value-card { background: #f3dc91; border-radius: 20px; }
+    #game-value .game-value-card-bulb { mix-blend-mode: multiply; }
+    html:not([data-large-text]) .mobile-value-carousel .game-value-card { padding: 12px 10px !important; min-height: 220px; }
+    html:not([data-large-text]) .mobile-value-carousel .game-value-card .content-heading { margin-bottom: 6px; }
+    html:not([data-large-text]) .mobile-value-carousel .game-value-card-bulb { width: 48px !important; height: 50px !important; margin-bottom: 6px; }
+    .mobile-value-carousel .mobile-carousel-controls button { background: #fff; border-color: #d1c4af; color: #252525; }
+    #on-the-shelves .category-tab-btn { min-height: 48px; border-width: 2px; }
+    html:not([data-large-text]) #gamesCardsContainer .flip-card-face { padding: 8px !important; }
+    html:not([data-large-text]) #box-secret .hotspot-lens button { min-height: 76px; padding: 8px 4px; }
+    #client-simulation .simulation-stage-card { border-radius: 18px; }
+    #simulationReveal { border-radius: 18px; }
+    #takeaway .finder-workspace { border-radius: 20px; }
+    .site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .site-footer .footer-links li { white-space: normal; }
+    .site-footer .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; background: #fffaf0; border: 1px solid #9b9284; border-radius: 8px; text-align: center; }
+}
