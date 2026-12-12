@@ -1944,7 +1944,7 @@ function initSimulationSection() {
     // Finish the current block or data structure.
     });
     // Connect the event to its application handler.
-    document.getElementById("simulationCheckAnswers").addEventListener("click", function () {
+    document.getElementById("simulationCheckAnswers").addEventListener("click", function (event) {
         // Define firstInvalid for the current operation.
         let firstInvalid = null;
         // Define question for the current operation.
@@ -2039,8 +2039,8 @@ function initSimulationSection() {
         document.getElementById("simulationReplay").hidden = passed;
         // Apply the next step of the current operation.
         renderSimulationProgress();
-        // Apply the next step of the current operation.
-        document.getElementById("simulationResultCard").focus();
+        // העברת מיקוד רק בעקבות פעולה של הלומד, ולא בעת שחזור תוצאות מ-SCORM.
+        if (event.isTrusted) document.getElementById("simulationResultCard").focus();
     // Finish the current block or data structure.
     });
     // Connect the event to its application handler.
