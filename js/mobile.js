@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
  // Define placeTools for the current operation.
  function placeTools() {
   // Choose the next step from the current state.
-  if (mobile.matches) menuToggle.before(tools);
+  if (mobile.matches) menuToggle.after(tools);
   // Choose the next step from the current state.
   else toolsHome.after(tools);
  // Finish the current block or data structure.
@@ -566,3 +566,75 @@ document.addEventListener('DOMContentLoaded', () => {
  });
 // Finish the current block or data structure.
 });
+
+// חלוקת טופס התאמת המשחק לשלושה שלבים במובייל, ללא שכפול שדות או שינוי ערכיהם.
+function initMobileFinderSteps() {
+    const form = document.getElementById('takeawayForm');
+    const fields = document.getElementById('finderNeedsFields');
+    const submitArea = document.querySelector('.finder-submit-area');
+    if (!form || !fields || !submitArea) return;
+    const mobile = matchMedia('(max-width:767.98px)');
+    const steps = [fields.querySelector('.finder-numeric-group'), fields.querySelector('[data-question="duration"]'), fields.querySelector('[data-question="category"]')];
+    if (steps.some(step => !step)) return;
+    const titles = ['מי משחקים?', 'כמה זמן משחקים?', 'איזה סוג משחק מחפשים?'];
+    let currentStep = 0;
+    // תיאור השלב מוכרז לקוראי מסך.
+    const heading = document.createElement('p');
+    heading.className = 'finder-step-heading';
+    heading.tabIndex = -1;
+    heading.setAttribute('role', 'status');
+    fields.before(heading);
+    const controls = document.createElement('div');
+    controls.className = 'finder-step-controls';
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.textContent = 'הקודם';
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.textContent = 'הבא';
+    controls.append(previous, next);
+    fields.after(controls);
+    // במחשב מוצגים כל השדות; במובייל רק השלב הפעיל.
+    function renderStep(focus = false) {
+        steps.forEach((step, index) => step.classList.toggle('finder-step-hidden', mobile.matches && index !== currentStep));
+        submitArea.classList.toggle('finder-step-hidden', mobile.matches && currentStep !== steps.length - 1);
+        heading.textContent = `שלב ${currentStep + 1} מתוך ${steps.length}: ${titles[currentStep]}`;
+        previous.hidden = currentStep === 0;
+        next.hidden = currentStep === steps.length - 1;
+        if (focus && mobile.matches) heading.focus({preventScroll:true});
+    }
+    // בדיקת קלט לפני מעבר לשלב הבא.
+    function advanceStep() {
+        const questions = currentStep === 0 ? steps[0].querySelectorAll('[data-question]') : [steps[currentStep]];
+        const invalid = Array.from(questions, question => validateTakeawayQuestion(question)).find(Boolean);
+        if (invalid) { invalid.focus(); return; }
+        currentStep = Math.min(currentStep + 1, steps.length - 1);
+        renderStep(true);
+    }
+    next.addEventListener('click', advanceStep);
+    previous.addEventListener('click', () => { currentStep = Math.max(0, currentStep - 1); renderStep(true); });
+    // לחיצה על Enter בשלב מוקדם מקדמת את הטופס במקום להפעיל חיפוש.
+    form.addEventListener('submit', event => {
+        if (!mobile.matches) return;
+        if (currentStep < steps.length - 1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            advanceStep();
+            return;
+        }
+        const invalid = Array.from(fields.querySelectorAll('[data-question]'), question => validateTakeawayQuestion(question)).find(Boolean);
+        if (invalid) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            currentStep = steps.findIndex(step => step.contains(invalid));
+            renderStep();
+            invalid.focus();
+        }
+    }, true);
+    // שחזור השלב הראשון בחיפוש חדש ועדכון בעת שינוי גודל המסך.
+    form.addEventListener('reset', () => { currentStep = 0; renderStep(); });
+    document.getElementById('editFinderBtn')?.addEventListener('click', () => { currentStep = 0; renderStep(); }, true);
+    mobile.addEventListener('change', () => renderStep());
+    renderStep();
+}
+document.addEventListener('DOMContentLoaded', initMobileFinderSteps);
