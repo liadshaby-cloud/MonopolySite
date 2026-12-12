@@ -120,6 +120,7 @@ def validate():
         print(JavaScript().evaluate(application_source + '\n' + (PROJECT_ROOT / 'tests/practice.test.js').read_text()))
         rendering_inputs = '\nconst MOBILE_SOURCE=' + json.dumps((PROJECT_ROOT / 'js/mobile.js').read_text()) + ';\nconst PAGE_SOURCE=' + json.dumps((PROJECT_ROOT / 'index.html').read_text()) + ';'
         print(JavaScript().evaluate(application_source + rendering_inputs + '\n' + (PROJECT_ROOT / 'tests/rendering-regressions.test.js').read_text()))
+        print(JavaScript().evaluate(rendering_inputs + '\n' + (PROJECT_ROOT / 'tests/finder-mobile.test.js').read_text()))
         from javascript_runtime import JavaScript
         print(JavaScript().evaluate(application_source + '\n' + (PROJECT_ROOT / 'tests/assessment-report.test.js').read_text()))
         print(JavaScript().evaluate(application_source + '\nconst PROGRESS_SOURCE=' + json.dumps((PROJECT_ROOT / 'js/learning-progress.js').read_text()) + ';\n' + (PROJECT_ROOT / 'tests/progress.test.js').read_text()))
@@ -130,9 +131,9 @@ def validate():
         program = 'const SCORM_SOURCE=' + json.dumps(source) + ';\n' + regression_tests
         subprocess.run(['node', '-e', program], check=True)
         application_source = 'const document={addEventListener(){}};const window={};' + (PROJECT_ROOT / 'js/main.js').read_text()
-        for test_name in ['practice.test.js', 'rendering-regressions.test.js', 'assessment-report.test.js', 'progress.test.js']:
+        for test_name in ['practice.test.js', 'rendering-regressions.test.js', 'finder-mobile.test.js', 'assessment-report.test.js', 'progress.test.js']:
             extra_source = ('\nconst PROGRESS_SOURCE=' + json.dumps((PROJECT_ROOT / 'js/learning-progress.js').read_text()) + ';') if test_name == 'progress.test.js' else ''
-            if test_name == 'rendering-regressions.test.js':
+            if test_name in ['rendering-regressions.test.js', 'finder-mobile.test.js']:
                 extra_source = '\nconst MOBILE_SOURCE=' + json.dumps((PROJECT_ROOT / 'js/mobile.js').read_text()) + ';\nconst PAGE_SOURCE=' + json.dumps((PROJECT_ROOT / 'index.html').read_text()) + ';'
             subprocess.run(['node', '-e', application_source + extra_source + '\n' + (PROJECT_ROOT / 'tests' / test_name).read_text()], check=True)
     print(f'PASS: HTML IDs, ARIA label targets, external CSS, resource links, {len(package_files)} SCORM resources, lifecycle cases.')

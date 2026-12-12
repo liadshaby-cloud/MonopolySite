@@ -305,6 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
   show(chest, () => {
    // Apply the next step of the current operation.
    stopAutoAdvance();
+   // Restore the general-purpose dialog styling when the finder closes.
+   dialog.classList.remove("mobile-finder-dialog");
    // Apply the next step of the current operation.
    marker.replaceWith(decision);
    // Apply the next step of the current operation.
@@ -322,16 +324,88 @@ document.addEventListener('DOMContentLoaded', () => {
   // Finish the current block or data structure.
   });
   // Apply the next step of the current operation.
+  // The detached finder needs its own layout and action-color variables.
+  dialog.classList.add("mobile-finder-dialog");
+  // Keep the decision controls outside the independently scrollable game details.
   dialog.append(decision, pause);
  // Finish the current block or data structure.
  }
 
+ // Remember original fit-paragraph locations without retaining discarded search results.
+ const finderCopyHomes = new WeakMap();
+ // Keep optional prose available without forcing it into the initial mobile result view.
+ function compactFinderCopy() {
+  // Desktop results retain their original markup and full description.
+  if (!mobile.matches) return;
+  // Operate only on the currently displayed result card.
+  const card = result.querySelector('.matched-game-card');
+  // Repeated mutation notifications must not add duplicate disclosures.
+  if (!card || card.querySelector('.finder-description-details')) return;
+  // Preserve the original nodes so their complete wording remains accessible.
+  const description = card.querySelector('.finder-game-description');
+  const fit = card.querySelector('.finder-game-fit');
+  // Cards without a description need no additional disclosure control.
+  if (!description) return;
+  // Use a native disclosure element for keyboard and touch access.
+  const details = document.createElement('details');
+  // Scope the compact result styling to this optional content area.
+  details.className = 'finder-description-details';
+  // Give the disclosure a concise, descriptive label.
+  const summary = document.createElement('summary');
+  // Keep the label meaningful even when no fit explanation is available.
+  summary.textContent = fit ? 'פרטי המשחק וההתאמה' : 'פרטים על המשחק';
+  // Insert the disclosure at the description's original position.
+  description.before(details);
+  // Move the original prose without copying or truncating it.
+  details.append(summary, description);
+  // Keep a partial-fit warning visible before the user accepts a game.
+  if (fit) {
+   // Show the fit conclusion while retaining the detailed reasoning in the disclosure.
+   const note = document.createElement('p');
+   // Mark the short note for desktop cleanup and compact styling.
+   note.className = 'mobile-finder-fit-summary';
+   // Never present a nearest-match result as a complete fit.
+   note.textContent = fit.textContent.includes('התאמה מלאה!')
+    ? 'המשחק מתאים לנתונים שהזנתם.'
+    : 'התאמה חלקית - בדקו את נתוני המשחק לפני הבחירה.';
+   // Keep the conclusion above the optional prose.
+   details.before(note);
+   // Preserve the full explanation inside the accessible disclosure.
+   // Mark the explanation's original position so desktop ordering is preserved exactly.
+   const fitHome = document.createComment('finder-fit-position');
+   // Keep the marker next to the existing metrics until the paragraph is restored.
+   fit.before(fitHome);
+   // Associate the original location with this disclosure only.
+   finderCopyHomes.set(details, {fit, fitHome});
+   details.append(fit);
+  }
+ }
+ // Restore the exact original description nodes when returning to desktop layout.
+ function restoreFinderCopy() {
+  // Remove mobile-only fit summaries after restoring the full explanation.
+  document.querySelectorAll('.mobile-finder-fit-summary').forEach(note => note.remove());
+  // Unwrap the original paragraphs without retaining the mobile disclosure summary.
+  document.querySelectorAll('.finder-description-details').forEach(details => {
+   // Return the fit explanation to its original position after the metrics.
+   const original = finderCopyHomes.get(details);
+   // Move the original node rather than recreating its content.
+   if (original) original.fitHome.replaceWith(original.fit);
+   // Release the location metadata after restoration.
+   finderCopyHomes.delete(details);
+   // Restore content nodes in their existing order.
+   details.replaceWith(...Array.from(details.children).filter(child => child.tagName !== 'SUMMARY'));
+  });
+ }
+ // Apply desktop cleanup whenever the mobile breakpoint is left.
+ mobile.addEventListener('change', () => { if (!mobile.matches) restoreFinderCopy(); });
  // Define syncResult for the current operation.
  function syncResult() {
   // Define searching for the current operation.
   const searching = chest.getAttribute('aria-busy') === 'true';
   // Define hasResult for the current operation.
   const hasResult = !result.classList.contains('d-none');
+  // Keep each newly rendered mobile result compact without hiding its actions.
+  if (hasResult) compactFinderCopy();
   // Apply the next step of the current operation.
   reopen.hidden = !hasResult;
   // Define started for the current operation.

@@ -66,9 +66,9 @@
  /* Define the following component appearance or responsive behavior. */
  .flip-back-desc,#currentCategoryDescription { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
  /* Define the following component appearance or responsive behavior. */
- .simulation-options-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:8px!important; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-options-grid .flip-card-title { font-size: calc(13px * var(--unit-text-scale, 1))!important; }
+
  /* Define the following component appearance or responsive behavior. */
  .simulation-feedback-box { font-size: calc(12px * var(--unit-text-scale, 1))!important; }
  /* Define the following component appearance or responsive behavior. */
@@ -102,11 +102,11 @@
  /* Define the following component appearance or responsive behavior. */
  .simulation-stage-card { padding:14px 10px!important; }
  /* Define the following component appearance or responsive behavior. */
- .simulation-options-grid .flip-card-face { padding:6px!important; gap:7px!important; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-options-grid .flip-card-title { min-block-size:3.2em!important; padding:4px!important; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-options-grid .flip-card-img-wrapper { min-width:0!important; }
+
  /* Define the following component appearance or responsive behavior. */
  .customer-quote-text { overflow:visible!important; }
  /* Define the following component appearance or responsive behavior. */
@@ -130,15 +130,15 @@
 /* Define the following component appearance or responsive behavior. */
 @media(max-width:767.98px) {
  /* Define the following component appearance or responsive behavior. */
- .simulation-stage-card .sim-option-card { padding:6px!important; min-width:0; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-stage-card .sim-card-title { font-size: calc(12px * var(--unit-text-scale, 1))!important; line-height:1.35!important; min-block-size:3em!important; padding:5px 2px!important; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-stage-card .sim-metrics-list { font-size: calc(10px * var(--unit-text-scale, 1))!important; padding:4px!important; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-stage-card .sim-metrics-list li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px; padding:4px 0!important; }
+
  /* Define the following component appearance or responsive behavior. */
- .simulation-stage-card .sim-card-banner { min-width:0; }
+
  /* Define the following component appearance or responsive behavior. */
  .sim-feedback-alert { font-size: calc(12px * var(--unit-text-scale, 1)); }
 /* Define the following component appearance or responsive behavior. */
@@ -849,5 +849,309 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         padding-block-end: 22px;
         /* Reset the desktop floating offset for the static toolbar. */
         inset-block-end: auto;
+    }
+}
+
+/* Mobile quiz options use full-width rows instead of three compressed columns. */
+@media (max-width: 767.98px) {
+    /* Keep every answer readable without hiding the comparison criteria. */
+    #simulationOptionsRow {
+        /* Give each game its own complete row. */
+        grid-template-columns: minmax(0, 1fr) !important;
+        /* Separate the three selectable answers clearly. */
+        gap: 12px !important;
+    }
+    /* Place the game cover beside its criteria inside each answer button. */
+    .simulation-stage-card .sim-option-card {
+        /* Use two internal columns while keeping the whole card clickable. */
+        display: grid;
+        /* Allocate enough width to both the game name and its data. */
+        grid-template-columns: minmax(90px, 0.9fr) minmax(0, 1.2fr);
+        /* Align the two parts without forcing a fixed card height. */
+        align-items: center;
+        /* Add breathing room between the cover and the criteria. */
+        gap: 12px !important;
+        /* Keep content away from the card border. */
+        padding: 12px !important;
+        /* Allow the card to grow when text is enlarged. */
+        overflow: visible;
+    }
+    /* Keep the name and game cover together in the first internal column. */
+    .simulation-stage-card .sim-card-banner {
+        /* Avoid inherited flex sizing from the desktop card. */
+        min-width: 0;
+        /* Remove leftover card-header spacing. */
+        margin: 0;
+    }
+    /* Use readable names and allow long names to wrap naturally. */
+    .simulation-stage-card .sim-card-title {
+        /* Keep the title comfortable to read on a phone. */
+        font-size: calc(16px * var(--unit-text-scale, 1)) !important;
+        /* Separate two-line titles without clipping letters. */
+        line-height: 1.4 !important;
+        /* Retain a balanced title band for the different game names. */
+        min-block-size: 2.8em !important;
+        /* Give the title its own inner spacing. */
+        padding: 6px !important;
+        /* Keep Hebrew words intact where possible. */
+        overflow-wrap: normal;
+    }
+    /* Keep the cover small enough to leave the criteria room. */
+    .simulation-stage-card .flip-card-img-wrapper {
+        /* Use a square cover area instead of stretching the original image. */
+        width: 76px;
+        /* Limit the cover height while preserving the full image. */
+        height: 76px;
+        /* Reset conflicting inherited minimum sizes. */
+        min-width: 0 !important;
+        /* Center the cover below the name. */
+        margin: 8px auto 0;
+    }
+    /* Present the criteria at a readable size rather than shrinking the card. */
+    .simulation-stage-card .sim-metrics-list {
+        /* Let labels and values take the full criteria-column width. */
+        margin: 0;
+        /* Avoid a second inset around the comparison data. */
+        padding: 0 !important;
+        /* Use normal reading text instead of ten-pixel text. */
+        font-size: calc(14px * var(--unit-text-scale, 1)) !important;
+        /* Keep multi-line category labels legible. */
+        line-height: 1.5;
+    }
+    /* Keep each label beside its value, allowing a wrap when text is enlarged. */
+    .simulation-stage-card .sim-metrics-list li {
+        /* Distribute the label and value naturally across the row. */
+        display: flex;
+        /* Permit long values to move to a new line without overflowing. */
+        flex-wrap: wrap;
+        /* Add a clear gap between the two pieces of information. */
+        gap: 4px 8px;
+        /* Separate the four criteria vertically. */
+        padding: 7px 0 !important;
+    }
+    /* Remove the smaller quote override while keeping every customer requirement visible. */
+    .simulation-stage-card .customer-quote-text {
+        /* Keep the request readable above the answer choices. */
+        font-size: calc(15px * var(--unit-text-scale, 1)) !important;
+        /* Make the short mobile request easy to scan. */
+        line-height: 1.6 !important;
+    }
+    /* Feedback must remain readable after an answer is selected. */
+    .simulation-stage-card .sim-feedback-alert p {
+        /* Use the same comfortable reading size as the request. */
+        font-size: calc(14px * var(--unit-text-scale, 1)) !important;
+        /* Prevent dense feedback lines. */
+        line-height: 1.6;
+    }
+    /* Give the next-step buttons a comfortable touch area. */
+    .simulation-actions .simulation-action-button {
+        /* Keep navigation easy to reach below the answer list. */
+        width: 100%;
+        /* Preserve an accessible minimum target height. */
+        min-height: 48px;
+    }
+    /* Use a single internal column when the learner enables larger text. */
+    html[data-large-text] .simulation-stage-card .sim-option-card {
+        /* Let enlarged labels use the complete card width. */
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* Keep finder results compact and their decision buttons visible in mobile dialogs. */
+@media (max-width: 767.98px) {
+    /* The dialog is detached from finder-workspace, so it must define its own action palette. */
+    .mobile-finder-dialog {
+        /* Supply the inherited action color that would otherwise become undefined. */
+        --finder-action: #00748b;
+        /* Keep the hover color equally readable with white text. */
+        --finder-action-hover: #005b70;
+    }
+    /* Scroll the game details independently from the persistent action area. */
+    .mobile-finder-dialog[open] {
+        /* Stack the close control, result, actions and optional pause control. */
+        display: flex;
+        /* Keep the result body above the action area. */
+        flex-direction: column;
+        /* Use compact, consistent spacing between those areas. */
+        gap: 10px;
+        /* Fit short phones without turning the result into a full-page popup. */
+        max-block-size: min(90dvh, 640px);
+        /* Delegate scrolling to the details panel instead of moving the action buttons. */
+        overflow: hidden;
+    }
+    /* Preserve an accessible close target without allowing it to shrink. */
+    .mobile-finder-dialog > .mobile-dialog-close {
+        /* Keep the close control outside the scrollable details. */
+        flex: 0 0 auto;
+        /* Remove unnecessary top/bottom margins around it. */
+        margin-block: 0;
+    }
+    /* Let only the result content shrink and scroll on a shorter viewport. */
+    .mobile-finder-dialog #finderLuckyChest {
+        /* Allow the panel to shrink while the actions retain their height. */
+        flex: 0 1 auto;
+        /* Remove the desktop chest's large minimum height. */
+        min-block-size: 0 !important;
+        /* Keep long descriptions accessible through scrolling. */
+        overflow-y: auto;
+        /* Remove the nested box padding from the desktop presentation. */
+        padding: 0 !important;
+        /* Avoid redundant borders inside the modal. */
+        border: 0;
+        /* Keep the modal background consistent. */
+        background: transparent;
+        /* Remove the additional nested shadow. */
+        box-shadow: none;
+    }
+    /* Stack the result content naturally instead of spreading it over a tall desktop card. */
+    .mobile-finder-dialog .matched-game-card {
+        /* Keep adjacent pieces of information together. */
+        justify-content: flex-start;
+        /* Reduce excessive vertical spacing. */
+        gap: 10px;
+    }
+    /* Put the cover beside the title and category, even below the desktop 500px breakpoint. */
+    .mobile-finder-dialog .finder-game-identity {
+        /* Use a small cover column and flexible readable text. */
+        grid-template-columns: 76px minmax(0, 1fr);
+        /* Align title and category beside the cover. */
+        grid-template-rows: auto auto;
+        /* Keep the title away from the cover. */
+        gap: 4px 12px;
+        /* Match the site's RTL reading alignment. */
+        text-align: start;
+    }
+    /* Keep the entire cover in its compact column. */
+    .mobile-finder-dialog .game-svg-thumb {
+        /* Place the cover in the first RTL grid column. */
+        grid-column: 1;
+        /* Let the cover span both text rows. */
+        grid-row: 1 / 3;
+    }
+    /* Avoid the large desktop image dimensions inside the result modal. */
+    .mobile-finder-dialog .result-game-photo {
+        /* Match the fixed cover-column width. */
+        width: 76px;
+        /* Keep the cover's complete artwork visible. */
+        height: 76px;
+        /* Preserve the image proportions. */
+        object-fit: contain;
+    }
+    /* Keep the game title beside the cover. */
+    .mobile-finder-dialog .finder-game-title {
+        /* Place the title in the flexible text column. */
+        grid-column: 2;
+        /* Keep it above the category. */
+        grid-row: 1;
+        /* Remove the global dialog title's large bottom margin. */
+        margin-bottom: 0 !important;
+        /* Keep the game title readable without dominating the popup. */
+        font-size: calc(19px * var(--unit-text-scale, 1));
+    }
+    /* Keep the category directly under the game title. */
+    .mobile-finder-dialog .finder-game-category {
+        /* Use the same text column as the title. */
+        grid-column: 2;
+        /* Keep the category on the second row. */
+        grid-row: 2;
+        /* Align the badge with the title's reading edge. */
+        justify-self: start;
+    }
+    /* Show the detailed description only on request, keeping the initial result concise. */
+    .mobile-finder-dialog .finder-description-details {
+        /* Separate optional information from the core comparison. */
+        font-size: calc(14px * var(--unit-text-scale, 1));
+    }
+    /* Make the optional description's toggle clear and keyboard accessible. */
+    .finder-description-details summary {
+        /* Use the same high-contrast action color as other finder links. */
+        color: #005b70;
+        /* Mark the native disclosure control as interactive. */
+        cursor: pointer;
+        /* Keep its touch target comfortable. */
+        padding-block: 8px;
+    }
+    /* Fit the three key metrics into a compact horizontal summary. */
+    .mobile-finder-dialog .finder-game-metrics .fw-bold {
+        /* Remove desktop metric labels' multi-line minimum height. */
+        min-block-size: 0;
+        /* Keep the criteria labels legible. */
+        font-size: calc(12px * var(--unit-text-scale, 1));
+    }
+    /* Always reserve a separate, non-scrolling area for the game choice. */
+    .mobile-finder-dialog #finderDecisionPanel:not([hidden]) {
+        /* Keep the action area from being pushed out by the content. */
+        flex: 0 0 auto;
+        /* Stack its content across the full dialog width. */
+        display: block;
+        /* Reset desktop spacing. */
+        margin: 0;
+        /* Separate actions visually from the result details. */
+        border-block-start: 1px solid #b6d2df;
+        /* Give the persistent action area a little breathing room. */
+        padding-block-start: 10px;
+    }
+    /* Put the primary choice above secondary controls instead of beside them. */
+    .mobile-finder-dialog .finder-round-actions {
+        /* Keep the question and buttons grouped closely. */
+        display: grid !important;
+        /* Use one readable action column. */
+        gap: 8px !important;
+    }
+    /* Make the accept/next buttons occupy separate rows. */
+    .mobile-finder-dialog .finder-round-actions > div {
+        /* Keep a predictable vertical button order. */
+        display: grid !important;
+        /* Prevent the primary action from sharing a narrow row. */
+        grid-template-columns: minmax(0, 1fr);
+        /* Separate the two choices. */
+        gap: 8px !important;
+    }
+    /* Guarantee a readable accept button after it is detached from finder-workspace. */
+    .mobile-finder-dialog #finderDecisionPanel #acceptFinderGame {
+        /* Preserve the primary button contrast independently of inherited variables. */
+        background: #00748b;
+        /* Match the primary button's border. */
+        border-color: #00748b;
+        /* Keep the label visible on the dark teal fill. */
+        color: #fff;
+        /* Use the full action area width. */
+        width: 100%;
+        /* Keep the action easy to tap. */
+        min-height: 48px;
+        /* Avoid shrinking the primary label. */
+        font-size: calc(15px * var(--unit-text-scale, 1));
+    }
+    /* Hide empty status text rather than reserving an unnecessary line. */
+    .mobile-finder-dialog #finderRoundFeedback:empty {
+        /* Allow the action footer to remain compact. */
+        display: none;
+    }
+    /* Keep search editing accessible without a second full-size button. */
+    .mobile-finder-dialog #editFinderBtn {
+        /* Use a smaller secondary text action. */
+        font-size: calc(13px * var(--unit-text-scale, 1));
+        /* Reduce the vertical weight of this optional action. */
+        padding-block: 6px;
+    }
+}
+/* Keep the result's fit conclusion visible while optional details stay collapsed. */
+@media (max-width: 767.98px) {
+    /* Use a brief fit summary instead of a long repeated paragraph. */
+    .mobile-finder-fit-summary {
+        /* Preserve comfortable reading text. */
+        font-size: calc(14px * var(--unit-text-scale, 1));
+        /* Keep the note readable when it wraps. */
+        line-height: 1.5;
+        /* Avoid adding another large gap above the criteria. */
+        margin: 0;
+        /* Use strong contrast on the cream dialog background. */
+        color: #353126;
+        /* Give the suitability conclusion sufficient visual weight. */
+        font-weight: 600;
+    }
+    /* The game title already names the result, so omit the redundant header sentence. */
+    .mobile-finder-dialog .finder-game-header > span:first-child {
+        /* Retain the separate stock badge in the same header. */
+        display: none;
     }
 }
