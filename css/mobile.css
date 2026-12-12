@@ -1355,3 +1355,24 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     .site-footer p.text-muted,.site-footer .mobile-footer-credits p {color:#38342e!important;line-height:1.7;}
     html[data-large-text] .site-footer p {font-size:1rem!important;}
 }
+
+/* Bar's two-card mobile layout; preserve single-card reading at narrow widths or enlarged text. */
+@media (min-width:360px) and (max-width:767.98px) {
+ html:not([data-large-text]) .mobile-value-carousel .game-value-grid {--card-gap:8px;gap:var(--card-gap)!important;align-items:stretch;}
+ html:not([data-large-text]) .mobile-value-carousel .game-value-card {flex:0 0 calc((100% - var(--card-gap))/2)!important;scroll-snap-align:none;min-height:185px;padding:4px 8px 12px!important;justify-content:flex-start;}
+ html:not([data-large-text]) .mobile-value-carousel .game-value-card:nth-child(odd) {scroll-snap-align:start;}
+ html:not([data-large-text]) .mobile-value-carousel .game-value-card .content-heading {min-block-size:2lh;margin-bottom:2px;line-height:1.18!important;}
+ html:not([data-large-text]) .mobile-value-carousel .game-value-card-bulb {width:46px!important;height:48px!important;margin-bottom:2px;}
+ html:not([data-large-text]) #on-the-shelves .category-tabs-wrapper {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+ html:not([data-large-text]) #on-the-shelves .category-tab-btn {min-height:48px;padding:10px 8px!important;font-size:calc(14px * var(--unit-text-scale,1))!important;}
+ html:not([data-large-text]) #gamesCardsContainer {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;}
+ html:not([data-large-text]) #gamesCardsContainer .flip-card-scene {height:clamp(215px,58vw,300px)!important;}
+ html:not([data-large-text]) #gamesCardsContainer .flip-card-front {grid-template-rows:3em minmax(0,1fr) 24px;gap:10px!important;padding:8px!important;}
+}
+@media(max-width:767.98px){
+ .site-footer .footer-brand {gap:12px!important;}
+ .site-footer .footer-brand .brand-title {font-size:calc(28px * var(--unit-text-scale,1));font-weight:800;color:#29203b;}
+ .site-footer .footer-links a {font-size:calc(12px * var(--unit-text-scale,1));}
+ .site-footer p {font-size:calc(12px * var(--unit-text-scale,1))!important;}
+ .mobile-carousel-position {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+}
