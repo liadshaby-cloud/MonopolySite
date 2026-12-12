@@ -74,7 +74,7 @@
     
     <link rel="stylesheet" href="css/shelf-fronts.css?v=20261212-1">
     
-    <link rel="stylesheet" href="css/mobile.css?v=20261213-reference-17">
+    <link rel="stylesheet" href="css/mobile.css?v=20261213-reference-18">
 
 </head>
 
@@ -320,7 +320,7 @@
                     </svg>
                 
                 </div>
-                <div class="hero-tabletop hero-mobile-art" aria-hidden="true"><svg class="hero-reference-art" viewBox="0 0 1600 494" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <div class="hero-tabletop hero-mobile-art"><svg class="hero-reference-art" viewBox="0 0 1600 494" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
  <linearGradient id="heroPinkTop" x2=".8" y2="1"><stop stop-color="#f9b4c7"/><stop offset="1" stop-color="#e67eab"/></linearGradient>
  <linearGradient id="heroPinkLeft" x2="1" y2=".7"><stop stop-color="#d17ba5"/><stop offset="1" stop-color="#99547b"/></linearGradient>
@@ -356,7 +356,7 @@
 </g>
 <g fill="none" stroke="#df91a8" stroke-width="2.5" opacity=".8" transform="translate(680 6)"><path d="M0 14 27 0 54 14 54 45 27 60 0 45Z M0 14 27 30 54 14 M27 30V60"/></g>
 <use href="#heroBlueBlock" transform="translate(902 18) scale(.21)" opacity=".35"/>
-</svg><svg class="hero-mobile-die" viewBox="305 145 265 300" aria-hidden="true" focusable="false"><use href="#hero-die-only"/></svg></div>
+</svg><details class="reference-die"><summary aria-label="פתיחה וסגירה של הקובייה"><svg class="hero-mobile-die" viewBox="290 130 310 335" aria-hidden="true" focusable="false"><use href="#hero-die-only"/></svg><span class="dice-action">לחצו עליי</span></summary><div class="reference-die-games" aria-hidden="true"><img src="assets/images/games/taki-upload.png" alt=""><img src="assets/images/games/strat-catan-toysrus.jpg" alt=""><img src="assets/images/games/monopoly-deal-box.jpg" alt=""></div></details></div>
             
             </div>
         
@@ -534,10 +534,10 @@
 
                     <!-- Container for five game cards rendered dynamically by JavaScript. -->
                     
-                    <div id="gamesCardsContainer" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 site-grid-gap">
+                    <div class="shelf-carousel"><button type="button" class="shelf-carousel-arrow" data-shelf-prev aria-label="המשחקים הקודמים" aria-controls="gamesCardsContainer" disabled>→</button><div id="gamesCardsContainer" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 site-grid-gap">
                         <!-- Card content is populated by main.js. -->
                     
-                    </div>
+                    </div><button type="button" class="shelf-carousel-arrow" data-shelf-next aria-label="המשחקים הבאים" aria-controls="gamesCardsContainer">←</button></div>
                 
                 </div>
 
@@ -1205,7 +1205,7 @@
     <!-- Restore assessment progress after initializing the interface. -->
     <script src="js/learning-progress.js?v=20261212-2"></script>
     <script src="js/accessibility.js?v=20261212-1"></script>
-    <script src="js/mobile.js?v=20261213-reference-17"></script>
+    <script src="js/mobile.js?v=20261213-reference-18"></script>
 
 </body>
 
