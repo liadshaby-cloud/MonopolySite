@@ -122,21 +122,6 @@
     text-align: center;
 }
 
-.game-value-heading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-}
-
-.game-value-heading-bulb {
-    display: block;
-    flex: 0 0 auto;
-    width: clamp(3.5rem, 6vw, 4.5rem);
-    height: clamp(4rem, 7vw, 5.125rem);
-    object-fit: contain;
-}
-
 .game-value-intro > p {
     margin-block-end: 0.75rem;
 }
@@ -291,60 +276,6 @@
 
 .hero-dice[open] .hero-dice-box { --fold: -88deg; }
 
-.hero-dice-wall,
-.hero-dice-base,
-.hero-dice-lid {
-    position: absolute;
-    inset: 0;
-    border: max(1px, .45cqi) solid #181818;
-    border-radius: 6%;
-    background-color: #fff;
-}
-
-.hero-dice-wall {
-    transform: rotateY(var(--turn)) translateZ(var(--depth)) rotateX(var(--fold));
-    transform-origin: 50% 100%;
-    transform-style: preserve-3d;
-    transition: transform 440ms ease;
-}
-
-.hero-dice-front {
-    --turn: 0deg;
-    background-image:
-        radial-gradient(circle at 26% 26%, #181818 0 7%, transparent 7.8%),
-        radial-gradient(circle at 50% 50%, #181818 0 7%, transparent 7.8%),
-        radial-gradient(circle at 74% 74%, #181818 0 7%, transparent 7.8%);
-}
-
-.hero-dice-right {
-    --turn: 90deg;
-    background-color: #ddd;
-    background-image:
-        radial-gradient(circle at 26% 26%, #181818 0 7%, transparent 7.8%),
-        radial-gradient(circle at 74% 26%, #181818 0 7%, transparent 7.8%),
-        radial-gradient(circle at 26% 74%, #181818 0 7%, transparent 7.8%),
-        radial-gradient(circle at 74% 74%, #181818 0 7%, transparent 7.8%);
-}
-
-.hero-dice-back { --turn: 180deg; background-color: #e8e8e8; }
-.hero-dice-left { --turn: 270deg; background-color: #f4f4f4; }
-
-.hero-dice-base {
-    transform: translateY(var(--depth)) rotateX(90deg);
-    background-color: #bdbdbd;
-}
-
-.hero-dice-lid {
-    inset: auto 0 100%;
-    height: 100%;
-    transform: rotateX(90deg);
-    transform-origin: 50% 100%;
-    background-image: radial-gradient(circle at 50% 50%, #181818 0 7%, transparent 7.8%);
-    transition: transform 360ms ease;
-}
-
-.hero-dice[open] .hero-dice-lid { transform: rotateX(179deg); }
-
 .hero-dice-games {
     position: absolute;
     inset: 0;
@@ -376,8 +307,6 @@
 .hero-dice-games img:nth-child(3) { left: 59%; transform: rotate(18deg); }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-dice-wall,
-    .hero-dice-lid,
     .hero-dice-games { transition: none; }
 }
 
@@ -507,18 +436,6 @@ main :is(.form-control, .input-group-text) {
     color: var(--board-ink);
     background-color: var(--cat-speed-bg);
     border-color: var(--board-ink);
-}
-
-.hero-cta-arrow {
-    flex: none;
-    display: block;
-    inline-size: clamp(3.2rem, 6.5vw, 5.75rem);
-    block-size: auto;
-    align-self: center;
-    fill: var(--cat-strategy-color);
-    stroke: var(--board-ink);
-    stroke-width: 3;
-    stroke-linejoin: round;
 }
 
 .board-pawn {
@@ -1576,21 +1493,6 @@ main :is(.form-control, .input-group-text) {
 #simulationResultScore[hidden],
 #simulationResultMark[hidden],
 #simulationResultPrompt[hidden] { display: none; }
-
-.context-glossary {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    margin-block: 1rem 1.5rem;
-    line-height: 1.5;
-}
-.context-glossary-label {
-    margin-inline-end: 0.35rem;
-    color: var(--text-secondary);
-    font-size: var(--detail-size);
-}
 .glossary-term {
     display: inline-flex;
     align-items: center;
@@ -1610,9 +1512,7 @@ main :is(.form-control, .input-group-text) {
     background: var(--cat-speed-bg);
     border-color: var(--board-ink);
 }
-@media (max-width: 575.98px) {
-    .context-glossary-label { flex-basis: 100%; margin: 0; text-align: center; }
-}
+
 textarea:focus-visible {
     outline: 3px solid var(--brand-primary);
     outline-offset: 2px;
@@ -1726,29 +1626,6 @@ textarea:focus-visible {
     inline-size: 2rem;
 }
 
-.lucky-chest-art {
-    position: relative;
-    z-index: 2;
-    display: block;
-    inline-size: 2rem;
-    block-size: 1.72rem;
-    overflow: hidden;
-    margin-inline: auto;
-    transform-origin: center bottom;
-}
-.lucky-chest-art img {
-    position: absolute;
-    inset-inline-start: auto;
-    left: 50%;
-    top: 50%;
-    display: block;
-    inline-size: 3.57rem;
-    max-inline-size: none;
-    max-width: none;
-    block-size: auto;
-    transform: translate(-47%, -60%);
-}
-
 #takeawayForm .form-actions {
     justify-content: center;
     align-items: center;
@@ -1810,16 +1687,13 @@ textarea:focus-visible {
     animation: lucky-search-spin 750ms linear infinite;
 }
 
-.lucky-chest.is-searching .lucky-chest-art { animation: lucky-chest-rock 600ms ease-in-out infinite; }
-.lucky-chest.is-open .lucky-chest-art { filter: drop-shadow(0 -6px 10px #06b9dc88); }
-
 @keyframes lucky-search-spin { to { transform: rotate(360deg); } }
 @keyframes lucky-chest-rock {
     0%, 100% { transform: rotate(-2deg); }
     50% { transform: rotate(2deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .lucky-chest.is-searching .lucky-chest-art, .is-searching .lucky-search-spinner { animation: none; }
+    .is-searching .lucky-search-spinner { animation: none; }
 }
 
 :is(#client-simulation, #takeaway) {
@@ -2054,33 +1928,17 @@ textarea:focus-visible {
     font-size: calc((clamp(1.35rem, 2vw, 1.75rem)) * var(--unit-text-scale, 1));
     line-height: 1.5;
 }
-.finder-chest-visual {
-    position: relative;
-    padding-block-start: 3.5rem;
-    margin-block-end: 1.75rem;
-}
 .finder-chest-area .lucky-search-loading {
     position: static;
     margin-block-start: 1.25rem;
     min-block-size: 2.5rem;
 }
-.finder-workspace:has(.is-searching) #findGameBtn .lucky-chest-art {
-    animation: lucky-chest-rock 600ms ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-    .finder-workspace:has(.is-searching) #findGameBtn .lucky-chest-art { animation: none; }
-}
+
 .finder-chest-area .lucky-chest-stage {
     display: block;
     inline-size: min(100%, 18rem);
     margin-inline: auto;
 }
-.finder-chest-area .lucky-chest-art {
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 2 / 1.72;
-}
-.finder-chest-area .lucky-chest-art img { inline-size: 178.5%; }
 .finder-chest-area #findGameBtn { background: #00748b; border-color: #00748b; }
 .finder-chest-area #findGameBtn:is(:hover, :focus-visible) { background: #005b70; }
 #finderChosenGame { text-align: start; }
@@ -2175,7 +2033,6 @@ textarea:focus-visible {
     flex: 0 0 auto;
 }
 .finder-chest-loading-art > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.finder-chest-front { position: absolute; inset: 0; z-index: 2; clip-path: polygon(0 48%, 50% 60%, 100% 42%, 100% 100%, 0 100%); }
 .finder-loading-game { position: absolute; z-index: 1; inset-inline-start: 43%; inset-block-end: 43%; inline-size: 23%; block-size: 33%; }
 .finder-loading-cover { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px #002c4933); }
 .is-searching .finder-loading-cover { animation: finder-cover-rise 400ms ease-out both; }
@@ -2263,14 +2120,6 @@ textarea:focus-visible {
     .finder-chest-area .game-svg-thumb { grid-column: 1; grid-row: 1; }
     .finder-chest-area .finder-game-title { grid-row: 2; }
     .finder-chest-area .finder-game-category { grid-row: 3; justify-self: center; }
-}
-
-#findGameBtn .lucky-chest-art img {
-    position: static;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: contain;
-    transform: none;
 }
 .floating-tools .floating-tool-glossary img {
     width: 3.5rem;
