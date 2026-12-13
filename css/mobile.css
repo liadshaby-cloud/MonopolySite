@@ -444,14 +444,14 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         padding: .25rem;
     }
     .simulation-stage-card .sim-option-card {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
         min-inline-size: 0;
         max-inline-size: 100%;
         margin-inline: auto;
-        gap: .65rem !important;
-        padding: .75rem !important;
+        gap: .5rem !important;
+        padding: .6rem !important;
     }
     /* Use readable names and allow long names to wrap naturally. */
     .simulation-stage-card .sim-card-title {
@@ -467,10 +467,10 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         overflow-wrap: normal;
     }
     .simulation-stage-card .flip-card-img-wrapper {
-        width: 94%;
+        width: min(100%, 96px);
         height: auto;
         aspect-ratio: 1;
-        margin: .65rem auto 0;
+        margin: .25rem auto 0;
     }
     /* Present the criteria at a readable size rather than shrinking the card. */
     .simulation-stage-card .sim-metrics-list {
