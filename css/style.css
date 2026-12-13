@@ -94,7 +94,6 @@ textarea {
 }
 
 body {
-    background-color: var(--bg-main);
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: clip;
@@ -266,7 +265,6 @@ input:focus-visible,
 @media (min-width: 992px) {
     .custom-navbar .navbar-collapse {
         min-width: 0;
-        border-inline-start: 1px solid var(--border-subtle);
         padding-inline-start: clamp(0.75rem, 2vw, 1.75rem);
     }
 
@@ -1137,7 +1135,6 @@ input:focus-visible,
 
 .site-footer {
     padding-block: 3rem calc(3rem + var(--floating-tools-space));
-    background-color: var(--text-primary);
     color: var(--surface-white);
 }
 

@@ -16,7 +16,7 @@ PACKAGE_ROOT = PROJECT_ROOT / 'SCORM'
 CONTENT_NAMESPACE = 'http://www.imsproject.org/xsd/imscp_rootv1p1p2'
 SCORM_NAMESPACE = 'http://www.adlnet.org/xsd/adlcp_rootv1p2'
 SOURCE_FILES = ['index.html', 'README.md', 'css/bootstrap.rtl.min.css', 'css/style.css',
-                'css/tabletop.css', 'css/mobile.css', 'css/shelf-fronts.css',
+                'css/tabletop.css', 'css/mobile.css', 'css/shelf-fronts.css', 'css/opening.css',
                 'js/bootstrap.bundle.min.js', 'js/scorm-api-wrapper.js',
                 'js/scorm-init.js', 'js/main.js', 'js/mobile.js', 'js/accessibility.js', 'js/learning-progress.js']
 

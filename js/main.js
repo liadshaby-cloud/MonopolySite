@@ -692,7 +692,7 @@ function initNavigationPawn() {
         const x = desktop.matches ? link.left + link.width / 2 : link.left;
         const y = desktop.matches ? link.top : link.top + link.height / 2;
         pawn.style.setProperty("--nav-pawn-x", `${x - origin.left}px`);
-        pawn.style.setProperty("--nav-pawn-y", `${y - origin.top}px`);
+        pawn.style.setProperty("--nav-pawn-y", `${y - origin.top + menu.scrollTop}px`);
         pawn.hidden = false;
         const to = new DOMMatrixReadOnly(getComputedStyle(pawn).transform);
         if (animate === true && from && !reducedMotion.matches &&
@@ -726,8 +726,45 @@ function initNavigationPawn() {
         placePawn(changed);
     }
 
+    let pendingMobileLink = null;
+    let selectionTimer;
+    let closingForSelection = false;
+    const phoneMenu = window.matchMedia("(max-width: 767.98px)");
+
+    menu.addEventListener("click", event => {
+        const link = event.target.closest(".nav-link");
+        if (!phoneMenu.matches || !link || !menu.classList.contains("show") ||
+            event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        clearTimeout(selectionTimer);
+        pendingMobileLink = link;
+        setCurrentLink(link);
+        selectionTimer = setTimeout(() => {
+            closingForSelection = true;
+            bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+        }, reducedMotion.matches ? 120 : 550);
+    }, true);
+
+    menu.addEventListener("hide.bs.collapse", () => {
+        clearTimeout(selectionTimer);
+        if (!closingForSelection) pendingMobileLink = null;
+    });
+    menu.addEventListener("hidden.bs.collapse", () => {
+        const link = pendingMobileLink;
+        pendingMobileLink = null;
+        closingForSelection = false;
+        if (!link || !phoneMenu.matches) { scheduleSectionUpdate(); return; }
+        const section = document.querySelector(link.hash);
+        section.setAttribute("tabindex", "-1");
+        section.focus({ preventScroll: true });
+        if (location.hash !== link.hash) location.hash = link.hash;
+        else section.scrollIntoView({ block: "start" });
+    });
+
     function updateActiveSection() {
         updatePending = false;
+        if (pendingMobileLink) return;
         const page = document.scrollingElement;
         const atBottom = page.scrollTop > 0 && page.scrollHeight - page.clientHeight - page.scrollTop <= 2;
         const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
@@ -769,7 +806,6 @@ function initUnitAccessibility() {
         { title: categoriesMeta.speed.title, definition: "משחקים המבוססים על זיהוי מהיר, תשומת לב ותגובה בזמן, לחוויית משחק קצבית ודינמית." },
         { title: categoriesMeta.thinking.title, definition: "משחקים המשלבים היגיון, זיכרון וזיהוי דפוסים לפתרון אתגרים, חידות ובעיות." }
     ];
-    // Use the original packaging examples and descriptions from the game shelf.
     const shopExamples = [
         hotspotData.age.example,
         hotspotData.players.example,
@@ -785,12 +821,8 @@ function initUnitAccessibility() {
         const summary = document.createElement("summary");
         summary.textContent = term.title;
         const paragraph = document.createElement("p");
-        paragraph.textContent = term.definition;
-        // Display each example separately from its definition for readability.
-        const example = document.createElement("p");
-        example.className = "glossary-example";
-        example.textContent = "לדוגמה: " + shopExamples[index];
-        details.append(summary, paragraph, example);
+        paragraph.textContent = term.definition + " לדוגמה: " + shopExamples[index];
+        details.append(summary, paragraph);
         details.addEventListener("toggle", () => {
             if (!details.open) return;
             glossaryTerms.querySelectorAll("details").forEach(other => {
@@ -862,6 +894,23 @@ function initUnitAccessibility() {
         root.style.setProperty("--unit-nav-height", navbar.offsetHeight + "px");
     });
     observer.observe(navbar);
+
+    const menuToggle = navbar.querySelector(".navbar-toggler");
+
+    document.addEventListener("click", event => {
+        if (menu.classList.contains("show") &&
+            !menu.contains(event.target) && !menuToggle.contains(event.target)) {
+            window.bootstrap.Collapse.getInstance(menu)?.hide();
+        }
+    });
+
+    navbar.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu.classList.contains("show")) {
+            event.preventDefault();
+            window.bootstrap.Collapse.getInstance(menu)?.hide();
+            menuToggle.focus({ preventScroll: true });
+        }
+    });
 
     menu.addEventListener("click", function (event) {
         if (menu.classList.contains("show") && event.target.closest("a[href^='#']")) {
@@ -968,11 +1017,14 @@ function renderCategorySection(categoryKey) {
                     <div class="flip-card-face flip-card-back ${meta.themeClass}" aria-hidden="true" id="details-${game.id}">
                         <p class="content-heading flip-back-title">${title}</p>
                         <p class="flip-back-desc">${game.description}</p>
-                        <dl class="flip-back-metrics">
-                            <div><dt>משתתפים</dt><dd>${formatPlayerRange(game)}</dd></div>
-                            <div><dt>גיל</dt><dd>+${game.minAge}</dd></div>
-                            <div><dt>משך משחק</dt><dd>${game.durationMinutes} דקות</dd></div>
-                        </dl>
+                        <div class="flip-back-features">
+                            <p class="flip-back-features-title">מאפייני המשחק</p>
+                            <dl class="flip-back-metrics">
+                                <div><dt>משתתפים</dt><dd>${formatPlayerRange(game)}</dd></div>
+                                <div><dt>גיל</dt><dd>+${game.minAge}</dd></div>
+                                <div><dt>משך משחק</dt><dd>${game.durationMinutes} דקות</dd></div>
+                            </dl>
+                        </div>
                     </div>
                 </button>
             </div>
@@ -1104,7 +1156,6 @@ function initSimulationSection() {
         attemptScormInteractionReport();
         document.getElementById("simulationReplay").hidden = passed;
         renderSimulationProgress();
-        // Move focus only after a learner action, not when restoring SCORM results.
         if (event.isTrusted) document.getElementById("simulationResultCard").focus();
     });
     document.getElementById("simulationResultCard").addEventListener("click", function () {
@@ -1238,7 +1289,7 @@ function renderSimulationScenario(scenarioIdx) {
 
         const cardButton = document.createElement("button");
         cardButton.type = "button";
-        cardButton.className = "sim-option-card h-100";
+        cardButton.className = `sim-option-card h-100 ${catMeta.themeClass}`;
         cardButton.setAttribute("role", "radio");
         cardButton.setAttribute("aria-checked", "false");
         cardButton.tabIndex = i === 0 ? 0 : -1;
@@ -1260,14 +1311,20 @@ function renderSimulationScenario(scenarioIdx) {
         cardButton.addEventListener("keydown", function (event) {
             moveWithinControl(event, optionsRow.querySelectorAll(".sim-option-card"), i, true);
         });
-        // Record the scroll position when selecting an answer with a pointer.
+        // Remember the viewport before native pointer focus can move a tall answer card.
         let pointerViewport = null;
+        // Record touch and mouse activation without preventing touch scrolling.
         cardButton.addEventListener("pointerdown", function () {
+            // Retain both axes so selecting an answer cannot shift the viewport.
             pointerViewport = {top: window.scrollY, left: window.scrollX};
         });
+        // Evaluate the answer while keeping mobile pointer activation in place.
         cardButton.addEventListener("click", function (event) {
+            // Let keyboard navigation retain its normal focus and scrolling behavior.
             const viewport = event.detail > 0 ? pointerViewport : null;
+            // Do not reuse a previous pointer position for a later keyboard click.
             pointerViewport = null;
+            // Reuse the same assessment scoring and feedback logic on every screen.
             chooseSimulationAnswer(event, scenarioIdx, i, viewport);
         });
 
@@ -1281,18 +1338,27 @@ function renderSimulationScenario(scenarioIdx) {
  * @param {number} scenarioIdx - Current scenario index.
  * @param {number} optionIdx - Chosen option index (0, 1, or 2).
  */
-// Preserve the mobile viewport when displaying feedback without changing keyboard navigation.
+// Keep pointer-selected mobile answers stationary while their feedback is rendered.
 function chooseSimulationAnswer(event, scenarioIdx, optionIdx, pointerViewport) {
+    // Restrict scroll preservation to deliberate pointer activation on a phone.
     const preserveViewport = event.detail > 0 && window.matchMedia("(max-width:767.98px)").matches;
+    // Capture the position before rendering if the browser did not emit pointerdown.
     const viewport = preserveViewport ? (pointerViewport || {top: window.scrollY, left: window.scrollX}) : null;
+    // Run the original scoring, retry, and feedback behavior exactly once.
     handleSimulationChoice(scenarioIdx, optionIdx);
+    // Leave desktop and keyboard scrolling unchanged.
     if (!viewport) return;
+    // Restore only when native focus or scroll anchoring actually moved the page.
     const restoreViewport = () => {
+        // Avoid unnecessary scroll events on an already stable page.
         if (Math.abs(window.scrollY - viewport.top) > 1 || Math.abs(window.scrollX - viewport.left) > 1) {
+            // Use an immediate adjustment so global smooth scrolling does not animate a jump.
             window.scrollTo({top: viewport.top, left: viewport.left, behavior: "instant"});
         }
     };
+    // Correct focus movement during the activation itself.
     restoreViewport();
+    // Correct the next layout pass when new feedback changes the document height.
     requestAnimationFrame(restoreViewport);
 }
 
@@ -1314,7 +1380,7 @@ function handleSimulationChoice(scenarioIdx, optionIdx) {
         allCards[i].setAttribute("aria-checked", String(i === optionIdx));
         allCards[i].tabIndex = i === optionIdx ? 0 : -1;
         allCards[i].setAttribute("aria-disabled", String(roundFinished));
-        // Disable answer buttons after the round is complete.
+        // Lock completed rounds with the native button state as well as ARIA.
         allCards[i].disabled = roundFinished;
     }
 

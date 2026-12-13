@@ -5,12 +5,12 @@
 .mobile-dialog-close { display:block; margin-inline-end:auto; border:0; background:transparent; font-size: calc(28px * var(--unit-text-scale, 1)); }
 @media(max-width:767.98px) {
  .mobile-result-reopen:not([hidden]) { display:block; margin:16px auto; }
- .hero-layout { display:grid!important; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important; gap:8px!important; text-align:right!important; }
- .hero-copy { min-width:0; }
+ .hero-layout { display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:20px!important; text-align:center!important; }
+ .hero-copy { grid-row:2; min-width:0; justify-items:center; text-align:center; }
  .hero-title { font-size: calc((clamp(22px,6vw,34px)) * var(--unit-text-scale, 1)) !important; }
- .hero-tabletop { width:100%!important; min-height:0!important; margin:0!important; }
+ .hero-tabletop { grid-row:1; width:min(100%,300px)!important; min-height:0!important; margin:0 auto!important; }
  .hero-property-cards { width:100%!important; height:auto!important; }
- .hero-subtitle,.hero-copy .btn { font-size: calc(12px * var(--unit-text-scale, 1))!important; }
+ .hero-subtitle,.hero-copy .btn { font-size: calc(16px * var(--unit-text-scale, 1))!important; }
  .site-section { border:0!important; }
  .site-section::before,.site-section::after { border:0!important; box-shadow:none!important; }
  #navbarContent .nav-pawn { left:auto!important; right:4px!important; transform:translateY(calc(var(--nav-pawn-y) - 50%))!important; }
@@ -29,7 +29,7 @@
  #gamesCardsContainer .flip-card-scene {  min-height:0!important; }
  #gamesCardsContainer .flip-card-face { padding:5px!important; }
  #gamesCardsContainer .flip-card-title, #gamesCardsContainer .flip-back-title { font-size: calc(10px * var(--unit-text-scale, 1))!important; line-height:1.3!important; }
- #gamesCardsContainer .flip-back-metrics { font-size: calc(9px * var(--unit-text-scale, 1))!important;  }
+ #gamesCardsContainer .flip-back-metrics { font-size: calc(10px * var(--unit-text-scale, 1))!important;  }
  .flip-back-desc { font-size: calc(10px * var(--unit-text-scale, 1))!important; line-height:1.4!important; }
  .flip-back-desc,#currentCategoryDescription { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 
@@ -46,7 +46,7 @@
  .hero-copy { gap:14px!important; }
  .hero-copy .btn { max-inline-size:100%; white-space:normal; }
  .hero-copy .hero-cta-arrow { max-width:100%; }
- #gamesCardsContainer .flip-back-metrics > div { grid-template-columns:1fr!important; text-align:center; padding:2px 0!important; }
+ #gamesCardsContainer .flip-back-metrics > div { grid-template-columns:1fr!important; text-align:start; padding:2px 0!important; }
  #gamesCardsContainer .flip-back-title { min-block-size:0!important; padding:3px 1px!important; }
  .simulation-stage-card { padding:14px 10px!important; }
 
@@ -120,7 +120,6 @@
     }
 
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) {
-        display: grid !important;
         grid-template-columns: minmax(0, 1fr) 4rem;
         align-items: center;
         gap: 0.5rem 0.75rem;
@@ -175,6 +174,11 @@
         text-decoration: underline;
     }
 
+    .site-footer .footer-links {
+        flex-wrap: nowrap;
+        gap: clamp(3px, 1.4vw, 8px);
+    }
+
     .site-footer .footer-links a {
         padding: 0.4rem clamp(3px, 1.15vw, 8px);
     }
@@ -198,6 +202,7 @@
     }
 
     #gamesCardsContainer .flip-card-back {
+        overflow-y: auto;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
@@ -206,17 +211,21 @@
     }
 
     #gamesCardsContainer .flip-back-desc {
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
+        display: block;
+        -webkit-line-clamp: unset;
         flex: 0 0 auto;
-        padding-inline: 1px;
+        padding-inline: 4px;
+        font-size: calc(13px * var(--unit-text-scale, 1)) !important;
     }
+
+    #gamesCardsContainer :is(.flip-back-title, .flip-back-features) { flex-shrink: 0; }
+
+    #gamesCardsContainer .flip-back-features-title { font-size: calc(11px * var(--unit-text-scale, 1)); }
 
     #gamesCardsContainer .flip-back-metrics {
         display: grid;
         gap: 0 !important;
-        padding: 0;
+        padding: 0 4px;
         line-height: 1.15;
     }
 
@@ -262,7 +271,7 @@
  #on-the-shelves .section-intro { margin-bottom:18px; }
  #on-the-shelves .site-container > br { display:none; }
  #on-the-shelves .category-tabs-wrapper {  margin:0 0 18px; }
- #on-the-shelves .category-tab-btn { border-radius:10px;  line-height:1.3; }
+ #on-the-shelves .category-tab-btn {  border-width:2px; border-radius:10px;  line-height:1.3; }
  #categoryHeaderInline { margin-bottom:16px; }
  #currentCategoryTitle { font-size: calc(18px * var(--unit-text-scale, 1)); margin-bottom:6px!important; }
  #currentCategoryDescription { white-space:normal; text-wrap:pretty; }
@@ -274,12 +283,6 @@
  #gamesCardsContainer .flip-card-img { object-fit:contain!important; }
  #gamesCardsContainer .flip-hint {  padding:0!important; white-space:nowrap; }
  #gamesCardsContainer .flip-hint i { display:none; }
- .shelf-detail-dialog .flip-card-back { display:flex; flex-direction:column; gap:16px; padding:0; background:transparent; border:0; box-shadow:none; transform:none; }
- .shelf-detail-dialog .flip-back-title { background:var(--category-ink); color:var(--category-title-color,#191814);  padding:12px; min-height:0; }
- .shelf-detail-dialog .flip-back-desc { display:block; font-size: calc(16px * var(--unit-text-scale, 1))!important; line-height:1.65!important; padding:0; }
- .shelf-detail-dialog .flip-back-metrics { font-size: calc(15px * var(--unit-text-scale, 1)); }
- .shelf-detail-dialog .flip-back-metrics > div { padding:10px 0; }
- .shelf-detail-dialog { text-align:start; }
 }
 @media (max-width:767.98px) {
  #gamesCardsContainer .flip-hint { font-size:0!important; }
@@ -318,9 +321,8 @@
  }
 }
 .mobile-value-carousel { display:contents; }
-.mobile-carousel-position { display:none; }
 @media (max-width:767.98px) {
- /* A single complete card, with its navigation on either side. */
+ /* Two complete cards per page, with controls below. */
  .mobile-value-carousel {
   display:grid;
   grid-template-columns:40px minmax(0,1fr) 40px;
@@ -331,7 +333,8 @@
   grid-column:2;
   grid-row:1;
   min-width:0;
-  gap:0!important;
+  --card-gap:8px;
+  gap:var(--card-gap)!important;
   padding:0!important;
   scrollbar-width:none;
   overscroll-behavior-inline:contain;
@@ -340,22 +343,23 @@
  }
  .mobile-value-carousel .game-value-grid::-webkit-scrollbar { display:none; }
  .mobile-value-carousel .game-value-card {
-  flex:0 0 100%;
+  flex:0 0 calc((100% - var(--card-gap)) / 2);
   box-sizing:border-box;
-  scroll-snap-align:center;
-  padding:20px 14px!important;
-  min-height:265px;
-  justify-content:center;
+  scroll-snap-align:none;
+  padding:4px 8px 12px!important;
+  min-height:185px;
+  justify-content:flex-start;
  }
- .mobile-value-carousel .game-value-card .content-heading {  margin-bottom:12px; text-wrap:balance; }
+ .mobile-value-carousel .game-value-card:nth-child(odd) { scroll-snap-align:start; }
+ .mobile-value-carousel .game-value-card .content-heading { min-block-size:2lh; margin-bottom:2px; text-wrap:balance; }
  .mobile-value-carousel .game-value-card p {   text-wrap:pretty; }
- .mobile-value-carousel .game-value-card-bulb { width:70px!important; height:80px!important; margin-bottom:14px; }
+ .mobile-value-carousel .game-value-card-bulb { width:46px!important; height:48px!important; margin-bottom:2px; }
  .mobile-value-carousel .mobile-carousel-controls { display:contents; }
- .mobile-value-carousel .mobile-carousel-controls button { grid-row:1; width:40px; height:44px; margin:0; }
+ .mobile-value-carousel .mobile-carousel-controls button { grid-row:1; width:40px; height:44px; margin:0; background:#fff; border-color:#d1c4af; }
+ .mobile-value-carousel .mobile-carousel-controls button:disabled { opacity:1; color:#78736b; }
  .mobile-value-carousel .mobile-carousel-controls button:first-child { grid-column:1; }
  .mobile-value-carousel .mobile-carousel-controls button:last-child { grid-column:3; }
  .mobile-carousel-controls button:disabled { opacity:.35; cursor:default; }
- .mobile-carousel-position { display:block; grid-column:1 / -1; margin:4px 0 0; text-align:center; font-size: calc(12px * var(--unit-text-scale, 1)); color:var(--text-secondary); }
  /* Move the information buttons below the artwork so labels have room. */
  #box-secret .game-box-visual { display:grid; width:min(100%,360px); gap:16px; }
  #box-secret .hotspot-lens {
@@ -396,7 +400,6 @@
 @media (max-width:359.98px) {
  .mobile-value-carousel { grid-template-columns:36px minmax(0,1fr) 36px; gap:5px; }
  .mobile-value-carousel .mobile-carousel-controls button { width:36px; }
- .mobile-value-carousel .game-value-card { padding:16px 10px!important; }
  #box-secret .hotspot-lens { gap:5px; }
  #box-secret .hotspot-tile-label { font-size: calc(11px * var(--unit-text-scale, 1)); }
 }
@@ -404,15 +407,20 @@
 @media (max-width:767.98px) {
  .section-title { font-size:calc(28px * var(--unit-text-scale,1)); font-weight:800; line-height:1.25; letter-spacing:normal; margin-bottom:10px!important; }
  .section-intro p,.game-value-subtitle { font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; font-weight:400; max-inline-size:32ch; margin-inline:auto; text-wrap:pretty; }
+ .game-value-intro .game-value-subtitle { max-inline-size:100%; font-size:clamp(.56rem, 2.84vw, .875rem)!important; }
+ .game-value-subtitle .value-subtitle-desktop-break { display:none; }
+ .game-value-subtitle .value-subtitle-mobile-break { display:initial; }
+ html:not([data-large-text]) .game-value-intro .game-value-subtitle { white-space:nowrap; }
+ html[data-large-text] .game-value-intro .game-value-subtitle { font-size:calc(14px * var(--unit-text-scale,1))!important; }
+ html[data-large-text] .game-value-subtitle .value-subtitle-mobile-break { display:none; }
  #currentCategoryTitle,.finder-workspace-header .content-heading { font-size:calc(19px * var(--unit-text-scale,1)); font-weight:700; line-height:1.35; }
  #currentCategoryDescription { display:block; overflow:visible; font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; color:var(--text-secondary); }
- .mobile-value-carousel .game-value-card .content-heading { font-size:calc(19px * var(--unit-text-scale,1))!important; line-height:1.35; font-weight:700; }
- .mobile-value-carousel .game-value-card p { font-size:calc(15px * var(--unit-text-scale,1))!important; line-height:1.65!important; }
+ .mobile-value-carousel .game-value-card .content-heading { font-size:calc(16px * var(--unit-text-scale,1))!important; line-height:1.18; font-weight:700; }
+ .mobile-value-carousel .game-value-card p { font-size:calc(13px * var(--unit-text-scale,1))!important; line-height:1.65!important; }
  .mobile-dialog :is(.box-inline-explanation .content-heading,.finder-game-title) { font-size:calc(21px * var(--unit-text-scale,1)); line-height:1.35; margin-bottom:14px!important; }
  .mobile-dialog .box-bullet-heading { font-size:calc(14px * var(--unit-text-scale,1)); font-weight:700; }
  .mobile-dialog .box-inline-bullets { padding-inline-start:18px; font-size:calc(15px * var(--unit-text-scale,1)); line-height:1.65; }
  .mobile-dialog .box-inline-bullets li + li { margin-top:12px; }
- .shelf-detail-dialog .flip-back-title { font-size:calc(21px * var(--unit-text-scale,1)); }
  #simulationQuestionNumber { font-size: calc(12px * var(--unit-text-scale, 1)); font-weight:500!important; color:var(--text-secondary); }
  #simulationScenario > .content-heading,#simulationFinalHeading { font-size:calc(18px * var(--unit-text-scale,1)); line-height:1.4; }
  #participantFitScenario,.custom-check-card .form-check-label { font-size:calc(14px * var(--unit-text-scale,1)); line-height:1.6; }
@@ -422,6 +430,8 @@
 
 @media (max-width:767.98px) {
     .navbar-layout .floating-tools .floating-tool-glossary img {
+        width: 3.5rem;
+        height: 3.5rem;
         max-width: none;
     }
 }
@@ -444,36 +454,24 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     }
 }
 
-/* Mobile quiz options use full-width rows instead of three compressed columns. */
 @media (max-width: 767.98px) {
-    /* Keep every answer readable without hiding the comparison criteria. */
     #simulationOptionsRow {
-        /* Give each game its own complete row. */
-        grid-template-columns: minmax(0, 1fr) !important;
-        /* Separate the three selectable answers clearly. */
-        gap: 12px !important;
+        grid-template-columns: repeat(3, minmax(8.75rem, 1fr)) !important;
+        justify-content: start;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        overflow-x: auto;
+        gap: .5rem !important;
+        padding: .25rem;
     }
-    /* Place the game cover beside its criteria inside each answer button. */
     .simulation-stage-card .sim-option-card {
-        /* Use two internal columns while keeping the whole card clickable. */
-        display: grid;
-        /* Allocate enough width to both the game name and its data. */
-        grid-template-columns: minmax(84px, 0.85fr) minmax(0, 1.3fr);
-        /* Align the two parts without forcing a fixed card height. */
-        align-items: center;
-        /* Add breathing room between the cover and the criteria. */
-        gap: 12px !important;
-        /* Keep content away from the card border. */
-        padding: 12px !important;
-        /* Allow the card to grow when text is enlarged. */
-        overflow: visible;
-    }
-    /* Keep the name and game cover together in the first internal column. */
-    .simulation-stage-card .sim-card-banner {
-        /* Avoid inherited flex sizing from the desktop card. */
-        min-width: 0;
-        /* Remove leftover card-header spacing. */
-        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        max-inline-size: 18rem;
+        margin-inline: auto;
+        gap: .65rem !important;
+        padding: .75rem !important;
     }
     /* Use readable names and allow long names to wrap naturally. */
     .simulation-stage-card .sim-card-title {
@@ -488,16 +486,11 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         /* Keep Hebrew words intact where possible. */
         overflow-wrap: normal;
     }
-    /* Keep the cover small enough to leave the criteria room. */
     .simulation-stage-card .flip-card-img-wrapper {
-        /* Use a square cover area instead of stretching the original image. */
-        width: 76px;
-        /* Limit the cover height while preserving the full image. */
-        height: 76px;
-        /* Reset conflicting inherited minimum sizes. */
-        min-width: 0 !important;
-        /* Center the cover below the name. */
-        margin: 8px auto 0;
+        width: 94%;
+        height: auto;
+        aspect-ratio: 1;
+        margin: .65rem auto 0;
     }
     /* Present the criteria at a readable size rather than shrinking the card. */
     .simulation-stage-card .sim-metrics-list {
@@ -519,7 +512,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         /* Add a clear gap between the two pieces of information. */
         gap: 4px 8px;
         /* Separate the four criteria vertically. */
-        padding: 7px 0 !important;
+        padding: 3px 0 !important;
     }
     /* Remove the smaller quote override while keeping every customer requirement visible. */
     .simulation-stage-card .customer-quote-text {
@@ -541,11 +534,6 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         width: 100%;
         /* Preserve an accessible minimum target height. */
         min-height: 48px;
-    }
-    /* Use a single internal column when the learner enables larger text. */
-    html[data-large-text] .simulation-stage-card .sim-option-card {
-        /* Let enlarged labels use the complete card width. */
-        grid-template-columns: minmax(0, 1fr);
     }
 }
 /* Keep finder results compact and their decision buttons visible in mobile dialogs. */
@@ -673,8 +661,6 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     .mobile-finder-dialog #finderDecisionPanel:not([hidden]) {
         /* Keep the action area from being pushed out by the content. */
         flex: 0 0 auto;
-        /* Stack its content across the full dialog width. */
-        display: block;
         /* Reset desktop spacing. */
         margin: 0;
         /* Separate actions visually from the result details. */
@@ -748,271 +734,111 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
     }
 }
 
-/* Mobile layout for navigation, multi-step finder, assessment and accessibility. */
-@media (max-width:767.98px) {
-    .custom-navbar .navbar-layout { display:grid; grid-template-columns:minmax(0,1fr) 44px; grid-template-areas:"brand menu" "tools tools" "links links"; gap:8px 16px; }
-    .custom-navbar .navbar-brand { grid-area:brand; justify-self:start; }
-    .custom-navbar .navbar-toggler { grid-area:menu; }
-    #navbarContent { grid-area:links; }
-    .navbar-layout .floating-tools { grid-area:tools; justify-self:center; margin:0; gap:24px; padding:0; align-items:start; }
-    .navbar-layout .floating-tool { display:grid; grid-template-rows:40px auto; gap:4px; inline-size:96px; block-size:auto; min-block-size:62px; border-radius:12px; }
-    .navbar-layout .floating-tool-label { position:static; transform:none; font-size:calc(13px * var(--unit-text-scale,1)); line-height:1.35; white-space:normal; text-align:center; }
-    .navbar-layout .floating-tools .floating-tool-glossary img { width:48px; height:48px; object-fit:contain; }
-    .navbar-layout .floating-tool-accessibility svg { width:32px; height:32px; }
-    .hero-title { white-space:normal!important; text-wrap:balance; }
+@media (max-width: 767.98px) {
     #takeawayForm .finder-step-hidden, .finder-submit-area.finder-step-hidden { display:none!important; }
     .finder-step-heading { margin:0 0 12px; font-size:calc(17px * var(--unit-text-scale,1)); font-weight:700; text-wrap:balance; }
     .finder-step-controls { display:flex; justify-content:space-between; gap:12px; margin-top:16px; }
-    .finder-step-controls button { border:1px solid #00748b; border-radius:12px; padding:10px 20px; min-height:44px; font:inherit; font-weight:600; background:#00748b; color:white; }
-    .finder-step-controls button:first-child { background:#fffaf0; color:#005b70; }
+    .finder-step-controls button { border:1px solid #84620e; border-radius:12px; padding:10px 20px; min-height:44px; font:inherit; font-weight:600; background:#dfb23c; color:#282118; }
     .finder-step-controls button[hidden] { display:none!important; }
-    .finder-step-controls button:hover { background:#dceff3; color:#005b70; }
+    .finder-step-controls button:hover { background:#cfa02d; }
     .finder-step-controls button:focus-visible { outline:3px solid #252525; outline-offset:3px; }
+    /* Remove leftover bottom spacing from the single active step. */
     #takeawayForm .form-section-box { margin-bottom:0!important; }
+    /* An unopened result area adds no useful information during the wizard. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) { display:none!important; }
-    #simulationOptionsRow, #simulationFeedbackBox { overflow-anchor:none; }
-    .mobile-finder-dialog #editFinderBtn {font-size:calc(14px * var(--unit-text-scale,1));margin-block-start:18px;display:block;width:100%;min-height:44px;padding:10px 12px;white-space:normal;}
-    .simulation-stage-card .flip-card-img-wrapper {width:58px;height:58px;}
-    html[data-large-text] :is(.customer-quote-text,.sim-metrics-list,.radio-pill-label,.form-label,.category-tab-btn,.footer-links a) { font-size:1rem!important; }
-    html[data-large-text] .navbar-layout .floating-tools { width:100%; max-width:19rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    html[data-large-text] .navbar-layout .floating-tool { inline-size:100%; min-inline-size:0; }
-    html[data-large-text] .floating-tool-label { width:auto; max-width:100%; }
-    html[data-large-text] :is(.btn,.category-tab-btn,.radio-pill-label,.form-label,.footer-links a,.brand-subtitle) { white-space:normal!important; overflow-wrap:anywhere; height:auto; }
-    html[data-large-text] .category-tabs-wrapper { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
-    html[data-large-text] :is(#currentCategoryDescription,.flip-back-desc) { display:block; -webkit-line-clamp:unset; overflow:visible; }
-    html[data-large-text] .finder-workspace #takeawayForm .finder-choice-grid { grid-template-columns:minmax(0,1fr); }
-    html[data-large-text] .site-footer .footer-links { flex-wrap:wrap; gap:12px 16px; }
-    html[data-large-text] :is(.mobile-dialog,.accessibility-dialog,.glossary-dialog) { box-sizing:border-box; width:min(94vw,480px); max-width:94vw; max-height:88dvh; overflow-y:auto; overflow-x:hidden; padding:16px; }
-    html[data-large-text] .mobile-finder-dialog[open] { display:block; }
-    html[data-large-text] .mobile-finder-dialog #finderLuckyChest { overflow:visible; }
-    html[data-large-text] .mobile-finder-dialog .mobile-dialog-close { margin-block-end:12px; }
-    html[data-large-text] :is(.section-title,.content-heading,.finder-game-title,.hero-title) { max-width:100%; white-space:normal!important; overflow-wrap:anywhere; }
-    html[data-large-text] .simulation-stage-card .sim-metrics-list li { gap:4px 12px; }
-    html[data-large-text] .finder-step-controls { flex-wrap:wrap; }
-    html[data-large-text] .finder-step-controls button { flex:1 1 100px; white-space:normal; }
-    html[data-large-text] .mobile-value-carousel .game-value-card { height:auto; min-height:265px; }
 }
+/* Wizard controls do not change the full desktop form. */
 @media (min-width:768px) {
+    /* Hide the mobile progress indicator and its navigation together. */
     .finder-step-heading, .finder-step-controls { display:none; }
 }
-/* Hero layout: text on the right and artwork on the left. */
+
+/* Feedback updates must not choose an answer card as a scrolling anchor. */
 @media (max-width:767.98px) {
-    .hero-layout {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:8px!important;text-align:right!important;}
-    .hero-copy {grid-row:1;grid-column:1;justify-items:start;text-align:right;gap:10px!important;}
-    .hero-tabletop {grid-row:1;grid-column:2;width:100%!important;margin:0!important;}
-    .hero-title {font-size:calc(clamp(20px,5.2vw,30px) * var(--unit-text-scale,1))!important;}
-    .hero-subtitle,.hero-copy .btn {font-size:calc(clamp(12px,3.2vw,16px) * var(--unit-text-scale,1))!important;}
-    html[data-large-text] .hero-layout {grid-template-columns:minmax(0,1fr)!important;}
-    html[data-large-text] .hero-tabletop {grid-row:2;grid-column:1;max-width:240px;margin-inline:auto!important;}
+    /* Preserve the learner's position while the assessment state changes. */
+    #simulationOptionsRow, #simulationFeedbackBox { overflow-anchor:none; }
 }
-
-/* Reduce the height of assessment cards on mobile. */
-@media(max-width:767.98px){.mobile-value-carousel .game-value-grid{gap:20px!important}.simulation-stage-card .sim-option-card{gap:8px!important;padding:8px!important}.simulation-stage-card .sim-metrics-list li{padding:3px 0!important}}
-
-/* Adapt the new hero to mobile while preserving readable live text. */
-@media(max-width:767.98px){
- #hero .hero-layout {display:grid!important; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important; min-height:300px; padding:30px 16px!important;}
- #hero .hero-copy {grid-column:1;grid-row:1;gap:12px!important;}
- #hero .hero-title {font-size:calc(clamp(20px,5.2vw,30px) * var(--unit-text-scale,1))!important;}
- #hero .hero-intro .hero-subtitle {font-size:calc(13px * var(--unit-text-scale,1))!important;}
- #hero .hero-banner .custom-btn-primary {font-size:calc(12px * var(--unit-text-scale,1))!important;padding:9px 14px;white-space:normal;}
- #hero .hero-tabletop {position:absolute!important;inset:0!important;grid-area:auto!important;max-width:none!important;width:100%!important;height:100%!important;margin:0!important;overflow:hidden;}
- #hero .hero-reference-art {position:absolute;width:100%;height:auto;min-height:100%;left:0;top:0;overflow:visible;}
- #hero #scormConnectionNotice {font-size:calc(11px * var(--unit-text-scale,1));}
- html[data-large-text] #hero .hero-layout {grid-template-columns:1fr!important;}
- html[data-large-text] #hero .hero-copy {grid-column:1;}
- html[data-large-text] #hero .hero-tabletop {opacity:.25;}
-}
-
-/* Display the dice beside the text on mobile, without desktop cards. */
-@media(max-width:767.98px){
- #hero .hero-desktop-art {display:none!important;}
- #hero .hero-mobile-art {display:block!important;align-self:center;opacity:1;}
- html[data-large-text] #hero .hero-copy {padding-block-start:0;}
-}
-
-/* Mobile hero shows only the dice, with the text and all controls still accessible. */
-@media(max-width:767.98px){
- #hero .hero-mobile-art .hero-reference-art {position:absolute;width:0;height:0;min-height:0;overflow:hidden;}
- #hero .hero-mobile-die {display:block;}
- #client-simulation .simulation-stage-card {border-radius:14px;}
- #simulationReveal {max-width:100%;transform:none;}
-}
-
-/* Reflow enlarged text on phones without changing the standard layout. */
-@media (max-width: 767.98px) {
- html[data-large-text] #hero .hero-layout {grid-template-columns:minmax(0,1fr)!important;gap:16px!important;min-height:0;padding-block:24px!important;}
- html[data-large-text] #hero .hero-copy {min-width:0;width:100%;padding:0;}
- html[data-large-text] #hero .hero-mobile-art {opacity:1;}
- html[data-large-text] :is(.site-container,.section-intro,.hero-copy,.form-section-box,.simulation-stage-card,.simulation-answer-grid,.finder-workspace,.finder-numeric-group,.finder-choice-grid,.custom-check-card) {min-width:0;max-width:100%;box-sizing:border-box;}
- html[data-large-text] :is(.section-intro p,.content-heading,.customer-quote-text,.form-label,.form-check-label,.radio-pill-label,.simulation-reveal-action,.finder-game-description,.flip-card-title,.flip-hint) {white-space:normal!important;overflow-wrap:break-word;line-height:1.5;}
- html[data-large-text] #on-the-shelves .category-tabs-wrapper {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
- html[data-large-text] #on-the-shelves .category-tab-btn {min-height:52px;height:auto!important;white-space:normal;overflow-wrap:anywhere;}
- html[data-large-text] #gamesCardsContainer {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
- html[data-large-text] #gamesCardsContainer .flip-card-scene {height:clamp(265px,76vw,360px)!important;}
- html[data-large-text] #gamesCardsContainer .flip-card-front {grid-template-rows:auto minmax(0,1fr) auto!important;}
- html[data-large-text] #gamesCardsContainer .flip-card-title {height:auto!important;min-height:3em!important;overflow-wrap:anywhere;}
- html[data-large-text] #gamesCardsContainer .flip-hint {white-space:normal!important;text-align:center;}
- html[data-large-text] .mobile-value-carousel .game-value-card {height:auto!important;max-height:none;min-height:265px;overflow:visible;}
- html[data-large-text] .mobile-value-carousel .game-value-card p {display:block;-webkit-line-clamp:unset;overflow:visible;}
- html[data-large-text] #box-secret .hotspot-lens {grid-template-columns:repeat(2,minmax(0,1fr));}
- html[data-large-text] #box-secret .hotspot-lens button {min-width:0;height:auto;}
- html[data-large-text] #box-secret .hotspot-tile-label {overflow-wrap:anywhere;}
- html[data-large-text] #client-simulation .simulation-stage-card {height:auto!important;max-height:none;min-height:0;overflow:visible;padding-inline:12px;}
- html[data-large-text] #simulationRevealPanel:not([hidden]) {min-height:0;padding-block:24px;}
- html[data-large-text] #simulationReveal {min-width:0;width:100%;height:auto;max-width:100%;transform:none;}
- html[data-large-text] #simulationReveal .simulation-reveal-mark {gap:8px;}
- html[data-large-text] #simulationOptionsRow, html[data-large-text] .simulation-stage-card .sim-option-card {grid-template-columns:minmax(0,1fr)!important;}
- html[data-large-text] .simulation-stage-card .sim-option-card {height:auto!important;max-height:none;overflow:visible;}
- html[data-large-text] .simulation-stage-card .sim-card-title {overflow-wrap:anywhere;}
- html[data-large-text] .simulation-stage-card .sim-metrics-list li {flex-wrap:wrap;overflow-wrap:anywhere;}
- html[data-large-text] .required-question-header {display:flex;flex-wrap:wrap;gap:8px;}
- html[data-large-text] .required-question-badge {white-space:normal;max-width:100%;}
- html[data-large-text] .custom-check-card {height:auto!important;max-height:none;}
- html[data-large-text] #takeawayForm .finder-numeric-group, html[data-large-text] #takeawayForm .finder-choice-grid {grid-template-columns:minmax(0,1fr)!important;}
- html[data-large-text] #takeawayForm input {min-width:0;max-width:100%;}
- html[data-large-text] #takeawayForm .radio-pill-label {height:auto!important;min-height:44px;}
- html[data-large-text] :is(.mobile-dialog,.accessibility-dialog,.glossary-dialog) {max-width:94vw;max-height:88dvh;overflow-y:auto;}
- html[data-large-text] .mobile-finder-dialog[open] {display:block;overflow-y:auto;}
- html[data-large-text] .mobile-finder-dialog #finderLuckyChest {height:auto!important;max-height:none;overflow:visible;}
- html[data-large-text] .footer-links li {white-space:normal;}
-}
-@media (max-width:359.98px) {
- html[data-large-text] #gamesCardsContainer, html[data-large-text] #box-secret .hotspot-lens {grid-template-columns:minmax(0,1fr)!important;}
-}
-
-/* Refine mobile presentation without changing carousel navigation or assessment behavior. */
-@media (max-width: 767.98px) {
-    html:not([data-large-text]) #hero .hero-layout { gap: 12px !important; align-items: center; }
-    html:not([data-large-text]) #hero .hero-copy { gap: 12px !important; }
-    #game-value .game-value-card { background: #f3dc91; border-radius: 20px; }
-    #game-value .game-value-card-bulb { mix-blend-mode: multiply; }
-    html:not([data-large-text]) .mobile-value-carousel .game-value-card { padding: 12px 10px !important; min-height: 220px; }
-    html:not([data-large-text]) .mobile-value-carousel .game-value-card .content-heading { margin-bottom: 6px; }
-    html:not([data-large-text]) .mobile-value-carousel .game-value-card-bulb { width: 48px !important; height: 50px !important; margin-bottom: 6px; }
-    .mobile-value-carousel .mobile-carousel-controls button { background: #fff; border-color: #d1c4af; color: #252525; }
-    #on-the-shelves .category-tab-btn { min-height: 48px; border-width: 2px; }
-    html:not([data-large-text]) #gamesCardsContainer .flip-card-face { padding: 8px !important; }
-    html:not([data-large-text]) #box-secret .hotspot-lens button { min-height: 76px; padding: 8px 4px; }
-    #client-simulation .simulation-stage-card { border-radius: 18px; }
-    #simulationReveal { border-radius: 18px; }
-    #takeaway .finder-workspace { border-radius: 20px; }
-    .site-footer .footer-links { flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .site-footer .footer-links li { white-space: normal; }
-    .site-footer .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; background: #fffaf0; border: 1px solid #9b9284; border-radius: 8px; text-align: center; }
-}
-
-/* Keep the complete mobile hero visible, including enlarged text and notices. */
-@media (max-width: 767.98px) {
-    #hero .hero-layout { height: auto; max-height: none; min-height: 0; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) !important; padding: 24px 16px !important; }
-    #hero .hero-copy, #hero .hero-intro { min-width: 0; max-width: 100%; }
-    #hero .hero-title, #hero .hero-title-line, #hero .hero-subtitle { white-space: normal !important; overflow-wrap: break-word; }
-    #hero .hero-mobile-art { min-width: 0; max-width: 100% !important; padding: 0; }
-    #hero .hero-mobile-die { display: block; width: 100%; max-width: 100%; height: auto; }
-    #hero #scormConnectionNotice { box-sizing: border-box; width: 100%; overflow-wrap: break-word; }
-    html[data-large-text] #hero .hero-layout { grid-template-columns: minmax(0, 1fr) !important; }
-    html[data-large-text] #hero .hero-mobile-art { max-width: 170px !important; }
-}
-@media (max-width: 359.98px) {
-    #hero .hero-layout { grid-template-columns: minmax(0, 1fr) !important; }
-    #hero .hero-mobile-art { grid-column: 1 !important; grid-row: 2 !important; max-width: 140px !important; }
-}
-
-/* Apply the reference card colors, typography and footer styling without changing interactions. */
+/* Enlarged text uses reflow instead of squeezed columns or clipped labels. */
 @media (max-width:767.98px) {
-    #on-the-shelves #categoryPanel[aria-labelledby="tab-strategy"] {--category-ink:#a65c0b;--category-paper:#fff0db;--reference-border:#e88c21;}
-    #on-the-shelves #categoryPanel[aria-labelledby="tab-speed"] {--category-ink:#a62150;--category-paper:#fce4ec;--reference-border:#bb285b;}
-    #on-the-shelves #categoryPanel[aria-labelledby="tab-thinking"] {--category-ink:#126b80;--category-paper:#e1f4f7;--reference-border:#209cb7;}
-    #on-the-shelves #categoryPanel[aria-labelledby="tab-coop"] {--category-ink:#89600d;--category-paper:#fff3d6;--reference-border:#efb743;}
-    #on-the-shelves #gamesCardsContainer .flip-card-face {border:1px solid var(--reference-border,#c79540);background:var(--category-paper);border-radius:9px;box-shadow:none;}
-    #on-the-shelves #gamesCardsContainer .flip-card-title {background:transparent;border:0;color:var(--category-ink);font-weight:800;box-shadow:none;}
-    #on-the-shelves #gamesCardsContainer .flip-card-front {gap:8px;padding:10px!important;}
-    #game-value .game-value-card {background:#f3dc91;border:2px solid #292318;border-radius:16px;box-shadow:none;}
-    #game-value .game-value-card-bulb {mix-blend-mode:multiply;}
-    html:not([data-large-text]) #game-value .game-value-card .content-heading {font-size:calc(16px * var(--unit-text-scale,1))!important;line-height:1.3;margin-bottom:6px;}
-    html:not([data-large-text]) #game-value .game-value-card p {font-size:calc(13px * var(--unit-text-scale,1))!important;line-height:1.6!important;}
-    html:not([data-large-text]) #game-value .game-value-card {padding:12px 10px!important;}
-    #game-value .mobile-carousel-controls button {background:#fff;border:1px solid #d1c4af;}
-    #takeaway .finder-workspace {background:#f8e6aa;}
-    #takeaway .finder-step-controls button:not(:first-child) {background:#e2b43e;border-color:#94701b;color:#251d0d;}
-    #takeaway .finder-step-controls button:not(:first-child):hover {background:#f0cd70;color:#251d0d;}
-    .site-footer {background:#f8f2e6!important;border:0!important;padding:30px 12px 84px!important;color:#28251f;}
-    .site-footer .footer-brand {color:#29203b;font-weight:800;}
-    .site-footer .footer-brand .brand-cube-icon {width:36px;height:36px;object-fit:contain;}
-    .site-footer .footer-links {gap:6px;flex-wrap:wrap;justify-content:center;margin-block:14px!important;}
-    .site-footer .footer-links a {background:#faf6ed;border:1px solid #8b8174;border-radius:7px;min-height:44px;padding:6px 9px;color:#29251e!important;box-shadow:none;}
-    .site-footer p.text-muted,.site-footer .mobile-footer-credits p {color:#38342e!important;line-height:1.7;}
-    html[data-large-text] .site-footer p {font-size:1rem!important;}
+    /* The enlarged root already scales rem units; do not multiply these labels twice. */
+    html[data-large-text] :is(.customer-quote-text,.sim-metrics-list,.radio-pill-label,.form-label,.category-tab-btn,.footer-links a) { font-size:1rem!important; }
+    /* Allow navigation tools to grow with their Hebrew captions. */
+    html[data-large-text] .navbar-layout .floating-tools { width:100%; max-width:19rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    /* Let each caption use its own grid column without a fixed button width. */
+    html[data-large-text] .navbar-layout .floating-tool { inline-size:100%; min-inline-size:0; }
+    /* Make captions wrap within the available button width. */
+    html[data-large-text] .floating-tool-label { width:auto; max-width:100%; }
+    /* Remove restrictive single-line behavior from interactive labels. */
+    html[data-large-text] :is(.btn,.category-tab-btn,.radio-pill-label,.form-label,.footer-links a,.brand-subtitle) { white-space:normal!important; overflow-wrap:anywhere; height:auto; }
+    /* Keep category names readable in two columns. */
+    html[data-large-text] .category-tabs-wrapper { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+    /* Long category descriptions and game summaries may use all required lines. */
+    html[data-large-text] :is(#currentCategoryDescription,.flip-back-desc) { display:block; -webkit-line-clamp:unset; overflow:visible; }
+    /* Give each form choice the full width when labels are enlarged. */
+    html[data-large-text] .finder-workspace #takeawayForm .finder-choice-grid { grid-template-columns:minmax(0,1fr); }
+    /* Let footer links wrap into additional rows instead of overflowing. */
+    html[data-large-text] .site-footer .footer-links { flex-wrap:wrap; gap:12px 16px; }
+    /* Keep the explanation and accessibility dialogs inside the phone viewport. */
+    html[data-large-text] :is(.mobile-dialog,.accessibility-dialog,.glossary-dialog) { box-sizing:border-box; width:min(94vw,480px); max-width:94vw; max-height:88dvh; overflow-y:auto; overflow-x:hidden; padding:16px; }
+    /* A single scrolling dialog allows enlarged decision buttons to stay reachable. */
+    html[data-large-text] .mobile-finder-dialog[open] { display:block; }
+    /* Remove the nested scrolling constraint when the whole dialog scrolls. */
+    html[data-large-text] .mobile-finder-dialog #finderLuckyChest { overflow:visible; }
+    /* Keep the close control separated from enlarged game information. */
+    html[data-large-text] .mobile-finder-dialog .mobile-dialog-close { margin-block-end:12px; }
+    /* Permit long titles and headings to wrap without forcing horizontal overflow. */
+    html[data-large-text] :is(.section-title,.content-heading,.finder-game-title,.hero-title) { max-width:100%; white-space:normal!important; overflow-wrap:anywhere; }
+    /* Use a single column for labels and values when the criteria get larger. */
+    html[data-large-text] .simulation-stage-card .sim-metrics-list li { gap:4px 12px; }
+    /* Preserve navigation button spacing even when the labels occupy two lines. */
+    html[data-large-text] .finder-step-controls { flex-wrap:wrap; }
+    /* Keep every step action comfortably tappable after reflow. */
+    html[data-large-text] .finder-step-controls button { flex:1 1 100px; white-space:normal; }
+    /* Let carousel text grow the active card rather than clipping its contents. */
+    html[data-large-text] .mobile-value-carousel .game-value-card { height:auto; min-height:265px; }
 }
 
-/* Bar's two-card mobile layout; preserve single-card reading at narrow widths or enlarged text. */
-@media (min-width:360px) and (max-width:767.98px) {
- html:not([data-large-text]) .mobile-value-carousel .game-value-grid {--card-gap:8px;gap:var(--card-gap)!important;align-items:stretch;}
- html:not([data-large-text]) .mobile-value-carousel .game-value-card {flex:0 0 calc((100% - var(--card-gap))/2)!important;scroll-snap-align:none;min-height:185px;padding:4px 8px 12px!important;justify-content:flex-start;}
- html:not([data-large-text]) .mobile-value-carousel .game-value-card:nth-child(odd) {scroll-snap-align:start;}
- html:not([data-large-text]) .mobile-value-carousel .game-value-card .content-heading {min-block-size:2lh;margin-bottom:2px;line-height:1.18!important;}
- html:not([data-large-text]) .mobile-value-carousel .game-value-card-bulb {width:46px!important;height:48px!important;margin-bottom:2px;}
- html:not([data-large-text]) #on-the-shelves .category-tabs-wrapper {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
- html:not([data-large-text]) #on-the-shelves .category-tab-btn {min-height:48px;padding:10px 8px!important;font-size:calc(14px * var(--unit-text-scale,1))!important;}
- html:not([data-large-text]) #gamesCardsContainer {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;}
- html:not([data-large-text]) #gamesCardsContainer .flip-card-scene {height:clamp(215px,58vw,300px)!important;}
- html:not([data-large-text]) #gamesCardsContainer .flip-card-front {grid-template-rows:3em minmax(0,1fr) 24px;gap:10px!important;padding:8px!important;}
-}
-@media(max-width:767.98px){
- .site-footer .footer-brand {gap:12px!important;}
- .site-footer .footer-brand .brand-title {font-size:calc(28px * var(--unit-text-scale,1));font-weight:800;color:#29203b;}
- .site-footer .footer-links a {font-size:calc(12px * var(--unit-text-scale,1));}
- .site-footer p {font-size:calc(12px * var(--unit-text-scale,1))!important;}
- .mobile-carousel-position {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-}
+/* The shelf keeps its regular grid at desktop widths. */
+.shelf-carousel { display: contents; }
+.shelf-carousel-arrow { display: none; }
 
-/* Reference layout: keep the complete hero artwork and all controls inside the viewport. */
-.shelf-carousel {display:contents;}
-.shelf-carousel-arrow {display:none;}
-@media(max-width:767.98px){
- #hero {max-width:100%;overflow:visible;}
- #hero .hero-banner {background-image:none!important;background-color:#faf0e5;overflow:visible;border-radius:8px;}
- #hero .hero-layout {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:12px!important;padding:26px 16px!important;align-items:center;}
- #hero .hero-copy {min-width:0;}
- #hero .hero-title {font-size:calc(clamp(22px,6vw,34px)*var(--unit-text-scale,1))!important;align-self:center;}
- #hero .hero-mobile-art {position:relative!important;inset:auto!important;height:auto!important;pointer-events:auto;}
- #hero .hero-mobile-art::after {content:none!important;}
- #hero .hero-mobile-art .hero-reference-art {position:absolute!important;width:0!important;height:0!important;}
- #hero .hero-intro,#hero .custom-btn-primary,#hero #scormConnectionNotice,#hero #scormLearnerGreeting {grid-column:1/-1;min-width:0;max-width:100%;justify-self:start;}
- #hero #scormConnectionNotice {width:100%;}
- #hero .reference-die {position:relative;width:100%;margin:auto;}
- #hero .reference-die summary {display:block;list-style:none;cursor:pointer;padding-bottom:10px;}
- #hero .reference-die summary::-webkit-details-marker {display:none;}
- #hero .reference-die summary:focus-visible {outline:3px solid #292318;outline-offset:3px;border-radius:8px;}
- #hero .hero-mobile-die {width:100%;height:auto;overflow:visible;}
- #hero .dice-action {display:block;width:fit-content;margin:-30% auto 0;padding:4px 8px;border:1px solid #90521b;border-radius:999px;background:#fff2d9;color:#452908;font-size:calc(12px*var(--unit-text-scale,1));font-weight:700;text-align:center;}
- #hero .reference-die-games {display:flex;justify-content:center;gap:4px;padding:8px 0;}
- #hero .reference-die-games img {object-fit:contain;}
- 
- #box-secret .hotspot-lens button {border:2px solid #78bb55;background:#fff;border-radius:12px;}
- #box-secret .game-box-visual {max-width:100%;margin-inline:auto;}
- #simulationRevealPanel:not([hidden]) {padding:24px 10px;overflow:visible;}
- html:not([data-large-text]) #simulationReveal {width:94%;max-width:100%;height:auto;min-height:180px;background:#ff9f32;transform:rotate(-2deg);margin-inline:auto;}
- #takeaway .finder-numeric-group {grid-template-columns:minmax(0,1fr)!important;}
- #takeaway .finder-step-controls {justify-content:flex-start;}
- .site-footer {background:#f7f1e7!important;}
- .site-footer .footer-brand {direction:ltr;}
- .site-footer .footer-brand .brand-title {direction:rtl;}
-}
-@media(min-width:360px) and (max-width:767.98px){
- html:not([data-large-text]) .shelf-carousel {display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:5px;}
- html:not([data-large-text]) .shelf-carousel-arrow {display:grid;place-items:center;width:32px;height:44px;border:1px solid var(--category-ink);border-radius:50%;background:var(--category-paper);color:#191814;padding:0;}
- .shelf-carousel-arrow:disabled {opacity:.4;}
- .shelf-carousel-arrow:focus-visible {outline:3px solid #292318;outline-offset:2px;}
- html:not([data-large-text]) #on-the-shelves .shelf-carousel #gamesCardsContainer {--shelf-gap:8px;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--shelf-gap))/2);gap:var(--shelf-gap)!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:4px;}
- .shelf-carousel #gamesCardsContainer>.col {scroll-snap-align:start;min-width:0;}
- html:not([data-large-text]) .shelf-carousel #gamesCardsContainer .flip-card-scene {height:clamp(178px,47vw,255px)!important;}
-}
-@media(max-width:359.98px){
- #hero .hero-title {grid-column:1;grid-row:1;}
- #hero .hero-mobile-art {max-width:140px!important;justify-self:center;}
-}
-@media(max-width:767.98px){
- html[data-large-text] #hero .hero-mobile-art {max-width:170px!important;justify-self:center;}
- html[data-large-text] #simulationReveal {transform:none;}
+@media (max-width: 767.98px) {
+    .shelf-carousel {
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        align-items: center;
+        gap: .3rem;
+    }
+
+    .shelf-carousel-arrow {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        padding: 0;
+        border: 1px solid var(--category-ink);
+        border-radius: 50%;
+        background: var(--category-paper);
+        color: var(--board-ink);
+    }
+
+    .shelf-carousel-arrow:disabled { opacity: .4; }
+    .shelf-carousel-arrow:focus-visible { outline: 2px solid var(--board-ink); }
+
+    .shelf-carousel #gamesCardsContainer {
+        --shelf-gap: .55rem;
+        grid-template-columns: none !important;
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - var(--shelf-gap)) / 2);
+        gap: var(--shelf-gap) !important;
+        overflow-x: auto;
+        padding-block: .25rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .shelf-carousel #gamesCardsContainer > .col { scroll-snap-align: start; }
+
+    .shelf-carousel #gamesCardsContainer .flip-card-scene {
+        height: clamp(178px, 47vw, 255px) !important;
+    }
 }

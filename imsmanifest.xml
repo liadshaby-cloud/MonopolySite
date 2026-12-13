@@ -21,6 +21,7 @@
       <file href="css/tabletop.css" />
       <file href="css/mobile.css" />
       <file href="css/shelf-fronts.css" />
+      <file href="css/opening.css" />
       <file href="js/bootstrap.bundle.min.js" />
       <file href="js/scorm-api-wrapper.js" />
       <file href="js/scorm-init.js" />
@@ -29,15 +30,18 @@
       <file href="js/accessibility.js" />
       <file href="js/learning-progress.js" />
       <file href="assets/images/games/checkers-upload.png" />
+      <file href="assets/images/games/codenames-front.png" />
       <file href="assets/images/games/coop-magic-maze.png" />
       <file href="assets/images/games/coop-minecraft-cover.jpg" />
       <file href="assets/images/games/coop-mysterium-cover.jpg" />
       <file href="assets/images/games/dinosaourescape_update.png" />
+      <file href="assets/images/games/domino-front.png" />
       <file href="assets/images/games/hothowl_update.png" />
       <file href="assets/images/games/jungle-upload.png" />
       <file href="assets/images/games/monopoly-deal-box.jpg" />
       <file href="assets/images/games/piccolo-upload.png" />
       <file href="assets/images/games/rummikub-update.png" />
+      <file href="assets/images/games/sherlock-front.png" />
       <file href="assets/images/games/speed-alias-front.png" />
       <file href="assets/images/games/speed-dobble-toysrus.jpg" />
       <file href="assets/images/games/speed-eretz-ir-toysrus.jpg" />
@@ -49,18 +53,16 @@
       <file href="assets/images/games/taki-upload.png" />
       <file href="assets/images/games/think-clue-toysrus.jpg" />
       <file href="assets/images/games/think-hat-hatul-toysrus.jpg" />
-      <file href="assets/images/games/domino-front.png" />
-      <file href="assets/images/games/codenames-front.png" />
-      <file href="assets/images/games/sherlock-front.png" />
-      <file href="assets/images/icons/glossary-question-new.png" />
-      <file href="assets/images/icons/kubiya-cube.png" />
-      <file href="assets/images/icons/idea-bulb.png" />
+      <file href="assets/images/hero-background-games-mobile.png" />
+      <file href="assets/images/hero-background-games.png" />
+      <file href="assets/images/hero-dice-closed.png" />
       <file href="assets/images/icons/closed-lucky-chest-new.png" />
       <file href="assets/images/icons/game-chest-open.png" />
-        <file href="css/opening.css"/>
-    <file href="assets/images/bar-background-mobile.webp"/>
-    <file href="assets/images/bar-dice.webp"/>
-    <file href="assets/images/icons/kubiya-favicon.svg"/>
-  </resource>
+      <file href="assets/images/icons/glossary-question-new.png" />
+      <file href="assets/images/icons/idea-bulb.png" />
+      <file href="assets/images/icons/kubiya-cube.png" />
+      <file href="assets/images/icons/value-box-bulb.png" />
+      <file href="assets/images/page-background-desktop.png" />
+    </resource>
   </resources>
 </manifest>
