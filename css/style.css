@@ -6,46 +6,9 @@
     --section-space: clamp(3rem, 6vw, 6rem);
     --section-content-gap: clamp(1.5rem, 3vw, 2.75rem);
     --panel-space: clamp(1.25rem, 3vw, 2.5rem);
-    --section-heading-size: clamp(1.55rem, calc(2.8vw * var(--unit-text-scale, 1)), 2.15rem);
     --card-heading-size: 1.2rem;
-    --detail-size: 0.875rem;
     --control-height: 2.75rem;
     --floating-tools-space: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-
-    /* Core Brand & Surface Colors */
-    --bg-main: #F7F7FD;
-    --bg-alt: #EDEDFB;
-    --surface-white: #FFFFFF;
-    --border-subtle: #D5D6F1;
-    --border-strong: #ACAFE2;
-
-    /* Text Colors (WCAG 2.1 AA/AAA Compliant) */
-    --text-primary: #252568;
-    --text-secondary: #454578;
-    --text-muted: #585882;
-
-    /* Primary Brand Accent */
-    --brand-primary: #393CCB;
-    --brand-primary-hover: var(--text-primary);
-    --brand-primary-soft: #EEEEFC;
-    --brand-accent-gold: #FFBF47;
-
-    /* Category tints */
-    --cat-thinking-color: var(--brand-primary);
-    --cat-thinking-bg: #EEEEFC;
-    --cat-thinking-border: #C4C6F0;
-
-    --cat-coop-color: #00B9C7;
-    --cat-coop-bg: #E4F8F9;
-    --cat-coop-border: #A5E4E9;
-
-    --cat-speed-color: #FF7865;
-    --cat-speed-bg: #FFF0ED;
-    --cat-speed-border: #FFC6BD;
-
-    --cat-strategy-color: #7657E8;
-    --cat-strategy-bg: #F1EDFD;
-    --cat-strategy-border: #D6CAF8;
 
     /* Feedback & Validation States */
     --state-success-color: #15803D;
@@ -64,8 +27,6 @@
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 22px;
-    --shadow-soft: 0 4px 18px rgba(30, 41, 59, 0.06);
-    --shadow-hover: 0 10px 26px rgba(37, 37, 104, 0.10);
     --transition-fast: 0.2s ease-in-out;
 }
 
@@ -111,10 +72,6 @@ img, svg, video, canvas {
     justify-content: center;
     vertical-align: middle;
     line-height: 1;
-}
-
-.max-w-700 {
-    max-width: 720px;
 }
 
 .site-container {
@@ -196,7 +153,6 @@ input:focus-visible,
    ========================================================================== */
 
 .custom-navbar {
-    background-color: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 3px solid var(--brand-primary);
     padding-top: 0.65rem;
@@ -257,7 +213,6 @@ input:focus-visible,
     }
 
     .custom-navbar .navbar-nav {
-        justify-content: space-between;
         align-items: stretch;
     }
 
@@ -275,13 +230,11 @@ input:focus-visible,
 .hero-banner {
     position: relative;
     overflow: hidden;
-    background-color: #E5E8FA;
     color: var(--text-primary);
 }
 
 .hero-layout {
     position: relative;
-    padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(3.25rem, 5.5vw, 4.75rem);
 }
 
 .hero-copy {
@@ -289,7 +242,6 @@ input:focus-visible,
 }
 
 .hero-banner .custom-btn-primary {
-    color: var(--text-primary);
     border-color: #FFCB22;
 }
 
@@ -301,7 +253,6 @@ input:focus-visible,
 }
 
 .hero-title {
-    font-size: clamp(1.65rem, calc(2.6vw * var(--unit-text-scale, 1)), 2.5rem);
     font-weight: 800;
 }
 
@@ -343,54 +294,6 @@ input:focus-visible,
     transform: translateY(-2px);
 }
 
-.criteria-showcase-card {
-    background-color: var(--surface-white);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-soft);
-}
-
-.criterion-item {
-    border: 1px solid transparent;
-    transition: transform var(--transition-fast);
-}
-
-.criterion-item:hover {
-    transform: translateX(-4px);
-}
-
-.criterion-age {
-    background-color: var(--cat-thinking-bg);
-    border-color: var(--cat-thinking-border);
-    color: var(--text-primary);
-}
-
-.criterion-players {
-    background-color: var(--cat-coop-bg);
-    border-color: var(--cat-coop-border);
-    color: var(--text-primary);
-}
-
-.criterion-time {
-    background-color: var(--cat-speed-bg);
-    border-color: var(--cat-speed-border);
-    color: var(--text-primary);
-}
-
-.criterion-icon {
-    font-size: 1.5rem;
-    width: 48px;
-    height: 48px;
-    background-color: var(--surface-white);
-    color: var(--brand-primary);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
 /* ==========================================================================
    Section 2: On The Shelves (Category Tabs, Inline Header & 3D Flip Cards)
    ========================================================================== */
@@ -398,27 +301,16 @@ input:focus-visible,
 .category-tabs-wrapper {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--grid-gap);
 }
 
 .category-tab-btn {
-    min-height: clamp(7rem, 11vw, 10rem);
-    padding: 0.75rem 0.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: clamp(0.45rem, 0.9vw, 0.75rem);
-    background-color: #FFB900;
-    color: var(--text-primary);
-    border: 2px solid transparent;
-    border-radius: clamp(1rem, 2vw, 1.8rem);
     cursor: pointer;
     transition: background-color var(--transition-fast);
-}
-
-.category-tab-btn:hover {
-    background-color: #F5AE00;
 }
 
 .category-tab-btn .tab-icon {
@@ -445,12 +337,6 @@ input:focus-visible,
     color: var(--text-primary);
     font-size: 0.875rem;
     font-weight: 700;
-}
-
-.category-tab-btn[aria-selected="true"] {
-    background-color: var(--brand-primary);
-    border-color: var(--brand-primary);
-    color: var(--surface-white);
 }
 
 .category-tab-btn[aria-selected="true"] .tab-selection-label {
@@ -515,7 +401,6 @@ input:focus-visible,
 }
 
 .flip-card-img-wrapper {
-    width: 100%;
     display: grid;
     place-items: center;
     flex-shrink: 0;
@@ -527,15 +412,12 @@ input:focus-visible,
 }
 
 .flip-card-title {
-    font-size: var(--card-heading-size);
     font-weight: 800;
     color: var(--text-primary);
     margin-bottom: 0.25rem;
 }
 
 .flip-hint {
-    font-size: var(--detail-size);
-    color: var(--text-muted);
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -577,7 +459,6 @@ input:focus-visible,
 }
 
 .flip-back-desc {
-    font-size: 1rem;
     color: var(--text-secondary);
     line-height: 1.45;
     margin-bottom: 0.6rem;
@@ -587,23 +468,9 @@ input:focus-visible,
 .flip-back-metrics {
     background-color: var(--bg-main);
     border-radius: 10px;
-    padding: 0.55rem 0.65rem;
-    font-size: 0.95rem;
     color: var(--text-primary);
     display: flex;
     flex-direction: column;
-}
-
-/* ==========================================================================
-   Section 3: Box Secret (Interactive Hotspot)
-   ========================================================================== */
-
-#box-secret {
-    background:
-        radial-gradient(ellipse 15rem 11rem at 0 0, #FFCB22 99%, transparent),
-        radial-gradient(ellipse 12rem 9rem at 0 100%, var(--cat-coop-color) 99%, transparent),
-        radial-gradient(ellipse 14rem 9rem at 100% 100%, var(--cat-speed-color) 99%, transparent),
-        #E9EEFB;
 }
 
 .game-box-visual {
@@ -617,61 +484,8 @@ input:focus-visible,
     height: auto;
 }
 
-.hotspot-pin {
-    display: grid;
-    place-items: center;
-    width: max(44px, 2.5rem);
-    height: max(44px, 2.5rem);
-    padding: 0;
-    border: 3px solid var(--surface-white);
-    border-radius: 50%;
-    background-color: #FFCB22;
-    color: var(--text-primary);
-    font-weight: 800;
-    position: absolute;
-    transform: translate(-50%, -50%);
-}
-
-.hotspot-pin-1 { left: 69.3%; top: 85%; }
-.hotspot-pin-2 { left: 58.4%; top: 85%; }
-.hotspot-pin-3 { left: 47.9%; top: 85%; }
-
-.hotspot-pin:hover {
-    background-color: var(--brand-primary);
-    color: var(--surface-white);
-}
-
-@media (max-width: 519.98px) {
-    .hotspot-pin-1 { left: 74%; }
-    .hotspot-pin-2 { top: 80%; }
-    .hotspot-pin-3 { left: 43%; }
-}
-
-.hotspot-detail {
-    --crop-left: 493;
-    --crop-top: 1171;
-    --crop-width: 380;
-    --crop-height: 153;
-    aspect-ratio: var(--crop-width) / var(--crop-height);
-    margin-inline: auto;
-    background: url("../assets/images/games/monopoly-deal-box.jpg") no-repeat;
-    /* Crop to the three printed symbols as one strip. */
-    background-size: calc(114900% / var(--crop-width)) auto;
-    background-position:
-        calc(100% * var(--crop-left) / (1149 - var(--crop-width)))
-        calc(100% * var(--crop-top) / (1369 - var(--crop-height)));
-}
-
-.hotspot-explanation {
-    display: grid;
-    gap: 0.5rem;
-    padding-inline-start: 1.35em;
-    text-align: start;
-}
-
 .floating-tools {
     position: fixed;
-    inset-block-end: calc(0.85rem + env(safe-area-inset-bottom, 0px));
     inset-inline-end: calc(0.85rem + env(safe-area-inset-left, 0px));
     z-index: 1035;
     display: flex;
@@ -687,18 +501,12 @@ input:focus-visible,
     padding: 0;
     border: 2px solid var(--surface-white);
     border-radius: 50%;
-    box-shadow: 0 3px 12px rgb(37 37 104 / 25%);
 }
 
 .floating-tool-glossary {
     border: 0;
     border-radius: 0.6rem;
     background: transparent;
-}
-
-.glossary-image-filter {
-    position: absolute;
-    pointer-events: none;
 }
 
 .floating-tool-glossary img {
@@ -785,11 +593,6 @@ input:focus-visible,
     margin-block-start: 1.5rem;
 }
 
-.customer-label {
-    color: var(--text-secondary);
-    font-size: 1.05rem;
-}
-
 .customer-quote-text {
     font-size: clamp(1.15rem, calc(2.2vw * var(--unit-text-scale, 1)), 1.45rem);
     font-weight: 500;
@@ -863,24 +666,11 @@ input:focus-visible,
     color: var(--text-primary);
 }
 
-.sim-card-photo {
-    width: 100%;
-    height: 110px;
-    object-fit: contain;
-    border-radius: 10px;
-}
-
 .sim-card-title {
     font-size: var(--card-heading-size);
     font-weight: 800;
     color: var(--text-primary);
     margin: 0;
-}
-
-.sim-card-subtitle {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    font-weight: 600;
 }
 
 .sim-metrics-list {
@@ -911,17 +701,6 @@ input:focus-visible,
     background-color: var(--state-danger-bg);
     border-color: var(--state-danger-border);
     color: #7F1D1D;
-}
-
-.takeaway-form-card,
-.takeaway-result-panel {
-    border: 1px solid var(--border-subtle);
-}
-
-.mission-prompt-box {
-    background-color: var(--brand-primary-soft);
-    border-right: 4px solid var(--brand-primary);
-    color: var(--text-primary);
 }
 
 .form-section-box {
@@ -964,36 +743,6 @@ input:focus-visible,
     color: var(--surface-white);
 }
 
-.empty-state-icon {
-    font-size: 2.5rem;
-}
-
-/* Validation & Feedback Boxes in Result Panel */
-.assessment-status-box {
-    border-radius: var(--radius-md);
-    padding: 1rem 1.15rem;
-    margin-bottom: 1rem;
-    border: 1.5px solid transparent;
-}
-
-.status-complete-success {
-    background-color: var(--state-success-bg);
-    border-color: var(--state-success-border);
-    color: #064E3B;
-}
-
-.status-partial {
-    background-color: var(--state-warning-bg);
-    border-color: var(--state-warning-border);
-    color: #78350F;
-}
-
-.status-error {
-    background-color: var(--state-danger-bg);
-    border-color: var(--state-danger-border);
-    color: #7F1D1D;
-}
-
 /* Matched Game Result Card */
 .matched-game-card {
     border: 2px solid var(--border-subtle);
@@ -1002,34 +751,12 @@ input:focus-visible,
     background-color: var(--surface-white);
 }
 
-.matched-game-card.alternative-card {
-    border-color: var(--cat-coop-color);
-    background-color: var(--cat-coop-bg);
-}
-
 .result-game-photo {
     width: 140px;
     height: 110px;
     object-fit: contain;
     border-radius: 10px;
     border: 1px solid var(--border-subtle);
-}
-
-.alt-game-photo {
-    width: 90px;
-    height: 75px;
-    object-fit: contain;
-    border-radius: 8px;
-    border: 1px solid var(--border-subtle);
-}
-
-/* ==========================================================================
-   Footer & Responsive Adjustments
-   ========================================================================== */
-
-.site-footer {
-    padding-block: 3rem calc(3rem + var(--floating-tools-space));
-    color: var(--surface-white);
 }
 
 .site-footer .text-muted,
@@ -1063,10 +790,6 @@ input:focus-visible,
 @media (max-width: 575.98px) {
     .category-tab-btn {
         padding: 0.75rem 0.5rem;
-    }
-
-    .form-actions > .btn {
-        width: 100%;
     }
 
     .radio-pill-label {

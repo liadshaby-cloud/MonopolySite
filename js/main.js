@@ -98,7 +98,7 @@ const gamesCatalog = [
         name: "מיינקראפט",
         category: "cooperative",
         imageFile: "coop-minecraft-cover.jpg",
-        shelfFront: { aspect: 1.001, corners: [[0, 10], [227, 10], [227, 228], [0, 228]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 4,
         minAge: 7,
@@ -106,7 +106,6 @@ const gamesCatalog = [
         durationBucket: "30",
         description: "אוספים משאבים ובונים מבנים יחד כדי להגן על הכפר מפני הפושטים.",
         inStock: true,
-        alternativeId: "coop-mysterium"
     },
     {
         id: "coop-dinosaur-escape",
@@ -120,14 +119,13 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "זוכרים איפה מסתתרים הדינוזאורים ומחלצים את כולם לפני שהר הגעש מתפרץ.",
         inStock: true,
-        alternativeId: "coop-hoot-owl-hoot"
     },
     {
         id: "coop-mysterium",
         name: "מיסטריום",
         category: "cooperative",
         imageFile: "coop-mysterium-cover.jpg",
-        shelfFront: { aspect: 1.0, corners: [[5, 5], [225, 5], [225, 225], [5, 225]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 7,
         minAge: 10,
@@ -135,7 +133,6 @@ const gamesCatalog = [
         durationBucket: "60",
         description: "אחד המשתתפים מגלם רוח ושולח חזיונות. האחרים מפענחים יחד את הרמזים כדי לפתור תעלומה.",
         inStock: true,
-        alternativeId: "coop-sherlock"
     },
     {
         id: "coop-hoot-owl-hoot",
@@ -149,7 +146,6 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "משתמשים בקלפי צבע כדי לעזור לכל הינשופים לחזור לקן לפני הזריחה.",
         inStock: true,
-        alternativeId: "coop-dinosaur-escape"
     },
     {
         id: "coop-sherlock",
@@ -163,7 +159,6 @@ const gamesCatalog = [
         durationBucket: "60+",
         description: "עוברים יחד על עיתונים, מפות ועדויות מלונדון ומנסים לפתור את התעלומה לפני שמשווים את המסקנות לאלה של הולמס.",
         inStock: true,
-        alternativeId: "coop-mysterium"
     },
     {
         id: "coop-magic-maze",
@@ -178,7 +173,6 @@ const gamesCatalog = [
         description: "קואופרטיבי בדממה מוחלטת ומול שעון חול! כל שחקן מזיז את הגיבורים רק לכיוון אחד.",
         accent: "#1E7E48",
         inStock: true,
-        alternativeId: "coop-minecraft"
     },
 
     // Strategy games
@@ -187,7 +181,7 @@ const gamesCatalog = [
         name: "קטאן",
         category: "strategy",
         imageFile: "strat-catan-toysrus.jpg",
-        shelfFront: { aspect: 0.796, corners: [[1, 1], [197, 6], [195, 228], [13, 191]] },
+        shelfFront: true,
         minPlayers: 3,
         maxPlayers: 4,
         minAge: 10,
@@ -196,7 +190,6 @@ const gamesCatalog = [
         description: "משחק האסטרטגיה האייקוני של סחר במשאבים, סלילת דרכים ובניית מושבות וערים על האי קטאן.",
         accent: "#6D28D9",
         inStock: false, // Out of stock to demonstrate an alternative
-        alternativeId: "strat-taki"
     },
     {
         id: "strat-falafel",
@@ -210,14 +203,13 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "אוספים מרכיבים למנת פלאפל ומחליטים בכל תור אם להמשיך למשוך קלפים או לעצור. משך סיבוב משוער.",
         inStock: true,
-        alternativeId: "strat-checkers"
     },
     {
         id: "strat-taki",
         name: "טאקי",
         category: "strategy",
         imageFile: "taki-upload.png",
-        shelfFront: { aspect: 0.778, corners: [[10, 7], [220, 7], [220, 225], [10, 225]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 10,
         minAge: 6,
@@ -225,14 +217,13 @@ const gamesCatalog = [
         durationBucket: "30",
         description: "מתאימים קלף לפי צבע או מספר ומשתמשים בקלפי פעולה כדי להיפטר ראשונים מכל הקלפים.",
         inStock: true,
-        alternativeId: "strat-checkers"
     },
     {
         id: "strat-checkers",
         name: "דמקה",
         category: "strategy",
         imageFile: "checkers-upload.png",
-        shelfFront: { aspect: 0.992, corners: [[0, 0], [230, 0], [230, 230], [0, 230]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 2,
         minAge: 6,
@@ -240,14 +231,13 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "מזיזים כלים באלכסון, לוכדים את כלי היריב והופכים כלי למלך כשהוא מגיע לקצה הלוח. זמן משחק משוער.",
         inStock: true,
-        alternativeId: "strat-taki"
     },
     {
         id: "strat-monopoly",
         name: "מונופול",
         category: "strategy",
         imageFile: "strat-monopoly-toysrus.jpg",
-        shelfFront: { aspect: 1.344, corners: [[14, 50], [202, 45], [202, 189], [15, 185]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 6,
         minAge: 8,
@@ -256,7 +246,6 @@ const gamesCatalog = [
         description: "קונים נכסים, סוחרים עם שחקנים אחרים ובונים בתים ומלונות כדי לגבות דמי שכירות.",
         accent: "#6D28D9",
         inStock: true,
-        alternativeId: "strat-taki"
     },
     {
         id: "strat-ticket",
@@ -271,7 +260,6 @@ const gamesCatalog = [
         description: "תכנון נתיבי רכבות אסטרטגיים בין ערי אירופה, השלמת כרטיסי יעד וחסימת מסילות של היריבים.",
         accent: "#6D28D9",
         inStock: true,
-        alternativeId: "strat-falafel"
     },
     {
         id: "strat-uno",
@@ -287,7 +275,6 @@ const gamesCatalog = [
         description: "מתאימים קלפים לפי צבע או מספר ומשתמשים בקלפי פעולה כדי להיפטר ראשונים מכל הקלפים שביד.",
         accent: "#6D28D9",
         inStock: true,
-        alternativeId: "strat-taki"
     },
     {
         id: "strat-monopoly-deal",
@@ -303,7 +290,6 @@ const gamesCatalog = [
         description: "משחק קלפים שבו אוספים סדרות של נכסים ומשתמשים בקלפי פעולה. הראשון שמשלים שלוש סדרות שונות מנצח.",
         accent: "#6D28D9",
         inStock: true,
-        alternativeId: "strat-falafel"
     },
 
     // Speed and agility games
@@ -312,7 +298,7 @@ const gamesCatalog = [
         name: "ארץ עיר",
         category: "speed",
         imageFile: "speed-eretz-ir-toysrus.jpg",
-        shelfFront: { aspect: 0.718, corners: [[27, 4], [177, 17], [177, 229], [28, 211]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 6,
         minAge: 9,
@@ -320,14 +306,13 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "חושפים אות וממהרים למצוא מילה שמתחילה בה ומתאימה לאחת הקטגוריות שעל השולחן.",
         inStock: true,
-        alternativeId: "speed-piccolo"
     },
     {
         id: "speed-jungle",
         name: "ג׳ונגל ספיד",
         category: "speed",
         imageFile: "jungle-upload.png",
-        shelfFront: { aspect: 1.0, corners: [[0, 0], [230, 0], [230, 230], [0, 230]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 8,
         minAge: 7,
@@ -336,14 +321,13 @@ const gamesCatalog = [
         description: "כששני קלפים עם צורה זהה נפתחים - הראשון שחוטף את הטוטם ממרכז השולחן מנצח בסיבוב!",
         accent: "#A85520",
         inStock: false, // Out of stock to demonstrate an alternative
-        alternativeId: "speed-piccolo"
     },
     {
         id: "speed-alias",
         name: "אליאס",
         category: "speed",
         imageFile: "speed-alias-front.png",
-        shelfFront: { aspect: 1.009, corners: [[33, 37], [201, 37], [198, 201], [35, 201]] },
+        shelfFront: true,
         minPlayers: 4,
         maxPlayers: Infinity,
         minAge: 10,
@@ -351,14 +335,13 @@ const gamesCatalog = [
         durationBucket: "30",
         description: "מסבירים לחברי הקבוצה כמה שיותר מילים לפני שהזמן נגמר, בלי לומר את המילים עצמן.",
         inStock: true,
-        alternativeId: "speed-piccolo"
     },
     {
         id: "speed-twister",
         name: "פלונטר",
         category: "speed",
         imageFile: "speed-twister-toysrus.jpg",
-        shelfFront: { aspect: 0.929, corners: [[26, 30], [194, 24], [194, 210], [26, 206]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 4,
         minAge: 6,
@@ -366,14 +349,13 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "מניחים ידיים ורגליים על העיגולים לפי המחוג ומנסים להישאר יציבים. זמן משחק משוער.",
         inStock: true,
-        alternativeId: "speed-piccolo"
     },
     {
         id: "speed-piccolo",
         name: "פיקולו",
         category: "speed",
         imageFile: "piccolo-upload.png",
-        shelfFront: { aspect: 0.745, corners: [[20, 16], [208, 16], [208, 225], [20, 225]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 5,
         minAge: 6,
@@ -381,7 +363,6 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "פותחים קלפים בתור וממהרים לצלצל בפעמון כשסך הפירות מאותו סוג הוא בדיוק חמישה.",
         inStock: true,
-        alternativeId: "speed-twister"
     },
     {
         id: "speed-dobble",
@@ -396,7 +377,6 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "מחפשים את הסמל היחיד שמופיע על שני הקלפים. מי שמזהה אותו ראשון ומכריז עליו זוכה בסיבוב.",
         inStock: true,
-        alternativeId: "speed-alias"
     },
 
     // Thinking games
@@ -405,7 +385,7 @@ const gamesCatalog = [
         name: "חתחתול",
         category: "thinking",
         imageFile: "think-hat-hatul-toysrus.jpg",
-        shelfFront: { aspect: 0.759, corners: [[23, 14], [177, 5], [177, 224], [22, 204]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 6,
         minAge: 6,
@@ -414,7 +394,6 @@ const gamesCatalog = [
         description: "משחק קלפים שמשלב זיכרון ובחירה. מנסים לזכור אילו קלפים מסתתרים לפנינו ולהחליף אותם כדי לסיים עם כמה שפחות נקודות.",
         accent: "#3B4CCA",
         inStock: true,
-        alternativeId: "think-rummikub"
     },
     {
         id: "think-codenames",
@@ -429,14 +408,13 @@ const gamesCatalog = [
         description: "משחק אסוציאציות והיקשים לוגיים בין שתי קבוצות מרגלים שמנסות לפצח אילו מילים שייכות לסוכנים שלהן.",
         accent: "#3B4CCA",
         inStock: true,
-        alternativeId: "think-domino"
     },
     {
         id: "think-clue",
         name: "הרמז",
         category: "thinking",
         imageFile: "think-clue-toysrus.jpg",
-        shelfFront: { aspect: 1.473, corners: [[27, 33], [205, 34], [205, 200], [27, 199]] },
+        shelfFront: true,
         minPlayers: 2,
         maxPlayers: 6,
         minAge: 8,
@@ -445,7 +423,6 @@ const gamesCatalog = [
         description: "אוספים רמזים ופוסלים אפשרויות כדי לגלות מי ביצע את הפשע, באיזה חדר ובאיזה כלי.",
         accent: "#3B4CCA",
         inStock: true,
-        alternativeId: "think-codenames"
     },
     {
         id: "think-domino",
@@ -459,7 +436,6 @@ const gamesCatalog = [
         durationBucket: "15",
         description: "מחברים אבנים לפי מספר הנקודות בקצוות ומנסים להיפטר מכל האבנים לפני שאר המשתתפים.",
         inStock: true,
-        alternativeId: "think-codenames"
     },
     {
         id: "think-rummikub",
@@ -474,7 +450,6 @@ const gamesCatalog = [
         description: "משחק המספרים והסדרות הישראלי המצליח בעולם - תמרון לוגי של אריחים על השולחן עד שהלוח מתרוקן.",
         accent: "#3B4CCA",
         inStock: true,
-        alternativeId: "think-hat-hatul"
     }
 ];
 
@@ -630,13 +605,10 @@ const REQUIRED_QUESTION_POINTS = 20;
 const CUSTOMER_QUESTION_POINTS = (100 - REQUIRED_QUESTION_POINTS) / simulationScenarios.length;
 
 const learningUnitState = {
-    visitedCategories: new Set(),
-    completedScenarios: new Set(),
     simulationAnswers: {},
     simulationAttempts: {},
     simulationSummary: null,
     simulationFinished: false,
-    takeawayAnswers: null,
     interactionIndices: new Map(),
     finalScoreSaved: false
 };
@@ -657,7 +629,6 @@ document.addEventListener("DOMContentLoaded", function () {
     initNavigationPawn();
     initCategoryTabs();
     const activeCategoryTab = document.querySelector('.category-tab-btn[aria-selected="true"]');
-    learningUnitState.visitedCategories.add(activeCategoryTab.dataset.category);
     renderCategorySection(activeCategoryTab.dataset.category);
 
     initHotspots();
@@ -972,7 +943,6 @@ function initCategoryTabs() {
                 panel.setAttribute("aria-labelledby", selectedBtn.id);
             }
 
-            learningUnitState.visitedCategories.add(categoryKey);
             renderCategorySection(categoryKey);
         });
     }
@@ -1150,9 +1120,6 @@ function initSimulationSection() {
             }
         }
         document.getElementById("simulationResultExplanation").textContent = explanation.join(" ");
-        if (learningUnitState.takeawayAnswers && !learningUnitState.finalScoreSaved) {
-            learningUnitState.takeawayAnswers.participantFit = selected;
-        }
         attemptScormInteractionReport();
         document.getElementById("simulationReplay").hidden = passed;
         renderSimulationProgress();
@@ -1178,7 +1145,6 @@ function initSimulationSection() {
         document.getElementById("retryAssessmentReport").hidden = true;
         document.getElementById("simulationResultTitle").textContent = "";
         document.getElementById("simulationResultExplanation").textContent = "";
-        learningUnitState.completedScenarios.clear();
         learningUnitState.simulationFinished = false;
         currentScenarioIndex = 0;
         renderSimulationScenario(currentScenarioIndex);
@@ -1387,7 +1353,6 @@ function handleSimulationChoice(scenarioIdx, optionIdx) {
     const activeCard = allCards[optionIdx];
     if (chosenOption.isCorrect) {
         activeCard.classList.add("selected-correct");
-        learningUnitState.completedScenarios.add(scenario.id);
     } else {
         activeCard.classList.add("selected-wrong");
     }
@@ -1440,7 +1405,6 @@ function resetLuckyChest() {
 function initTakeawayForm() {
     showFinderStockQuestion();
     const form = document.getElementById("takeawayForm");
-    const demoBtn = document.getElementById("fillDemoMissionBtn");
     form.addEventListener("submit", function (event) {
         event.preventDefault();
         processTakeawaySubmission();
@@ -1472,7 +1436,6 @@ function initTakeawayForm() {
             setTakeawayQuestionError(question, "");
         }
         if (!learningUnitState.finalScoreSaved) {
-            learningUnitState.takeawayAnswers = null;
             const report = document.getElementById("assessmentReport");
             if (report) report.textContent = "";
             const retryButton = document.getElementById("retryAssessmentReport");
@@ -1488,23 +1451,6 @@ function initTakeawayForm() {
         document.getElementById("inputAge").focus();
     });
 
-    demoBtn?.addEventListener("click", function () {
-        // Pre-fills an out-of-stock scenario (Catan: Age 12, 3 players, 60 min, Strategy)
-        // so the user can immediately see full validation + out-of-stock alternative suggestion!
-        document.getElementById("chkAge").checked = true;
-        document.getElementById("chkPlayers").checked = true;
-        document.getElementById("chkDuration").checked = true;
-        document.getElementById("chkCategory").checked = true;
-        document.getElementById("chkBoxColor").checked = false;
-        document.getElementById("chkWeather").checked = false;
-
-        document.getElementById("inputAge").value = "12";
-        document.getElementById("inputPlayers").value = "3";
-        document.getElementById("dur60").checked = true;
-        document.getElementById("catStrategy").checked = true;
-
-        processTakeawaySubmission({ demo: true });
-    });
 }
 
 function validateTakeawayQuestion(question) {
@@ -1562,81 +1508,20 @@ function readTakeawayMatch() {
     };
 }
 
-function processTakeawaySubmission({ demo = false } = {}) {
-    const match = readTakeawayMatch();
-    const questions = document.querySelectorAll("#takeawayForm [data-question]");
+function processTakeawaySubmission() {
     let firstInvalid = null;
-    for (const question of questions) {
+    for (const question of document.querySelectorAll("#takeawayForm [data-question]")) {
         if (question.disabled || question.closest("[hidden]")) continue;
-        if (demo && question.dataset.question === "participant-fit") {
-            setTakeawayQuestionError(question, "");
-        } else {
-            const invalidInput = validateTakeawayQuestion(question);
-            if (!firstInvalid && invalidInput) firstInvalid = invalidInput;
-        }
+        const invalidInput = validateTakeawayQuestion(question);
+        if (!firstInvalid && invalidInput) firstInvalid = invalidInput;
     }
     if (firstInvalid) {
         firstInvalid.closest("[data-question]").scrollIntoView({ block: "start" });
         firstInvalid.focus({ preventScroll: true });
         return;
     }
-
-    const checkedClarifications = Array.from(
-        document.querySelectorAll('input[name="clarifyQuestions"]:checked'),
-        input => input.value
-    );
-    const { criteria, matchResult } = match;
-    if (!criteria) {
-        renderFinderResult(null, matchResult);
-        return;
-    }
-    const { ageNum, playersNum, desiredDuration, desiredCategory } = criteria;
-
-    // 3. Evaluate Question 1 (Multi-select clarification questions) for Correct / Partial / Wrong feedback
-    const requiredCorrectKeys = ["age", "players", "duration", "category"];
-    const distractorKeys = ["boxColor", "weather"];
-
-    let chosenCorrectCount = 0;
-    let chosenDistractorCount = 0;
-
-    for (let i = 0; i < checkedClarifications.length; i++) {
-        const val = checkedClarifications[i];
-        if (requiredCorrectKeys.indexOf(val) !== -1) {
-            chosenCorrectCount++;
-        } else if (distractorKeys.indexOf(val) !== -1) {
-            chosenDistractorCount++;
-        }
-    }
-
-    let clarificationStatus = "correct"; // "correct" | "partial" | "wrong"
-    let calculatedScore = 100;
-
-    if (chosenCorrectCount === 4 && chosenDistractorCount === 0) {
-        clarificationStatus = "correct";
-        calculatedScore = 100;
-    } else if (chosenCorrectCount === 0 && chosenDistractorCount > 0) {
-        clarificationStatus = "wrong";
-        calculatedScore = 30;
-    } else {
-        clarificationStatus = "partial";
-        calculatedScore = 70;
-    }
-
-    if (!demo && !learningUnitState.finalScoreSaved) {
-        learningUnitState.takeawayAnswers = {
-            clarifications: checkedClarifications,
-            age: ageNum,
-            players: playersNum,
-            duration: desiredDuration,
-            category: desiredCategory,
-            clarificationStatus,
-            score: calculatedScore,
-            participantFit: document.querySelector('input[name="participantFit"]:checked')?.value || null
-        };
-        attemptScormInteractionReport();
-    }
-
-    renderFinderResult(criteria, matchResult);
+    const match = readTakeawayMatch();
+    if (match) renderFinderResult(match.criteria, match.matchResult);
 }
 
 /**
@@ -1950,7 +1835,6 @@ function attemptScormInteractionReport() {
 
     rows.push({id: "kubiya.takeaway.participant-fit", type: "choice", response: answer.participantFit,
         correct: "search", result: requiredAnswerProvided ? "correct" : "wrong"});
-
 
     try {
         writeScormInteractions(api, rows, state.interactionIndices);

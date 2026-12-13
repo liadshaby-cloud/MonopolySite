@@ -70,9 +70,6 @@
 }
 
 @media (max-width: 767.98px) {
-    :root {
-        --floating-tools-space: env(safe-area-inset-bottom, 0px);
-    }
 
     .custom-navbar .navbar-layout {
         column-gap: 0.375rem;

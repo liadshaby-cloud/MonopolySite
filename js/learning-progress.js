@@ -56,9 +56,6 @@
             learningUnitState.simulationAttempts = attempts;
             learningUnitState.interactionIndices = new Map((Array.isArray(snapshot.indices) ? snapshot.indices : [])
                 .filter(entry => Array.isArray(entry) && /^kubiya\./.test(entry[0]) && Number.isInteger(entry[1]) && entry[1] >= 0));
-            learningUnitState.completedScenarios = new Set(simulationScenarios
-                .filter(scenario => scenario.options.some(option => option.gameId === answers[scenario.id] && option.isCorrect))
-                .map(scenario => scenario.id));
             const firstUnanswered = simulationScenarios.findIndex(scenario => !answers[scenario.id]);
             currentScenarioIndex = firstUnanswered < 0 ? simulationScenarios.length - 1 : firstUnanswered;
             renderSimulationScenario(currentScenarioIndex);
