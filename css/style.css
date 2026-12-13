@@ -1,2258 +1,1207 @@
-/* Define the following component appearance or responsive behavior. */
 
-/* Define the following component appearance or responsive behavior. */
 :root {
-    /* Set --site-width for the following component. */
     --site-width: 96rem;
-    /* Set --site-gutter for the following component. */
     --site-gutter: clamp(1rem, 2vw, 1.5rem);
-    /* Set --grid-gap for the following component. */
     --grid-gap: clamp(1rem, 1.8vw, 1.75rem);
-    /* Set --section-space for the following component. */
     --section-space: clamp(3rem, 6vw, 6rem);
-    /* Set --section-content-gap for the following component. */
     --section-content-gap: clamp(1.5rem, 3vw, 2.75rem);
-    /* Set --panel-space for the following component. */
     --panel-space: clamp(1.25rem, 3vw, 2.5rem);
-    /* Set --section-heading-size for the following component. */
     --section-heading-size: clamp(1.55rem, calc(2.8vw * var(--unit-text-scale, 1)), 2.15rem);
-    /* Set --card-heading-size for the following component. */
     --card-heading-size: 1.2rem;
-    /* Set --detail-size for the following component. */
     --detail-size: 0.875rem;
-    /* Set --control-height for the following component. */
     --control-height: 2.75rem;
-    /* Set --floating-tools-space for the following component. */
     --floating-tools-space: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 
     /* Core Brand & Surface Colors */
-    /* Set --bg-main for the following component. */
     --bg-main: #F7F7FD;
-    /* Set --bg-alt for the following component. */
     --bg-alt: #EDEDFB;
-    /* Set --surface-white for the following component. */
     --surface-white: #FFFFFF;
-    /* Set --border-subtle for the following component. */
     --border-subtle: #D5D6F1;
-    /* Set --border-strong for the following component. */
     --border-strong: #ACAFE2;
 
     /* Text Colors (WCAG 2.1 AA/AAA Compliant) */
-    /* Set --text-primary for the following component. */
     --text-primary: #252568;
-    /* Set --text-secondary for the following component. */
     --text-secondary: #454578;
-    /* Set --text-muted for the following component. */
     --text-muted: #585882;
 
     /* Primary Brand Accent */
-    /* Set --brand-primary for the following component. */
     --brand-primary: #393CCB;
-    /* Set --brand-primary-hover for the following component. */
     --brand-primary-hover: var(--text-primary);
-    /* Set --brand-primary-soft for the following component. */
     --brand-primary-soft: #EEEEFC;
-    /* Set --brand-accent-gold for the following component. */
     --brand-accent-gold: #FFBF47;
 
     /* Category tints */
-    /* Set --cat-thinking-color for the following component. */
     --cat-thinking-color: var(--brand-primary);
-    /* Set --cat-thinking-bg for the following component. */
     --cat-thinking-bg: #EEEEFC;
-    /* Set --cat-thinking-border for the following component. */
     --cat-thinking-border: #C4C6F0;
 
-    /* Set --cat-coop-color for the following component. */
     --cat-coop-color: #00B9C7;
-    /* Set --cat-coop-bg for the following component. */
     --cat-coop-bg: #E4F8F9;
-    /* Set --cat-coop-border for the following component. */
     --cat-coop-border: #A5E4E9;
 
-    /* Set --cat-speed-color for the following component. */
     --cat-speed-color: #FF7865;
-    /* Set --cat-speed-bg for the following component. */
     --cat-speed-bg: #FFF0ED;
-    /* Set --cat-speed-border for the following component. */
     --cat-speed-border: #FFC6BD;
 
-    /* Set --cat-strategy-color for the following component. */
     --cat-strategy-color: #7657E8;
-    /* Set --cat-strategy-bg for the following component. */
     --cat-strategy-bg: #F1EDFD;
-    /* Set --cat-strategy-border for the following component. */
     --cat-strategy-border: #D6CAF8;
 
     /* Feedback & Validation States */
-    /* Set --state-success-color for the following component. */
     --state-success-color: #15803D;
-    /* Set --state-success-bg for the following component. */
     --state-success-bg: #DCFCE7;
-    /* Set --state-success-border for the following component. */
     --state-success-border: #86EFAC;
 
-    /* Set --state-warning-color for the following component. */
     --state-warning-color: #B45309;
-    /* Set --state-warning-bg for the following component. */
     --state-warning-bg: #FEF3C7;
-    /* Set --state-warning-border for the following component. */
     --state-warning-border: #FDE68A;
 
-    /* Set --state-danger-color for the following component. */
     --state-danger-color: #B91C1C;
-    /* Set --state-danger-bg for the following component. */
     --state-danger-bg: #FEE2E2;
-    /* Set --state-danger-border for the following component. */
     --state-danger-border: #FCA5A5;
 
     /* Layout & Effects */
-    /* Set --radius-sm for the following component. */
     --radius-sm: 10px;
-    /* Set --radius-md for the following component. */
     --radius-md: 16px;
-    /* Set --radius-lg for the following component. */
     --radius-lg: 22px;
-    /* Set --shadow-soft for the following component. */
     --shadow-soft: 0 4px 18px rgba(30, 41, 59, 0.06);
-    /* Set --shadow-hover for the following component. */
     --shadow-hover: 0 10px 26px rgba(37, 37, 104, 0.10);
-    /* Set --transition-fast for the following component. */
     --transition-fast: 0.2s ease-in-out;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Base & Accessibility Styles
    ========================================================================== */
 
-/* Define the following component appearance or responsive behavior. */
 html {
-    /* Set scroll-behavior for the following component. */
     scroll-behavior: smooth;
-    /* Set scroll-padding-top for the following component. */
     scroll-padding-top: calc(var(--unit-nav-height, 72px) + 0.75rem);
-    /* Set scroll-padding-bottom for the following component. */
     scroll-padding-bottom: var(--floating-tools-space);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 html[data-large-text] {
-    /* Set --unit-text-scale for the following component. */
     --unit-text-scale: 1.25;
-    /* Set font-size for the following component. */
     font-size: calc(100% * var(--unit-text-scale));
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 html,
-/* Define the following component appearance or responsive behavior. */
 body,
-/* Define the following component appearance or responsive behavior. */
 button,
-/* Define the following component appearance or responsive behavior. */
 input,
-/* Define the following component appearance or responsive behavior. */
 select,
-/* Define the following component appearance or responsive behavior. */
 textarea {
-    /* Set font-family for the following component. */
     font-family: 'Rubik', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 body {
-    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set line-height for the following component. */
     line-height: 1.6;
-    /* Set overflow-x for the following component. */
     overflow-x: clip;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 img, svg, video, canvas {
-    /* Set max-width for the following component. */
     max-width: 100%;
-    /* Set height for the following component. */
     height: auto;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Ensure Flaticon icons align cleanly */
-/* Define the following component appearance or responsive behavior. */
 .fi {
-    /* Set display for the following component. */
     display: inline-flex;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set justify-content for the following component. */
     justify-content: center;
-    /* Set vertical-align for the following component. */
     vertical-align: middle;
-    /* Set line-height for the following component. */
     line-height: 1;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .max-w-700 {
-    /* Set max-width for the following component. */
     max-width: 720px;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .site-container,
-/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts {
-    /* Set width for the following component. */
     width: calc(100% - var(--site-gutter) - var(--site-gutter));
-    /* Set max-width for the following component. */
     max-width: var(--site-width);
-    /* Set margin-inline for the following component. */
     margin-inline: auto;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .site-section {
-    /* Set padding-block for the following component. */
     padding-block: var(--section-space);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .section-intro {
-    /* Set margin-block-end for the following component. */
     margin-block-end: var(--section-content-gap);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .site-panel {
-    /* Set padding for the following component. */
     padding: var(--panel-space);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .site-grid-gap {
-    /* Set --bs-gutter-x for the following component. */
     --bs-gutter-x: var(--grid-gap);
-    /* Set --bs-gutter-y for the following component. */
     --bs-gutter-y: var(--grid-gap);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .btn,
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .nav-link,
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-toggler {
-    /* Set min-height for the following component. */
     min-height: var(--control-height);
-    /* Set font-size for the following component. */
     font-size: 1rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .btn {
-    /* Set --bs-btn-padding-x for the following component. */
     --bs-btn-padding-x: 1rem;
-    /* Set --bs-btn-padding-y for the following component. */
     --bs-btn-padding-y: 0.55rem;
-    /* Set --bs-btn-font-weight for the following component. */
     --bs-btn-font-weight: 600;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Set main for the following component. */
 main :is(.form-control, .input-group-text) {
-    /* Set min-height for the following component. */
     min-height: var(--control-height);
-    /* Set font-size for the following component. */
     font-size: 1rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Skip link for keyboard navigation */
-/* Define the following component appearance or responsive behavior. */
 .skip-link {
-    /* Set position for the following component. */
     position: absolute;
-    /* Set top for the following component. */
     top: -100px;
-    /* Set right for the following component. */
     right: 16px;
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* Set color for the following component. */
     color: var(--surface-white);
-    /* Set padding for the following component. */
     padding: 10px 18px;
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-sm);
-    /* Set font-weight for the following component. */
     font-weight: 700;
-    /* Set z-index for the following component. */
     z-index: 2000;
-    /* Set text-decoration for the following component. */
     text-decoration: none;
-    /* Set transition for the following component. */
     transition: top var(--transition-fast);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .skip-link:focus {
-    /* Set top for the following component. */
     top: 12px;
-    /* Set outline for the following component. */
     outline: 3px solid var(--brand-accent-gold);
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Visible Focus Ring for Keyboard Accessibility (WCAG 2.1) */
-/* Set a for the following component. */
 a:focus-visible,
-/* Set button for the following component. */
 button:focus-visible,
-/* Set summary for the following component. */
 summary:focus-visible,
-/* Define the following component appearance or responsive behavior. */
 .btn-check:focus-visible + label,
-/* Set input for the following component. */
 input:focus-visible,
-/* Define the following component appearance or responsive behavior. */
 .flip-card-trigger:focus-visible,
-/* Define the following component appearance or responsive behavior. */
 [role="button"]:focus-visible,
-/* Define the following component appearance or responsive behavior. */
 [role="radio"]:focus-visible {
-    /* Set outline for the following component. */
     outline: 3px solid var(--brand-primary) !important;
-    /* Set outline-offset for the following component. */
     outline-offset: 2px;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Navigation Bar & Header
    ========================================================================== */
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar {
-    /* Set background-color for the following component. */
     background-color: rgba(255, 255, 255, 0.96);
-    /* Set backdrop-filter for the following component. */
     backdrop-filter: blur(10px);
-    /* Set border-bottom for the following component. */
     border-bottom: 3px solid var(--brand-primary);
-    /* Set padding-top for the following component. */
     padding-top: 0.65rem;
-    /* Set padding-bottom for the following component. */
     padding-bottom: 0.65rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-layout {
-    /* Set max-width for the following component. */
     max-width: var(--site-width);
-    /* Set column-gap for the following component. */
     column-gap: clamp(0.75rem, 2vw, 1.75rem);
-    /* Set row-gap for the following component. */
     row-gap: 0.65rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-brand {
-    /* Set padding-block for the following component. */
     padding-block: 0;
-    /* Set margin-inline for the following component. */
     margin-inline: 0;
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .brand-cube-icon {
-    /* Set flex-shrink for the following component. */
     flex-shrink: 0;
-    /* Set filter for the following component. */
     filter: url("#brand-shelf-palette");
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .brand-palette-filter {
-    /* Set position for the following component. */
     position: absolute;
-    /* Set pointer-events for the following component. */
     pointer-events: none;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .brand-title {
-    /* Set font-size for the following component. */
     font-size: 1.7rem;
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set line-height for the following component. */
     line-height: 1;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .brand-subtitle {
-    /* Set font-size for the following component. */
     font-size: 0.8rem;
-    /* Set font-weight for the following component. */
     font-weight: 500;
-    /* Set line-height for the following component. */
     line-height: 1.25;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-nav {
-    /* Set gap for the following component. */
     gap: 0.5rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .navbar-nav .nav-link {
-    /* Set display for the following component. */
     display: flex;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* Set font-weight for the following component. */
     font-weight: 600;
-    /* Set line-height for the following component. */
     line-height: 1.35;
-    /* Set padding for the following component. */
     padding: 0.55rem 0.85rem;
-    /* Set border-radius for the following component. */
-    border-radius: var(--radius-sm);
-    /* Set transition for the following component. */
     transition: background-color var(--transition-fast), color var(--transition-fast);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .nav-link:hover {
-    /* Set color for the following component. */
     color: var(--brand-primary);
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary-soft);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-navbar .nav-link.active {
-    /* Set color for the following component. */
     color: var(--surface-white);
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (min-width: 992px) {
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-collapse {
-        /* Set min-width for the following component. */
         min-width: 0;
-        /* Set border-inline-start for the following component. */
         border-inline-start: 1px solid var(--border-subtle);
-        /* Set padding-inline-start for the following component. */
         padding-inline-start: clamp(0.75rem, 2vw, 1.75rem);
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-nav {
-        /* Set justify-content for the following component. */
         justify-content: space-between;
-        /* Set align-items for the following component. */
         align-items: stretch;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .nav-link {
-        /* Set height for the following component. */
         height: 100%;
-        /* Set justify-content for the following component. */
         justify-content: center;
-        /* Set text-align for the following component. */
         text-align: center;
-    /* Define the following component appearance or responsive behavior. */
     }
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Hero Section & Section Headers
    ========================================================================== */
 
-/* Define the following component appearance or responsive behavior. */
 .hero-banner {
-    /* Set position for the following component. */
     position: relative;
-    /* Set overflow for the following component. */
     overflow: hidden;
-    /* Set background-color for the following component. */
     background-color: #E5E8FA;
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-layout {
-    /* Set position for the following component. */
     position: relative;
-    /* Set padding-block for the following component. */
     padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(3.25rem, 5.5vw, 4.75rem);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-copy {
-    /* Set max-width for the following component. */
     max-width: 46rem;
-    /* Set text-align for the following component. */
-    text-align: start;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes {
-    /* Set position for the following component. */
     position: absolute;
-    /* Set inset for the following component. */
     inset: 0;
-    /* Set pointer-events for the following component. */
     pointer-events: none;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes::before,
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes::after,
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes > span {
-    /* Set position for the following component. */
     position: absolute;
-    /* Set content for the following component. */
     content: "";
-    /* Set width for the following component. */
     width: clamp(9rem, 26vw, 24rem);
-    /* Set aspect-ratio for the following component. */
     aspect-ratio: 1;
-    /* Set border-radius for the following component. */
     border-radius: 24%;
-    /* Set transform for the following component. */
     transform: rotate(42deg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes::before {
-    /* Set background-color for the following component. */
     background-color: var(--cat-coop-color);
-    /* Set top for the following component. */
     top: calc(clamp(9rem, 26vw, 24rem) * -0.65);
-    /* Set left for the following component. */
     left: -9%;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes::after {
-    /* Set background-color for the following component. */
     background-color: var(--cat-speed-color);
-    /* Set bottom for the following component. */
     bottom: calc(clamp(9rem, 26vw, 24rem) * -0.68);
-    /* Set left for the following component. */
     left: -8%;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shapes > span {
-    /* Set background-color for the following component. */
     background-color: #FFCB22;
-    /* Set right for the following component. */
     right: -14%;
-    /* Set bottom for the following component. */
     bottom: -10%;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-banner .custom-btn-primary {
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set background-color for the following component. */
-    background-color: #FFCB22;
-    /* Set border-color for the following component. */
     border-color: #FFCB22;
-    /* Set border-radius for the following component. */
-    border-radius: 999px;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-banner .custom-btn-primary:hover,
-/* Define the following component appearance or responsive behavior. */
 .hero-banner .custom-btn-primary:focus-visible {
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set border-color for the following component. */
     border-color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-title {
-    /* Set font-size for the following component. */
     font-size: clamp(1.65rem, calc(2.6vw * var(--unit-text-scale, 1)), 2.5rem);
-    /* Set text-wrap for the following component. */
-    text-wrap: balance;
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set line-height for the following component. */
-    line-height: 1.15;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-lead {
-    /* Set font-size for the following component. */
     font-size: 1.1rem;
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts {
-    /* Set position for the following component. */
     position: relative;
-    /* Set display for the following component. */
     display: grid;
-    /* Set grid-template-columns for the following component. */
     grid-template-columns: repeat(3, 1fr);
-    /* Set margin-block for the following component. */
     margin-block: -1.5rem 1.25rem;
-    /* Set padding for the following component. */
     padding: 0.95rem 0;
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-soft);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts a {
-    /* Set display for the following component. */
     display: flex;
-    /* Set justify-content for the following component. */
     justify-content: center;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set gap for the following component. */
     gap: 0.6rem;
-    /* Set padding for the following component. */
     padding: 0.25rem 0.55rem;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set text-align for the following component. */
     text-align: center;
-    /* Set text-decoration for the following component. */
     text-decoration: none;
-    /* Set font-weight for the following component. */
     font-weight: 700;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts a + a {
-    /* Set border-inline-start for the following component. */
     border-inline-start: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts i {
-    /* Set color for the following component. */
     color: var(--brand-primary);
-    /* Set font-size for the following component. */
     font-size: 1.45rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hero-shortcuts a:hover {
-    /* Set text-decoration for the following component. */
     text-decoration: underline;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (max-width: 575.98px) {
-    /* Define the following component appearance or responsive behavior. */
     .hero-shapes::before {
-        /* Set top for the following component. */
         top: -5rem;
-        /* Set left for the following component. */
         left: -6rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .hero-shapes::after {
-        /* Set bottom for the following component. */
         bottom: -5.5rem;
-        /* Set left for the following component. */
         left: -6.25rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .hero-shapes > span {
-        /* Set right for the following component. */
         right: -7rem;
-        /* Set bottom for the following component. */
         bottom: -2rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .hero-shortcuts a {
-        /* Set flex-direction for the following component. */
         flex-direction: column;
-        /* Set font-size for the following component. */
         font-size: 0.8rem;
-    /* Define the following component appearance or responsive behavior. */
     }
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .section-title {
-    /* Set font-size for the following component. */
     font-size: var(--section-heading-size);
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .section-alt {
-    /* Set background-color for the following component. */
     background-color: var(--bg-alt);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .btn-outline-primary {
-    /* Set --bs-btn-color for the following component. */
     --bs-btn-color: var(--brand-primary);
-    /* Set --bs-btn-border-color for the following component. */
     --bs-btn-border-color: var(--brand-primary);
-    /* Set --bs-btn-hover-bg for the following component. */
     --bs-btn-hover-bg: var(--brand-primary);
-    /* Set --bs-btn-hover-border-color for the following component. */
     --bs-btn-hover-border-color: var(--brand-primary);
-    /* Set --bs-btn-active-bg for the following component. */
     --bs-btn-active-bg: var(--brand-primary-hover);
-    /* Set --bs-btn-active-border-color for the following component. */
     --bs-btn-active-border-color: var(--brand-primary-hover);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-btn-primary {
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* Set font-weight for the following component. */
     font-weight: 700;
-    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* Set transition for the following component. */
     transition: all var(--transition-fast);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-btn-primary:hover {
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary-hover);
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary-hover);
-    /* Set transform for the following component. */
     transform: translateY(-2px);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
-/* Define the following component appearance or responsive behavior. */
 .criteria-showcase-card {
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-lg);
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-soft);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .criterion-item {
-    /* Set border for the following component. */
     border: 1px solid transparent;
-    /* Set transition for the following component. */
     transition: transform var(--transition-fast);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .criterion-item:hover {
-    /* Set transform for the following component. */
     transform: translateX(-4px);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .criterion-age {
-    /* Set background-color for the following component. */
     background-color: var(--cat-thinking-bg);
-    /* Set border-color for the following component. */
     border-color: var(--cat-thinking-border);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .criterion-players {
-    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-    /* Set border-color for the following component. */
     border-color: var(--cat-coop-border);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .criterion-time {
-    /* Set background-color for the following component. */
     background-color: var(--cat-speed-bg);
-    /* Set border-color for the following component. */
     border-color: var(--cat-speed-border);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .criterion-icon {
-    /* Set font-size for the following component. */
     font-size: 1.5rem;
-    /* Set width for the following component. */
     width: 48px;
-    /* Set height for the following component. */
     height: 48px;
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set color for the following component. */
     color: var(--brand-primary);
-    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* Set display for the following component. */
     display: flex;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set justify-content for the following component. */
     justify-content: center;
-    /* Set flex-shrink for the following component. */
     flex-shrink: 0;
-    /* Set box-shadow for the following component. */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Section 2: On The Shelves (Category Tabs, Inline Header & 3D Flip Cards)
    ========================================================================== */
 
-/* Define the following component appearance or responsive behavior. */
 .category-tabs-wrapper {
-    /* Set display for the following component. */
     display: grid;
-    /* Set grid-template-columns for the following component. */
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    /* Set gap for the following component. */
     gap: var(--grid-gap);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn {
-    /* Set min-height for the following component. */
     min-height: clamp(7rem, 11vw, 10rem);
-    /* Set padding for the following component. */
     padding: 0.75rem 0.5rem;
-    /* Set display for the following component. */
     display: flex;
-    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set justify-content for the following component. */
     justify-content: center;
-    /* Set gap for the following component. */
     gap: clamp(0.45rem, 0.9vw, 0.75rem);
-    /* Set background-color for the following component. */
     background-color: #FFB900;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set border for the following component. */
     border: 2px solid transparent;
-    /* Set border-radius for the following component. */
     border-radius: clamp(1rem, 2vw, 1.8rem);
-    /* Set cursor for the following component. */
     cursor: pointer;
-    /* Set transition for the following component. */
     transition: background-color var(--transition-fast);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn:hover {
-    /* Set background-color for the following component. */
     background-color: #F5AE00;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn .tab-icon {
-    /* Set display for the following component. */
     display: grid;
-    /* Set place-items for the following component. */
     place-items: center;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn .tab-icon svg {
-    /* Set width for the following component. */
     width: clamp(2.25rem, 4vw, 3.75rem);
-    /* Set height for the following component. */
     height: clamp(2.25rem, 4vw, 3.75rem);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn .tab-label {
-    /* Set font-weight for the following component. */
-    font-weight: 800;
-    /* Set font-size for the following component. */
     font-size: clamp(0.95rem, calc(1.5vw * var(--unit-text-scale, 1)), 1.4rem);
-    /* Set line-height for the following component. */
     line-height: 1.2;
-    /* Set overflow-wrap for the following component. */
     overflow-wrap: anywhere;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .tab-selection-label {
-    /* Set visibility for the following component. */
     visibility: hidden;
-    /* Set padding for the following component. */
     padding: 0.15em 0.6em;
-    /* Set border-radius for the following component. */
     border-radius: 999px;
-    /* Set background for the following component. */
     background: var(--surface-white);
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set font-size for the following component. */
     font-size: 0.875rem;
-    /* Set font-weight for the following component. */
     font-weight: 700;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn[aria-selected="true"] {
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* Set color for the following component. */
     color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .category-tab-btn[aria-selected="true"] .tab-selection-label {
-    /* Set visibility for the following component. */
     visibility: visible;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Inline Category Header (Integrated directly into page, no box/card) */
-/* Define the following component appearance or responsive behavior. */
 .category-inline-header {
-    /* Set padding for the following component. */
     padding: 0.5rem 0;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* 3D Flip Card Component for the 20 Games */
-/* Define the following component appearance or responsive behavior. */
 #gamesCardsContainer > .col,
-/* Define the following component appearance or responsive behavior. */
 .flip-card-scene {
-    /* Set display for the following component. */
     display: grid;
-    /* Set grid-template-columns for the following component. */
     grid-template-columns: minmax(0, 1fr);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-scene {
-    /* Set perspective for the following component. */
     perspective: 1000px;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-trigger {
-    /* Set display for the following component. */
     display: grid;
-    /* Set grid-template-columns for the following component. */
     grid-template-columns: minmax(0, 1fr);
-    /* Set width for the following component. */
     width: 100%;
-    /* Set transform-style for the following component. */
     transform-style: preserve-3d;
-    /* Set transition for the following component. */
     transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-    /* Set cursor for the following component. */
     cursor: pointer;
-    /* Set border-radius for the following component. */
-    border-radius: var(--radius-md);
-    /* Set border for the following component. */
     border: none;
-    /* Set background for the following component. */
     background: transparent;
-    /* Set padding for the following component. */
     padding: 0;
-    /* Set text-align for the following component. */
     text-align: inherit;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Flip on click / keyboard toggle */
-/* Define the following component appearance or responsive behavior. */
 .flip-card-trigger.is-flipped {
-    /* Set transform for the following component. */
     transform: rotateY(180deg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-face {
-    /* Set grid-area for the following component. */
     grid-area: 1 / 1;
-    /* Set min-width for the following component. */
     min-width: 0;
-    /* Set backface-visibility for the following component. */
     backface-visibility: hidden;
-    /* Set -webkit-backface-visibility for the following component. */
     -webkit-backface-visibility: hidden;
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set border for the following component. */
     border: 1.5px solid var(--border-subtle);
-    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-soft);
-    /* Set padding for the following component. */
     padding: 1rem;
-    /* Set gap for the following component. */
     gap: 0.75rem;
-    /* Set display for the following component. */
     display: flex;
-    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* Set justify-content for the following component. */
     justify-content: space-between;
-    /* Set overflow for the following component. */
     overflow: hidden;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Front Face: Game Photo + Game Title */
-/* Define the following component appearance or responsive behavior. */
 .flip-card-front {
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set text-align for the following component. */
     text-align: center;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-img-wrapper {
-    /* Set width for the following component. */
     width: 100%;
-    /* Set height for the following component. */
-    height: 12.125rem;
-    /* Set display for the following component. */
     display: grid;
-    /* Set place-items for the following component. */
     place-items: center;
-    /* Set flex-shrink for the following component. */
     flex-shrink: 0;
-    /* Set padding for the following component. */
-    padding: 0.5rem;
-    /* Set border for the following component. */
-    border: 1px solid var(--border-subtle);
-    /* Set border-radius for the following component. */
-    border-radius: 12px;
-    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-img {
-    /* Set width for the following component. */
-    width: min(100%, 9rem);
-    /* Set height for the following component. */
-    height: 11rem;
-    /* Set object-fit for the following component. */
-    object-fit: contain;
-    /* Set border-radius for the following component. */
-    border-radius: 10px;
-    /* Set display for the following component. */
     display: block;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-title {
-    /* Set font-size for the following component. */
     font-size: var(--card-heading-size);
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set margin-bottom for the following component. */
     margin-bottom: 0.25rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-hint {
-    /* Set font-size for the following component. */
     font-size: var(--detail-size);
-    /* Set color for the following component. */
     color: var(--text-muted);
-    /* Set display for the following component. */
     display: inline-flex;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set gap for the following component. */
     gap: 0.3rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Back Face: Short Description + Age, Players & Duration */
-/* Define the following component appearance or responsive behavior. */
 .flip-card-back {
-    /* Set transform for the following component. */
     transform: rotateY(180deg);
-    /* Set text-align for the following component. */
     text-align: right;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-cooperative {
-    /* Set border-color for the following component. */
     border-color: var(--cat-coop-color);
-    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-strategy {
-    /* Set border-color for the following component. */
     border-color: var(--cat-strategy-color);
-    /* Set background-color for the following component. */
     background-color: var(--cat-strategy-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-speed {
-    /* Set border-color for the following component. */
     border-color: var(--cat-speed-color);
-    /* Set background-color for the following component. */
     background-color: var(--cat-speed-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-card-back.theme-thinking {
-    /* Set border-color for the following component. */
     border-color: var(--cat-thinking-color);
-    /* Set background-color for the following component. */
     background-color: var(--cat-thinking-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-back-title {
-    /* Set font-size for the following component. */
     font-size: var(--card-heading-size);
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set border-bottom for the following component. */
     border-bottom: 1px solid var(--border-subtle);
-    /* Set padding-bottom for the following component. */
     padding-bottom: 0.4rem;
-    /* Set margin-bottom for the following component. */
     margin-bottom: 0.5rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-back-desc {
-    /* Set font-size for the following component. */
     font-size: 1rem;
-    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* Set line-height for the following component. */
     line-height: 1.45;
-    /* Set margin-bottom for the following component. */
     margin-bottom: 0.6rem;
-    /* Set flex-grow for the following component. */
     flex-grow: 1;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .flip-back-metrics {
-    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* Set padding for the following component. */
     padding: 0.55rem 0.65rem;
-    /* Set font-size for the following component. */
     font-size: 0.95rem;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set display for the following component. */
     display: flex;
-    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* Set gap for the following component. */
-    gap: 0.25rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Section 3: Box Secret (Interactive Hotspot)
    ========================================================================== */
 
-/* Define the following component appearance or responsive behavior. */
 #box-secret {
-    /* Set background for the following component. */
     background:
-        /* Define the following component appearance or responsive behavior. */
         radial-gradient(ellipse 15rem 11rem at 0 0, #FFCB22 99%, transparent),
-        /* Define the following component appearance or responsive behavior. */
         radial-gradient(ellipse 12rem 9rem at 0 100%, var(--cat-coop-color) 99%, transparent),
-        /* Define the following component appearance or responsive behavior. */
         radial-gradient(ellipse 14rem 9rem at 100% 100%, var(--cat-speed-color) 99%, transparent),
-        /* Define the following component appearance or responsive behavior. */
         #E9EEFB;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .game-box-visual {
-    /* Set position for the following component. */
     position: relative;
-    /* Set width for the following component. */
     width: min(100%, 740px);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .game-box-visual img {
-    /* Set display for the following component. */
     display: block;
-    /* Set width for the following component. */
     width: 100%;
-    /* Set height for the following component. */
     height: auto;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hotspot-pin {
-    /* Set display for the following component. */
     display: grid;
-    /* Set place-items for the following component. */
     place-items: center;
-    /* Set width for the following component. */
     width: max(44px, 2.5rem);
-    /* Set height for the following component. */
     height: max(44px, 2.5rem);
-    /* Set padding for the following component. */
     padding: 0;
-    /* Set border for the following component. */
     border: 3px solid var(--surface-white);
-    /* Set border-radius for the following component. */
     border-radius: 50%;
-    /* Set background-color for the following component. */
     background-color: #FFCB22;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set position for the following component. */
     position: absolute;
-    /* Set transform for the following component. */
     transform: translate(-50%, -50%);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hotspot-pin-1 { left: 69.3%; top: 85%; }
-/* Define the following component appearance or responsive behavior. */
 .hotspot-pin-2 { left: 58.4%; top: 85%; }
-/* Define the following component appearance or responsive behavior. */
 .hotspot-pin-3 { left: 47.9%; top: 85%; }
 
-/* Define the following component appearance or responsive behavior. */
 .hotspot-pin:hover {
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* Set color for the following component. */
     color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (max-width: 519.98px) {
-    /* Define the following component appearance or responsive behavior. */
     .hotspot-pin-1 { left: 74%; }
-    /* Define the following component appearance or responsive behavior. */
     .hotspot-pin-2 { top: 80%; }
-    /* Define the following component appearance or responsive behavior. */
     .hotspot-pin-3 { left: 43%; }
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hotspot-detail {
-    /* Set --crop-left for the following component. */
     --crop-left: 493;
-    /* Set --crop-top for the following component. */
     --crop-top: 1171;
-    /* Set --crop-width for the following component. */
     --crop-width: 380;
-    /* Set --crop-height for the following component. */
     --crop-height: 153;
-    /* Set aspect-ratio for the following component. */
     aspect-ratio: var(--crop-width) / var(--crop-height);
-    /* Set margin-inline for the following component. */
     margin-inline: auto;
-    /* Set background for the following component. */
     background: url("../assets/images/games/monopoly-deal-box.jpg") no-repeat;
     /* Crop to the three printed symbols as one strip. */
-    /* Set background-size for the following component. */
     background-size: calc(114900% / var(--crop-width)) auto;
-    /* Set background-position for the following component. */
     background-position:
-        /* Define the following component appearance or responsive behavior. */
         calc(100% * var(--crop-left) / (1149 - var(--crop-width)))
-        /* Define the following component appearance or responsive behavior. */
         calc(100% * var(--crop-top) / (1369 - var(--crop-height)));
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .hotspot-explanation {
-    /* Set display for the following component. */
     display: grid;
-    /* Set gap for the following component. */
     gap: 0.5rem;
-    /* Set padding-inline-start for the following component. */
     padding-inline-start: 1.35em;
-    /* Set text-align for the following component. */
     text-align: start;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .floating-tools {
-    /* Set position for the following component. */
     position: fixed;
-    /* Set inset-block-end for the following component. */
     inset-block-end: calc(0.85rem + env(safe-area-inset-bottom, 0px));
-    /* Set inset-inline-end for the following component. */
     inset-inline-end: calc(0.85rem + env(safe-area-inset-left, 0px));
-    /* Set z-index for the following component. */
     z-index: 1035;
-    /* Set display for the following component. */
     display: flex;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set gap for the following component. */
     gap: 0.5rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .floating-tool {
-    /* Set display for the following component. */
     display: grid;
-    /* Set place-items for the following component. */
     place-items: center;
-    /* Set inline-size for the following component. */
     inline-size: max(64px, 4rem);
-    /* Set block-size for the following component. */
     block-size: max(64px, 4rem);
-    /* Set padding for the following component. */
     padding: 0;
-    /* Set border for the following component. */
     border: 2px solid var(--surface-white);
-    /* Set border-radius for the following component. */
     border-radius: 50%;
-    /* Set box-shadow for the following component. */
     box-shadow: 0 3px 12px rgb(37 37 104 / 25%);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
-.floating-tool-accessibility {
-    /* Set background for the following component. */
-    background: var(--brand-primary);
-    /* Set color for the following component. */
-    color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
-}
-
-/* Define the following component appearance or responsive behavior. */
-.floating-tool-accessibility:hover {
-    /* Set background for the following component. */
-    background: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
-}
-
-/* Define the following component appearance or responsive behavior. */
 .floating-tool-glossary {
-    /* Set border for the following component. */
     border: 0;
-    /* Set border-radius for the following component. */
     border-radius: 0.6rem;
-    /* Set background for the following component. */
     background: transparent;
-    /* Set box-shadow for the following component. */
-    box-shadow: none;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .glossary-image-filter {
-    /* Set position for the following component. */
     position: absolute;
-    /* Set pointer-events for the following component. */
     pointer-events: none;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .floating-tool-glossary img {
-    /* Set display for the following component. */
     display: block;
-    /* Set width for the following component. */
     width: auto;
-    /* Set height for the following component. */
     height: 3.65rem;
-    /* Set filter for the following component. */
     filter: none;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog #unitTextSize[aria-pressed="true"] {
-    /* Set color for the following component. */
     color: var(--surface-white);
-    /* Set background for the following component. */
     background: var(--brand-primary);
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog,
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog {
-    /* Set width for the following component. */
     width: min(25rem, calc(100% - 2rem));
-    /* Set padding for the following component. */
     padding: 1.5rem;
-    /* Set text-align for the following component. */
     text-align: center;
-    /* Set background for the following component. */
     background: var(--surface-white);
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog::backdrop,
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog::backdrop {
-    /* Set background for the following component. */
     background: rgba(37, 37, 104, 0.55);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog {
-    /* Set width for the following component. */
     width: min(23rem, calc(100% - 2rem));
-    /* Set padding for the following component. */
     padding: 2.75rem 2rem 2rem;
-    /* Set text-align for the following component. */
     text-align: center;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog-header {
-    /* Set display for the following component. */
     display: block;
-    /* Set padding-inline for the following component. */
     padding-inline: 1.5rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog-header form {
-    /* Set margin for the following component. */
     margin: 0;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog .dialog-close,
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog .dialog-close {
-    /* Set inset-inline-start for the following component. */
     inset-inline-start: 0.5rem;
-    /* Set inset-inline-end for the following component. */
     inset-inline-end: auto;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .accessibility-dialog #unitTextSize {
-    /* Set min-inline-size for the following component. */
     min-inline-size: 10rem;
-    /* Set min-block-size for the following component. */
     min-block-size: 2.75rem;
-    /* Set padding for the following component. */
     padding: 0.6rem 1.25rem;
-    /* Set font-size for the following component. */
     font-size: 1.05rem;
-    /* Set font-weight for the following component. */
     font-weight: 600;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog {
-    /* Set width for the following component. */
     width: min(34rem, calc(100% - 1rem));
-    /* Set max-height for the following component. */
     max-height: calc(100dvh - 1rem);
-    /* Set text-align for the following component. */
     text-align: start;
-    /* Set overscroll-behavior for the following component. */
     overscroll-behavior: contain;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog details {
-    /* Set border-top for the following component. */
     border-top: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog summary {
-    /* Set padding for the following component. */
     padding: 0.65rem 0.4rem;
-    /* Set min-height for the following component. */
     min-height: var(--control-height);
-    /* Set font-weight for the following component. */
     font-weight: 600;
-    /* Set cursor for the following component. */
     cursor: pointer;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .glossary-dialog details p {
-    /* Set margin for the following component. */
     margin: 0 0.4rem 0.75rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .simulation-feedback-box:not(:empty) {
-    /* Set margin-block-start for the following component. */
     margin-block-start: 1.5rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* ==========================================================================
-   Section 4: Client Simulation (Matches User Attached Screenshot)
-   ========================================================================== */
-
-/* Define the following component appearance or responsive behavior. */
-.simulation-stage-card {
-    /* Set border for the following component. */
-    border: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
-}
-
-/* Define the following component appearance or responsive behavior. */
 .customer-label {
-    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* Set font-size for the following component. */
     font-size: 1.05rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .customer-quote-text {
-    /* Set font-size for the following component. */
     font-size: clamp(1.15rem, calc(2.2vw * var(--unit-text-scale, 1)), 1.45rem);
-    /* Set font-weight for the following component. */
     font-weight: 500;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* Set padding for the following component. */
     padding: 1rem 1.25rem;
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set border-right for the following component. */
     border-right: 5px solid var(--brand-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Simulation Option Card (Exact layout from screenshot) */
-/* Define the following component appearance or responsive behavior. */
 .sim-option-card {
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set border for the following component. */
     border: 2px solid var(--border-subtle);
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set padding for the following component. */
     padding: 0.85rem;
-    /* Set cursor for the following component. */
     cursor: pointer;
-    /* Set width for the following component. */
     width: 100%;
-    /* Set text-align for the following component. */
     text-align: center;
-    /* Set transition for the following component. */
     transition: all var(--transition-fast);
-    /* Set display for the following component. */
     display: flex;
-    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* Set justify-content for the following component. */
     justify-content: space-between;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-option-card:hover {
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* Set transform for the following component. */
     transform: translateY(-3px);
-    /* Set box-shadow for the following component. */
     box-shadow: var(--shadow-hover);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-option-card.selected-correct {
-    /* Set border-color for the following component. */
     border-color: var(--state-success-color);
-    /* Set background-color for the following component. */
     background-color: #F8FFF9;
-    /* Set box-shadow for the following component. */
     box-shadow: 0 0 0 3px var(--state-success-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-option-card.selected-wrong {
-    /* Set border-color for the following component. */
     border-color: var(--state-danger-color);
-    /* Set background-color for the following component. */
     background-color: #FFF9F9;
-    /* Set box-shadow for the following component. */
     box-shadow: 0 0 0 3px var(--state-danger-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-banner {
-    /* Set border-radius for the following component. */
     border-radius: 12px;
-    /* Set padding for the following component. */
     padding: 1.15rem 0.85rem;
-    /* Set margin-bottom for the following component. */
     margin-bottom: 1rem;
-    /* Set display for the following component. */
     display: flex;
-    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* Set align-items for the following component. */
     align-items: center;
-    /* Set gap for the following component. */
     gap: 0.45rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-blue {
-    /* Set background-color for the following component. */
     background-color: var(--cat-thinking-bg);
-    /* Set color for the following component. */
     color: var(--cat-thinking-color);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-green {
-    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-orange {
-    /* Set background-color for the following component. */
     background-color: var(--cat-speed-bg);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-banner.banner-purple {
-    /* Set background-color for the following component. */
     background-color: var(--cat-strategy-bg);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-photo {
-    /* Set width for the following component. */
     width: 100%;
-    /* Set height for the following component. */
     height: 110px;
-    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* Set border-radius for the following component. */
     border-radius: 10px;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-title {
-    /* Set font-size for the following component. */
     font-size: var(--card-heading-size);
-    /* Set font-weight for the following component. */
     font-weight: 800;
-    /* Set color for the following component. */
     color: var(--text-primary);
-    /* Set margin for the following component. */
     margin: 0;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-card-subtitle {
-    /* Set font-size for the following component. */
     font-size: 0.8rem;
-    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* Set font-weight for the following component. */
     font-weight: 600;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-metrics-list {
-    /* Set list-style for the following component. */
     list-style: none;
-    /* Set padding for the following component. */
     padding: 0;
-    /* Set margin for the following component. */
     margin: 0;
-    /* Set display for the following component. */
     display: flex;
-    /* Set flex-direction for the following component. */
     flex-direction: column;
-    /* Set gap for the following component. */
     gap: 0.5rem;
-    /* Set color for the following component. */
     color: var(--text-secondary);
-    /* Set font-size for the following component. */
     font-size: 1rem;
-    /* Set font-weight for the following component. */
     font-weight: 500;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-feedback-alert {
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set padding for the following component. */
     padding: 1.25rem;
-    /* Set border for the following component. */
     border: 1.5px solid transparent;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-feedback-alert.feedback-correct {
-    /* Set background-color for the following component. */
     background-color: var(--state-success-bg);
-    /* Set border-color for the following component. */
     border-color: var(--state-success-border);
-    /* Set color for the following component. */
     color: #064E3B;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .sim-feedback-alert.feedback-wrong {
-    /* Set background-color for the following component. */
     background-color: var(--state-danger-bg);
-    /* Set border-color for the following component. */
     border-color: var(--state-danger-border);
-    /* Set color for the following component. */
     color: #7F1D1D;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
-
-/* Define the following component appearance or responsive behavior. */
 .takeaway-form-card,
-/* Define the following component appearance or responsive behavior. */
 .takeaway-result-panel {
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .mission-prompt-box {
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary-soft);
-    /* Set border-right for the following component. */
     border-right: 4px solid var(--brand-primary);
-    /* Set color for the following component. */
     color: var(--text-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .form-section-box {
-    /* Set background-color for the following component. */
     background-color: var(--bg-main);
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .question-error {
-    /* Set color for the following component. */
     color: var(--state-danger-color);
-    /* Set font-weight for the following component. */
     font-weight: 600;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 [data-question]:has(.question-error:not([hidden])),
-/* Define the following component appearance or responsive behavior. */
 [data-question] .form-control[aria-invalid="true"] {
-    /* Set border-color for the following component. */
     border-color: var(--state-danger-color);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-check-card {
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-sm);
-    /* Set padding for the following component. */
     padding: 0.6rem 2rem 0.6rem 0.75rem;
-    /* Set transition for the following component. */
     transition: border-color var(--transition-fast);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .custom-check-card:hover {
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .radio-pill-label {
-    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* Set font-weight for the following component. */
     font-weight: 600;
-    /* Set padding for the following component. */
     padding: 0.6rem 0.5rem;
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .btn-check:checked + .radio-pill-label {
-    /* Set background-color for the following component. */
     background-color: var(--brand-primary);
-    /* Set border-color for the following component. */
     border-color: var(--brand-primary);
-    /* Set color for the following component. */
     color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .empty-state-icon {
-    /* Set font-size for the following component. */
     font-size: 2.5rem;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Validation & Feedback Boxes in Result Panel */
-/* Define the following component appearance or responsive behavior. */
 .assessment-status-box {
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set padding for the following component. */
     padding: 1rem 1.15rem;
-    /* Set margin-bottom for the following component. */
     margin-bottom: 1rem;
-    /* Set border for the following component. */
     border: 1.5px solid transparent;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .status-complete-success {
-    /* Set background-color for the following component. */
     background-color: var(--state-success-bg);
-    /* Set border-color for the following component. */
     border-color: var(--state-success-border);
-    /* Set color for the following component. */
     color: #064E3B;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .status-partial {
-    /* Set background-color for the following component. */
     background-color: var(--state-warning-bg);
-    /* Set border-color for the following component. */
     border-color: var(--state-warning-border);
-    /* Set color for the following component. */
     color: #78350F;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .status-error {
-    /* Set background-color for the following component. */
     background-color: var(--state-danger-bg);
-    /* Set border-color for the following component. */
     border-color: var(--state-danger-border);
-    /* Set color for the following component. */
     color: #7F1D1D;
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Matched Game Result Card */
-/* Define the following component appearance or responsive behavior. */
 .matched-game-card {
-    /* Set border for the following component. */
     border: 2px solid var(--border-subtle);
-    /* Set border-radius for the following component. */
     border-radius: var(--radius-md);
-    /* Set padding for the following component. */
     padding: 1.25rem;
-    /* Set background-color for the following component. */
     background-color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .matched-game-card.alternative-card {
-    /* Set border-color for the following component. */
     border-color: var(--cat-coop-color);
-    /* Set background-color for the following component. */
     background-color: var(--cat-coop-bg);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .result-game-photo {
-    /* Set width for the following component. */
     width: 140px;
-    /* Set height for the following component. */
     height: 110px;
-    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* Set border-radius for the following component. */
     border-radius: 10px;
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .alt-game-photo {
-    /* Set width for the following component. */
     width: 90px;
-    /* Set height for the following component. */
     height: 75px;
-    /* Set object-fit for the following component. */
     object-fit: contain;
-    /* Set border-radius for the following component. */
     border-radius: 8px;
-    /* Set border for the following component. */
     border: 1px solid var(--border-subtle);
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* ==========================================================================
    Footer & Responsive Adjustments
    ========================================================================== */
 
-/* Define the following component appearance or responsive behavior. */
 .site-footer {
-    /* Set padding-block for the following component. */
     padding-block: 3rem calc(3rem + var(--floating-tools-space));
-    /* Set background-color for the following component. */
     background-color: var(--text-primary);
-    /* Set color for the following component. */
     color: var(--surface-white);
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .site-footer .text-muted,
-/* Define the following component appearance or responsive behavior. */
 .footer-links a {
-    /* Set color for the following component. */
     color: var(--surface-white) !important;
-    /* Set text-decoration for the following component. */
     text-decoration: none;
-    /* Set font-weight for the following component. */
     font-weight: 500;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .footer-links a:hover {
-    /* Set color for the following component. */
     color: var(--brand-accent-gold) !important;
-    /* Set text-decoration for the following component. */
     text-decoration: underline;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (max-width: 991.98px) {
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-collapse.show {
-        /* Set max-height for the following component. */
         max-height: calc(100dvh - var(--unit-nav-height, 72px) - 1rem);
-        /* Set overflow-y for the following component. */
         overflow-y: auto;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-nav {
-        /* Set padding for the following component. */
         padding: 0.6rem 0.25rem 0.25rem;
-        /* Set border-block-start for the following component. */
         border-block-start: 1px solid var(--border-subtle);
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .category-tabs-wrapper {
-        /* Set grid-template-columns for the following component. */
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* Define the following component appearance or responsive behavior. */
     }
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (max-width: 575.98px) {
-    /* Define the following component appearance or responsive behavior. */
     .category-tab-btn {
-        /* Set padding for the following component. */
         padding: 0.75rem 0.5rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .form-actions > .btn {
-        /* Set width for the following component. */
         width: 100%;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .radio-pill-label {
-        /* Set height for the following component. */
         height: 100%;
-        /* Set padding-inline for the following component. */
         padding-inline: 0.35rem;
-        /* Set overflow-wrap for the following component. */
         overflow-wrap: anywhere;
-    /* Define the following component appearance or responsive behavior. */
     }
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (prefers-reduced-motion: reduce) {
-    /* Define the following component appearance or responsive behavior. */
     html {
-        /* Set scroll-behavior for the following component. */
         scroll-behavior: auto;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .flip-card-trigger,
-    /* Define the following component appearance or responsive behavior. */
     .sim-option-card,
-    /* Define the following component appearance or responsive behavior. */
     .category-tab-btn,
-    /* Define the following component appearance or responsive behavior. */
     .skip-link {
-        /* Set transition for the following component. */
         transition: none;
-    /* Define the following component appearance or responsive behavior. */
     }
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Keyboard focus stays visible on the native glossary and dialog controls. */
-/* Define the following component appearance or responsive behavior. */
 :is(.footer-brand, .nav-link, .footer-links a, .glossary-dialog summary, .dialog-close, #unitTextSize):focus-visible {
-    /* Set outline for the following component. */
     outline: 3px solid #2383ac;
-    /* Set outline-offset for the following component. */
     outline-offset: 4px;
-/* Define the following component appearance or responsive behavior. */
 }
-/* Define the following component appearance or responsive behavior. */
 .footer-brand { color: inherit; text-decoration: none; }
-/* Define the following component appearance or responsive behavior. */
 .learner-greeting { font-weight: 600; font-size: 1rem; }

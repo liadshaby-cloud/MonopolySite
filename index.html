@@ -1,325 +1,175 @@
 <!doctype html>
-
 <html lang="he" dir="rtl">
 
-
 <head>
-    
     <meta charset="utf-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
     <meta name="description" content="יחידת הכשרה למוכרים בחנות קובייה. לומדים לקרוא אריזות משחקים, מכירים סוגי משחקים ומתרגלים התאמת משחק ללקוח לפי גיל, מספר משתתפים ומשך המשחק.">
-    
     <meta name="keywords" content="קובייה, משחקי קופסה, הכשרת מוכרים, גיל מומלץ, טווח משתתפים, משך משחק, משחק שיתופי, משחק אסטרטגיה">
-    
     <meta name="author" content="צוות פיתוח קובייה - קורס תכנות 3">
-
     
     <meta name="application-name" content="קובייה - אקדמיית המוכרים">
-    
     <meta name="theme-color" content="#faf4e7">
-    
     <meta name="robots" content="index, follow">
-    
     <meta name="color-scheme" content="light">
-    
     <meta property="og:type" content="website">
-    
     <meta property="og:locale" content="he_IL">
-    
     <meta property="og:site_name" content="קובייה - אקדמיית המוכרים">
-    
     <meta property="og:title" content="קובייה | מתאימים משחק ללקוח">
-    
     <meta property="og:description" content="מכירים משחקי קופסה, קוראים אריזות ומתרגלים התאמת משחק ללקוח לפי גיל, מספר משתתפים וזמן המשחק.">
-    
     <meta property="og:image" content="assets/images/icons/kubiya-cube.png">
-    
     <meta property="og:image:alt" content="לוגו קובייה - אקדמיית המוכרים">
-    
     <meta name="twitter:card" content="summary">
-    
     <meta name="twitter:title" content="קובייה | מתאימים משחק ללקוח">
-    
     <meta name="twitter:description" content="יחידת הכשרה אינטראקטיבית להתאמת משחקי קופסה ללקוח.">
-    
     <meta name="twitter:image" content="assets/images/icons/kubiya-cube.png">
-
     
     <title>קובייה | מתאימים משחק ללקוח</title>
-    
     <link rel="icon" type="image/svg+xml" href="assets/images/icons/kubiya-favicon.svg?v=22">
-
     <!-- Load the Rubik font from Google Fonts. -->
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <!-- Load the Flaticon icon library. -->
-    
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
-
     <!-- Load Bootstrap 5 with right-to-left layout support. -->
-    
     <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
     <!-- Load project stylesheets, including mobile overrides. -->
-    
-    <link rel="stylesheet" href="css/style.css?v=20261212-21">
-    
-    <link rel="stylesheet" href="css/tabletop.css?v=20261213-palette-21">
-    
-    <link rel="stylesheet" href="css/shelf-fronts.css?v=20261212-1">
-    
-    <link rel="stylesheet" href="css/mobile.css?v=20261213-palette-21">
-    <link rel="stylesheet" href="css/opening.css?v=20261213-grid-22">
-
+    <link rel="stylesheet" href="css/style.css?v=1.0.7">
+    <link rel="stylesheet" href="css/tabletop.css?v=1.0.7">
+    <link rel="stylesheet" href="css/shelf-fronts.css?v=1.0.7">
+    <link rel="stylesheet" href="css/mobile.css?v=1.0.7">
+    <link rel="stylesheet" href="css/opening.css?v=1.0.7">
 </head>
 
-
 <body>
-
     <!-- Skip link for keyboard users to reach the main content. -->
-    
     <a href="#mainContent" class="skip-link">דלג לתוכן הראשי</a>
-
     <!-- Sticky navigation across the learning sections. -->
-    
     <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top custom-navbar" aria-label="תפריט ניווט ראשי ביחידת הלמידה">
-        
         <div class="navbar-layout site-container container-fluid px-0">
-            
             <a class="navbar-brand d-flex align-items-center gap-2" href="#hero" aria-label="קובייה, אקדמיית המוכרים - חזרה לתחילת העמוד">
-                
                 <span class="opening-logo" aria-hidden="true"><span></span></span>
-                
                 <div class="d-flex flex-column">
-                    
                     <span class="brand-title">קובייה</span>
-                    
                     <span class="brand-subtitle">אקדמיית המוכרים</span>
-                
                 </div>
-            
             </a>
-
             
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
                 aria-controls="navbarContent" aria-expanded="false" aria-label="תפריט ניווט">
-                
                 <span class="navbar-toggler-icon" aria-hidden="true"></span>
-            
             </button>
-
             
             <div class="collapse navbar-collapse" id="navbarContent">
-                
                 <span class="board-pawn nav-pawn" aria-hidden="true" hidden></span>
-                
                 <ul class="navbar-nav w-100">
-                    
                     <li class="nav-item">
-                        
                         <a class="nav-link active" href="#game-value" aria-label="מעבר לסקשן מחוץ לקופסא">מחוץ לקופסא</a>
-                    
                     </li>
-                    
                     <li class="nav-item">
-                        
                         <a class="nav-link" href="#on-the-shelves" aria-label="מעבר לסקשן מדף המשחקים">מדף המשחקים</a>
-                    
                     </li>
-                    
                     <li class="nav-item">
-                        
                         <a class="nav-link" href="#box-secret" aria-label="מעבר לסקשן מה בקופסא">מה בקופסא</a>
-                    
                     </li>
-                    
                     <li class="nav-item">
-                        
                         <a class="nav-link" href="#client-simulation" aria-label="מעבר לסקשן בוחן האקדמיה">בוחן האקדמיה</a>
-                    
                     </li>
-                    
                     <li class="nav-item">
-                        
                         <a class="nav-link" href="#takeaway" aria-label="מעבר לסקשן דרך צלחה">דרך צלחה</a>
-                    
                     </li>
-                
                 </ul>
-            
             </div>
-        
         </div>
-    
     </nav>
-
     
     <!-- Accessibility and glossary tools available throughout the unit. -->
     <div class="floating-tools" role="group" aria-label="כלי היחידה">
-        
         <button id="openAccessibility" class="floating-tool floating-tool-accessibility" type="button"
             aria-label="נגישות" title="נגישות" aria-haspopup="dialog" aria-controls="accessibilityDialog">
-            
             <svg viewBox="0 0 32 32" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.4"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                
                 <circle cx="14" cy="5" r="2.4" fill="currentColor" stroke="none"/>
-                
                 <path d="M14 10l1 9h8l3 6 3-1M15 14h6M10 14a7.5 7.5 0 1 0 10.5 10"/>
-            
             </svg>
             <!-- Visible icon caption without duplicate screen reader announcements. -->
             <span class="floating-tool-label" aria-hidden="true">נגישות</span>
-        
         </button>
-        
         <button id="openGlossary" class="floating-tool floating-tool-glossary" type="button"
             aria-label="מילון מושגים" title="מילון מושגים" aria-haspopup="dialog" aria-controls="glossaryDialog">
-            
-            
             
             <img src="assets/images/icons/glossary-question-new.png" width="1261" height="1247" alt="מילון מושגים">
             <!-- Keep the glossary caption visible without a tooltip. -->
             <span class="floating-tool-label" aria-hidden="true">מילון מושגים</span>
-        
         </button>
-    
     </div>
-
     
     <svg width="0" height="0" class="brand-palette-filter" aria-hidden="true" focusable="false">
-        
         <defs>
-            
             <filter id="brand-shelf-palette" color-interpolation-filters="sRGB">
-                
                 <feColorMatrix type="matrix" values="1.149481 -0.178956 0.222921 0 0 0.745756 -0.146328 0.734651 0 0 1.074621 -1.051777 1.186915 0 0 0 0 0 1 0"/>
-            
             </filter>
-        
         </defs>
-    
     </svg>
-
     <!-- Opening screen and learning entry point. -->
-    
     <header class="site-header" id="hero">
-        
         <div class="hero-banner">
-            
             <div class="site-container hero-layout">
-                
                 <div class="hero-copy">
-                    
                     <h1 class="hero-title">
-                        
                         <span class="hero-title-line">המדריך המלא <strong>לאיתור המשחק</strong></span>
-                    
                     </h1>
-                    
                     <!-- Display a personalized greeting when learner details are available. -->
                     <p id="scormLearnerGreeting" class="learner-greeting mb-0" role="status" hidden></p>
-                    
                     <div class="hero-intro">
-                        
                         <p class="hero-lead hero-subtitle mb-0">כל מה שצריך בכדי להתאים את המשחק ללקוח</p>
-                    
                     </div>
-                    
                     <a href="#game-value" class="btn btn-primary custom-btn-primary">
-                        
                         <span>המשחק שלכם מתחיל פה</span>
                         
-                        
-                    
                     </a>
-                    
                     <!-- Show the learning management system connection status. -->
                     <div id="scormConnectionNotice" class="alert alert-warning mb-0" role="status" hidden></div>
-                
                 </div>
-                
                 <!-- Decorative artwork hidden from assistive technology. -->
                 <div class="hero-tabletop hero-desktop-art" aria-hidden="true">
-                    
                     <svg class="hero-property-cards" viewBox="0 0 680 520" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                        
                         <defs>
-                            
                             <g id="hero-dice" stroke="#191814" stroke-linejoin="round">
-                                
                                 <path d="M12 39Q8 30 19 24L62 3Q72-2 84 4L128 26Q138 31 137 43L133 91Q132 101 122 108L83 133Q74 138 63 132L19 108Q11 103 11 92Z" fill="#fffaf0" stroke-width="4"/>
-                                
                                 <path d="M13 33 70 62Q76 65 84 60L135 32M76 64 75 135" stroke-width="1.5"/>
-                                
                                 <g fill="#191814" stroke="none">
-                                    
                                     <ellipse cx="43" cy="28" rx="7" ry="4" transform="rotate(-25 43 28)"/>
-                                    
                                     <ellipse cx="76" cy="13" rx="7" ry="4"/>
-                                    
                                     <ellipse cx="105" cy="31" rx="7" ry="4"/>
-                                    
                                     <ellipse cx="76" cy="46" rx="7" ry="4"/>
-                                    
                                     <ellipse cx="31" cy="61" rx="5" ry="8" transform="rotate(-20 31 61)"/>
-                                    
                                     <ellipse cx="52" cy="74" rx="5" ry="8" transform="rotate(-20 52 74)"/>
-                                    
                                     <ellipse cx="31" cy="88" rx="5" ry="8" transform="rotate(-20 31 88)"/>
-                                    
                                     <ellipse cx="53" cy="101" rx="5" ry="8" transform="rotate(-20 53 101)"/>
-                                
                                 </g>
-                            
                             </g>
-                            
                             <g id="hero-dice-pair">
-                                
                                 <use href="#hero-dice" x="0" y="0"/>
-                                
                                 <use href="#hero-dice" x="92" y="70" transform="rotate(5 165 138)"/>
-                            
                             </g>
-                        
                         </defs>
-                        
                         <g transform="translate(331 34) rotate(9)">
-                            
                             <rect x="5" y="7" width="300" height="420" rx="28" fill="#191814"/>
-                            
                             <rect width="300" height="420" rx="28" fill="#fffaf0" stroke="#191814" stroke-width="2.5"/>
-                            
                             <rect x="14" y="14" width="272" height="392" rx="20" fill="#fffaf0" stroke="#191814" stroke-width="2.5"/>
-                            
                             <path d="M14 100V34Q14 14 34 14H266Q286 14 286 34V100Z" fill="var(--cat-thinking-color)" stroke="#191814" stroke-width="2.5"/>
-                            
                             <use href="#hero-dice-pair" x="32" y="156"/>
-                        
                         </g>
-                        
                         <g transform="translate(20 65) rotate(-9)">
-                            
                             <rect x="5" y="7" width="300" height="420" rx="28" fill="#191814"/>
-                            
                             <rect width="300" height="420" rx="28" fill="#fffaf0" stroke="#191814" stroke-width="2.5"/>
-                            
                             <rect x="14" y="14" width="272" height="392" rx="20" fill="#fffaf0" stroke="#191814" stroke-width="2.5"/>
-                            
                             <path d="M14 100V34Q14 14 34 14H266Q286 14 286 34V100Z" fill="var(--cat-speed-color)" stroke="#191814" stroke-width="2.5"/>
-                            
                             <use href="#hero-dice-pair" x="32" y="156"/>
-                        
                         </g>
-                    
                     </svg>
-                
                 </div>
                 <div class="hero-tabletop hero-mobile-art"><svg class="hero-reference-art" viewBox="0 0 1600 494" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
@@ -358,857 +208,463 @@
 <g fill="none" stroke="#df91a8" stroke-width="2.5" opacity=".8" transform="translate(680 6)"><path d="M0 14 27 0 54 14 54 45 27 60 0 45Z M0 14 27 30 54 14 M27 30V60"/></g>
 <use href="#heroBlueBlock" transform="translate(902 18) scale(.21)" opacity=".35"/>
 </svg><details class="reference-die"><summary aria-label="פתיחה וסגירה של הקובייה"><img class="bar-die-image" src="assets/images/bar-dice.webp" alt="" width="145" height="145"><span class="dice-action">לחצו עליי</span></summary><div class="reference-die-games" aria-hidden="true"><img src="assets/images/games/taki-upload.png" alt=""><img src="assets/images/games/strat-catan-toysrus.jpg" alt=""><img src="assets/images/games/monopoly-deal-box.jpg" alt=""></div></details></div>
-            
             </div>
-        
         </div>
-    
     </header>
-
     <!-- Main learning content in section order. -->
-    
     <main id="mainContent" tabindex="-1">
-
         <!-- Outside the box: explain the benefits of board games to customers. -->
-        
         <section id="game-value" class="site-section game-value-section" aria-labelledby="gameValueHeading">
-            
             <div class="site-container">
-                
                 <div class="section-intro game-value-intro">
-                    
                     <h2 id="gameValueHeading" class="section-title mb-2">מחוץ לקופסא</h2>
-                    
                     <p class="game-value-subtitle">למרות שהעולם שלנו מלא במסכים, טאבלטים ומשחקים דיגיטליים, אין תחליף למשחקי קופסה.<br>לפניכם ארבעה יתרונות מרכזיים שתוכלו להציג ללקוח.</p>
-                
                 </div>
-                
                 <div class="game-value-grid">
-                    
                     <article class="game-value-card">
-                        
                         <p class="content-heading">אמצעי למידה</p>
-                        
                         <!-- Decorative bulb images use empty alternative text. -->
                         <img class="game-value-card-bulb" src="assets/images/icons/idea-bulb.png?v=20261212-2" width="1176" height="1337" alt="" loading="lazy">
-                        
                         <p class="game-value-description">דרך המשחק אפשר ללמוד לספור ולקרוא, לפתח זיכרון, לזהות צבעים וצורות ולהיחשף לנושאים חדשים כמו גיאוגרפיה.</p>
-                    
                     </article>
-                    
                     <article class="game-value-card">
-                        
                         <p class="content-heading">כישורים חברתיים</p>
-                        
                         <img class="game-value-card-bulb" src="assets/images/icons/idea-bulb.png?v=20261212-2" width="1176" height="1337" alt="" loading="lazy">
-                        
                         <p class="game-value-description">משחקי קופסה מפתחים הקשבה ושיתוף פעולה. במהלך המשחק לומדים להתייעץ, לחלוק רעיונות ולקבל החלטות יחד, תוך תרגול תקשורת בין-אישית והנאה משותפת סביב השולחן.</p>
-                    
                     </article>
-                    
                     <article class="game-value-card">
-                        
                         <p class="content-heading">פתרון יעיל</p>
-                        
                         <img class="game-value-card-bulb" src="assets/images/icons/idea-bulb.png?v=20261212-2" width="1176" height="1337" alt="" loading="lazy">
-                        
                         <p class="game-value-description">משחקי קופסה לא דורשים מסכים, אינטרנט או ציוד מיוחד, ורבים מהם נמכרים במחירים נוחים. הם מתאימים לבית, לחופשות ולביקור אצל סבא וסבתא, ומעסיקים את הילדים.</p>
-                    
                     </article>
-                    
                     <article class="game-value-card">
-                        
                         <p class="content-heading">פיתוח ריכוז</p>
-                        
                         <img class="game-value-card-bulb" src="assets/images/icons/idea-bulb.png?v=20261212-2" width="1176" height="1337" alt="" loading="lazy">
-                        
                         <p class="game-value-description">בדור שבו הכול קורה מהר, משחקי קופסה עוזרים לילדים ללמוד להמתין, לתרגל סבלנות ולשמור על ריכוז. הם מבינים שלא הכול קורה מיד, יכולת חשובה להמשך החיים.</p>
-                    
                     </article>
-                
                 </div>
-            
             </div>
-        
         </section>
-
         <!-- Game shelf: categories and interactive flip cards. -->
-        
         <section id="on-the-shelves" class="site-section section-alt" aria-labelledby="shelvesHeading">
-            
             <div class="site-container">
-                
                 <div class="section-intro text-center">
-                    
                     <h2 id="shelvesHeading" class="section-title mb-2">מדף המשחקים</h2>
-                    
                     <p class="text-muted mb-0">אנחנו פה בשביל לעשות לכם סדר בבלאגן.<br><span id="shelfInstructions">עברו בין קטגוריות המשחקים ולחצו על הכרטיסיות כדי להפוך אותן ולגלות מה מאפיין כל משחק.</span></p>
-                
                 </div>
-                
                 <br/>
-
                 <!-- Category filter tabs expose the selected state to assistive technology. -->
-                
                 <div class="category-tabs-wrapper" role="tablist" aria-label="קטגוריות משחקים בחנות קובייה" aria-describedby="shelfInstructions">
-                    
                     <button type="button" class="category-tab-btn active" role="tab" id="tab-strategy"
                         aria-selected="true" aria-controls="categoryPanel" data-category="strategy">
-                        
                         <span class="tab-icon" aria-hidden="true">
-                            
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 20h14v2H5zM7 20v-3l5-5-2-2-3 2-3-2 5-6V2l4 2c4 0 6 4 6 8v8"/></svg>
-                        
                         </span>
-                        
                         <span class="tab-label">אסטרטגיה</span>
-                        
                         <span class="tab-selection-label" aria-hidden="true">✓ נבחרה</span>
-                    
                     </button>
-
                     
                     <button type="button" class="category-tab-btn" role="tab" id="tab-speed"
                         aria-selected="false" tabindex="-1" aria-controls="categoryPanel" data-category="speed">
-                        
                         <span class="tab-icon" aria-hidden="true">
-                            
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/></svg>
-                        
                         </span>
-                        
                         <span class="tab-label">זריזות</span>
-                        
                         <span class="tab-selection-label" aria-hidden="true">✓ נבחרה</span>
-                    
                     </button>
-
                     
                     <button type="button" class="category-tab-btn" role="tab" id="tab-thinking"
                         aria-selected="false" tabindex="-1" aria-controls="categoryPanel" data-category="thinking">
-                        
                         <span class="tab-icon" aria-hidden="true">
-                            
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5a3 3 0 0 0-6-1 4 4 0 0 0-3 6 4 4 0 0 0 0 6 4 4 0 0 0 5 4 2 2 0 0 0 4-1V5Zm0 0a3 3 0 0 1 6-1 4 4 0 0 1 3 6 4 4 0 0 1 0 6 4 4 0 0 1-5 4 2 2 0 0 1-4-1M6 4v3m12-3v3M3 10h3m15 0h-3"/></svg>
-                        
                         </span>
-                        
                         <span class="tab-label">חשיבה</span>
-                        
                         <span class="tab-selection-label" aria-hidden="true">✓ נבחרה</span>
-                    
                     </button>
-
                     
                     <button type="button" class="category-tab-btn" role="tab" id="tab-coop"
                         aria-selected="false" tabindex="-1" aria-controls="categoryPanel" data-category="cooperative">
-                        
                         <span class="tab-icon" aria-hidden="true">
-                            
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m3-6a4 4 0 0 1 3 4v2m-5-16a3 3 0 0 1 0 6"/><circle cx="9" cy="7" r="3"/></svg>
-                        
                         </span>
-                        
                         <span class="tab-label">קואופרטיביים</span>
-                        
                         <span class="tab-selection-label" aria-hidden="true">✓ נבחרה</span>
-                    
                     </button>
-                
                 </div>
-                
                 <br/>
                 <!-- Update the title and description for the selected category. -->
-                
                 <!-- Focusable content panel associated with the active tab. -->
                 <div id="categoryPanel" role="tabpanel" aria-labelledby="tab-strategy" tabindex="0">
-                    
                     <div id="categoryHeaderInline" class="category-inline-header">
-                        
                         <p id="currentCategoryTitle" class="content-heading h4 fw-bold mb-2">משחקי אסטרטגיה</p>
-                        
                         <p id="currentCategoryDescription" class="mb-0">משחקים שבהם מתכננים מהלכים מראש, מנהלים משאבים ומקבלים החלטות בהתאם להתפתחות המשחק.
-                            
                             מתאימים ללקוחות שנהנים מתכנון, משקילת אפשרויות ומחשיבה כמה צעדים קדימה.</p>
-                    
                     </div>
-
                     <!-- Container for five game cards rendered dynamically by JavaScript. -->
-                    
                     <div class="shelf-carousel"><button type="button" class="shelf-carousel-arrow" data-shelf-prev aria-label="המשחקים הקודמים" aria-controls="gamesCardsContainer" disabled>→</button><div id="gamesCardsContainer" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 site-grid-gap">
                         <!-- Card content is populated by main.js. -->
-                    
                     </div><button type="button" class="shelf-carousel-arrow" data-shelf-next aria-label="המשחקים הבאים" aria-controls="gamesCardsContainer">←</button></div>
-                
                 </div>
-
             
             </div>
-        
         </section>
-
         <!-- Packaging hotspots reveal explanations of game characteristics. -->
-        
         <section id="box-secret" class="site-section" aria-labelledby="boxSecretHeading">
-            
             <div class="site-container">
-                
                 <div class="section-intro text-center">
-                    
                     <h2 id="boxSecretHeading" class="section-title mb-2">מה בקופסא</h2>
-                    
                     <p class="text-muted mb-0">לחצו על הסמלים שעל האריזה כדי לגלות מה הם אומרים.</p>
-                
                 </div>
-
                 
                 <div class="box-learning-layout">
-                    
                     <div class="game-box-visual">
-                        
                         <img src="assets/images/games/monopoly-deal-box.jpg" alt="אריזת מונופול דיל בעברית" width="1149" height="1369">
-                        
                         <!-- Accessible buttons for revealing packaging information. -->
                         <div class="hotspot-lens" role="group" aria-label="סמלי המידע על האריזה">
-                            
                             <button type="button" data-spot="players" aria-label="כמות משתתפים" aria-expanded="false" aria-controls="box-players-explanation"><svg viewBox="0 0 24 24" class="hotspot-tile-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M15 14a5 5 0 0 1 7 4v3"/></svg><strong class="hotspot-tile-value" dir="ltr">2-4</strong><span class="hotspot-tile-label">משתתפים</span></button>
-                            
                             <button type="button" data-spot="duration" aria-label="זמן המשחק" aria-expanded="false" aria-controls="box-duration-explanation"><svg viewBox="0 0 24 24" class="hotspot-tile-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><strong class="hotspot-tile-value" dir="ltr">15</strong><span class="hotspot-tile-label">דקות</span></button>
-                            
                             <button type="button" data-spot="age" aria-label="גיל מומלץ" aria-expanded="false" aria-controls="box-age-explanation"><svg viewBox="0 0 24 24" class="hotspot-tile-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5M9 21v-5M15 21v-5"/></svg><strong class="hotspot-tile-value" dir="ltr">8+</strong><span class="hotspot-tile-label">גיל מומלץ</span></button>
-                        
                         </div>
-                    
                     </div>
-                    
                     <!-- Explanations remain hidden until the corresponding hotspot is selected. -->
                     <div class="box-explanation-slot">
-                        
                         <div id="box-players-explanation" class="box-inline-explanation" role="region" aria-labelledby="box-players-title" hidden>
-                            
                             <p id="box-players-title" class="content-heading h4 fw-bold mb-3">כמות משתתפים</p>
-                            
                             <ul class="box-inline-bullets">
-                                
                                 <li><p class="content-heading box-bullet-heading">מה זה?</p><p class="box-inline-definition" data-hotspot-field="definition"></p></li>
-                                
                                 <li><p class="content-heading box-bullet-heading">לדוגמה:</p><p class="box-inline-example" data-hotspot-field="example"></p></li>
-                            
                             </ul>
-                        
                         </div>
-                        
                         <div id="box-duration-explanation" class="box-inline-explanation" role="region" aria-labelledby="box-duration-title" hidden>
-                            
                             <p id="box-duration-title" class="content-heading h4 fw-bold mb-3">זמן המשחק</p>
-                            
                             <ul class="box-inline-bullets">
-                                
                                 <li><p class="content-heading box-bullet-heading">מה זה?</p><p class="box-inline-definition" data-hotspot-field="definition"></p></li>
-                                
                                 <li><p class="content-heading box-bullet-heading">לדוגמה:</p><p class="box-inline-example" data-hotspot-field="example"></p></li>
-                            
                             </ul>
-                        
                         </div>
-                        
                         <div id="box-age-explanation" class="box-inline-explanation" role="region" aria-labelledby="box-age-title" hidden>
-                            
                             <p id="box-age-title" class="content-heading h4 fw-bold mb-3">גיל מומלץ</p>
-                            
                             <ul class="box-inline-bullets">
-                                
                                 <li><p class="content-heading box-bullet-heading">מה זה?</p><p class="box-inline-definition" data-hotspot-field="definition"></p></li>
                                 
-                                
                                 <li><p class="content-heading box-bullet-heading">לדוגמה:</p><p class="box-inline-example" data-hotspot-field="example"></p></li>
-                            
                             </ul>
-                        
                         </div>
-                    
                     </div>
-                
                 </div>
-            
             </div>
-        
         </section>
-
-        
         
         <!-- Academy quiz: practice game recommendations and assess learning. -->
         <section id="client-simulation" class="site-section section-alt" aria-labelledby="simulationHeading">
-            
             <div class="site-container simulation-container">
-                
                 <div class="section-intro text-center">
-                    
                     <h2 id="simulationHeading" class="section-title mb-2">בוחן האקדמיה</h2>
-                    
                     <p class="text-muted mb-0">הצעד הבא על הלוח הוא התקלת הלקוחות.<br><span id="simulationInstructions">על מנת לעבור את הקורס עליכם להגיע לציון סופי של 75 ומעלה ולענות נכון על שאלת החובה.</span></p>
-                
                 </div>
-
-
 
                 
                 <div class="simulation-stage-card site-panel">
-                    
                     <!-- Progress indicator exposes the current value to screen readers. -->
                     <div id="simulationProgress" class="simulation-progress" role="progressbar" aria-label="התקדמות בתרגול" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"></div>
-                    
                     <!-- Reveal the customer scenario using a surprise card. -->
                     <div id="simulationRevealPanel" class="simulation-reveal-panel">
-                        
                         <button id="simulationReveal" type="button" class="simulation-reveal-card"
                             aria-controls="simulationScenario" aria-expanded="false">
-                            
                             <span class="simulation-reveal-title">התחל בוחן</span>
-                            
                             <span class="simulation-reveal-mark" aria-hidden="true"><svg viewBox="0 0 100 65" width="100" height="65" fill="currentColor"><path d="M3 23 50 3 97 23 50 43Z M25 35V49Q50 65 75 49V35L50 46Z M83 29H87V50H83Z"/><ellipse cx="85" cy="53" rx="4" ry="7"/></svg></span>
-                            
                             <span class="simulation-reveal-action">
-                                
                                 לחצו לחשיפת הלקוח <span aria-hidden="true">←</span>
-                            
                             </span>
-                        
                         </button>
-                    
                     </div>
-
                     
                     <!-- Display the customer scenario and answer choices. -->
                     <div id="simulationScenario" hidden>
-                        
                         <p id="simulationQuestionNumber" class="fw-bold text-center mb-3"></p>
-                        
                         <div class="simulation-customer-request">
-                            
                             <blockquote id="simCustomerQuote" tabindex="-1" class="customer-quote-text mb-0"></blockquote>
-                        
                         </div>
-
                         
                         <p class="content-heading h5 fw-bold text-center mb-3">איזה משחק תמליצו ללקוח?</p>
-
                         
                         <div class="simulation-answer-grid">
-                            
                             <div id="simulationOptionsRow" class="simulation-options-grid" role="radiogroup" aria-label="אפשרויות משחק להמלצה ללקוח"></div>
-
                             
                             <!-- Announce dynamic feedback to screen readers. -->
                             <div id="simulationFeedbackBox" class="simulation-feedback-box" role="status" aria-atomic="true"></div>
-                        
                         </div>
-
                         
                         <div class="simulation-actions mt-3">
-                            
                             <button id="simulationNext" type="button" disabled class="btn simulation-action-button">ללקוח הבא</button>
-                            
                             <button id="simulationFinish" type="button" tabindex="-1" aria-disabled="true" class="btn simulation-action-button disabled d-none">לשאלה הבאה</button>
-                        
                         </div>
-                    
                     </div>
-                    
                     <!-- Final assessment question after the customer scenarios. -->
                     <div id="simulationFinalQuestions" hidden>
-                        
                         <p id="simulationFinalHeading" class="content-heading h4 fw-bold mb-3" tabindex="-1">מסכמים את התאמת המשחק ללקוח</p>
-                
                 <!-- Mandatory question checks the number of participants. -->
                 <div role="group" aria-labelledby="participantFitHeading" aria-describedby="participantFitScenario" id="participantFitQuestion" class="mb-4 form-section-box p-3 rounded-3" data-question="participant-fit" data-required-message="שדה חובה. בחרו תשובה">
-                    
                     <div class="required-question-header">
-                        
                         <p id="participantFitHeading" class="content-heading required-question-title">6. התאמת מספר המשתתפים · 20 נקודות <span class="text-danger" aria-hidden="true">*</span></p>
-                        
                         <span class="required-question-badge">שאלת חובה למעבר</span>
-                    
                     </div>
-
                     
                     <p id="participantFitScenario">לקוח מחפש משחק לשישה משתתפים. על האריזה של המשחק כתוב שהוא מתאים לשניים עד ארבעה משתתפים. הגיל ומשך המשחק מתאימים לבקשה. מה תעשו?</p>
-                    
                     <div class="vstack gap-2">
-                        
                         <div class="form-check custom-check-card">
-                            
                             <input class="form-check-input" type="radio" name="participantFit" id="participantFitRecommend" value="recommend" required aria-describedby="participantFitScenario">
-                            
                             <label class="form-check-label" for="participantFitRecommend">נמליץ על המשחק, כי הגיל ומשך המשחק מתאימים.</label>
-                        
                         </div>
-                        
                         <div class="form-check custom-check-card">
-                            
                             <input class="form-check-input" type="radio" name="participantFit" id="participantFitSearch" value="search" required aria-describedby="participantFitScenario">
-                            
                             <label class="form-check-label" for="participantFitSearch">נחפש משחק שמתאים לכל ששת המשתתפים.</label>
-                        
                         </div>
-                        
                         <div class="form-check custom-check-card">
-                            
                             <input class="form-check-input" type="radio" name="participantFit" id="participantFitTakeTurns" value="take-turns" required aria-describedby="participantFitScenario">
-                            
                             <label class="form-check-label" for="participantFitTakeTurns">נמליץ על המשחק ונציע ששניים ימתינו בזמן שהאחרים משחקים.</label>
-                        
                         </div>
-                    
                     </div>
-                    
                     <p id="participant-fit-error" class="question-error mb-0 mt-2" hidden></p>
-                
                 </div>
-
                         
                         <button id="simulationCheckAnswers" type="button" class="btn simulation-action-button">בדיקת תשובות</button>
-
                     
                     </div>
-                    
                     <!-- Reveal the score and assessment summary. -->
                     <div id="simulationResultPanel" hidden aria-label="שלב 7: סיכום וציון">
-                        
                         <button id="simulationResultCard" type="button" class="simulation-reveal-card simulation-result-card" aria-expanded="false" aria-controls="simulationResultScore simulationResultDetails" hidden>
-                            
                             <span class="simulation-reveal-title">הציון שלכם</span>
-                            
                             <span id="simulationResultMark" class="simulation-reveal-mark" aria-hidden="true">?</span>
-                            
                             <span id="simulationResultPrompt" class="simulation-reveal-action">לחצו לחשיפת הציון</span>
-                            
                             <strong id="simulationResultScore" class="simulation-result-score" hidden></strong>
-                        
                         </button>
-                        
                         <div id="simulationResultDetails" hidden>
-                            
                             <div id="simulationResultFeedback" role="status" aria-atomic="true">
-                                
                                 <strong id="simulationResultTitle"></strong>
-                                
                                 <p id="simulationResultExplanation"></p>
-                            
                             </div>
-                            
                             <!-- Display the status of assessment reporting to the LMS. -->
                             <div id="assessmentReport" class="mb-3" aria-live="polite" aria-atomic="true"></div>
-                            
                             <button id="retryAssessmentReport" type="button" class="btn btn-outline-primary mb-3" hidden>ניסיון נוסף לשליחה למודל</button>
-                            
                             <button id="simulationReplay" type="button" class="btn simulation-action-button mt-3" hidden>משחק חוזר</button>
-                        
                         </div>
-                    
                     </div>
-                
                 </div>
-            
             </div>
-        
         </section>
-
-        
         
         <!-- Practical activity for finding a suitable game. -->
         <section id="takeaway" class="site-section" aria-labelledby="takeawayHeading">
-            
             <div class="site-container">
-                
                 <div class="section-intro text-center">
-                    
                     <h2 id="takeawayHeading" class="section-title mb-2">דרך צלחה</h2>
-                    
                     <p class="text-muted mb-0">עכשיו כשיש לכם את כל הכלים לבחירת המשחק הגיע הזמן לצאת לדרך<br>הזינו את העדפות הלקוח ואתרו את המשחק המתאים ביותר</p>
-                
                 </div>
-
                 <!-- Game finder based on customer preferences. -->
-                
                 <div class="finder-workspace">
-                
                 <div class="finder-form-column">
-                    
                     <div class="finder-workspace-header d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-4">
-                        
                         <div>
-                            
                             <p class="content-heading h4 fw-bold mb-0">מאגר המשחקים</p>
-                        
                         </div>
-
                     
                     </div>
-
                 
                 <!-- Collect customer preferences; custom JavaScript validates the input. -->
                 <form id="takeawayForm" class="takeaway-form-card site-panel rounded-4 shadow-sm" novalidate>
-                    
                     <div id="finderNeedsFields">
-                    
                     <div class="finder-numeric-group">
                     <!-- Required youngest-player age with a bounded numeric range. -->
-                    
                     <div class="form-section-box p-3 rounded-3 mb-4" data-question="age" data-required-message="שדה חובה. יש להזין את גיל השחקן הצעיר ביותר.">
-                        
                         <label for="inputAge" class="form-label fw-bold mb-2">1. גיל השחקן הצעיר ביותר <span class="text-danger" aria-hidden="true">*</span></label>
-                        
                         <input type="number" class="form-control" id="inputAge" name="participantAge"
                             placeholder="מספר שלם בין 4 ל-99" min="4" max="99" step="1" required aria-describedby="ageHelp">
-                        
                         <div id="ageHelp" class="visually-hidden">מספר שלם בין 4 ל-99.</div>
-                        
                         <p id="age-error" class="question-error mb-0 mt-2" hidden></p>
-                    
                     </div>
-
                     <!-- Required participant count with a bounded numeric range. -->
-                    
                     <div class="form-section-box p-3 rounded-3 mb-4" data-question="players" data-required-message="שדה חובה. יש להזין את כמות המשתתפים.">
-                        
                         <label for="inputPlayers" class="form-label fw-bold mb-2">2. כמות המשתתפים <span class="text-danger" aria-hidden="true">*</span></label>
-                        
                         <input type="number" class="form-control" id="inputPlayers" name="participantCount"
                             placeholder="מספר שלם בין 1 ל-12" min="1" max="12" step="1" required aria-describedby="playersHelp">
-                        
                         <div id="playersHelp" class="visually-hidden">מספר שלם בין 1 ל-12.</div>
-                        
                         <p id="players-error" class="question-error mb-0 mt-2" hidden></p>
-                    
                     </div>
-
                     
                     </div>
                     <!-- Single-choice selection of the desired game duration. -->
-                    
                     <div class="mb-4 form-section-box p-3 rounded-3" role="group" aria-labelledby="finderDurationHeading" data-question="duration" data-required-message="שדה חובה. יש לבחור את משך המשחק.">
-                        
                         <p id="finderDurationHeading" class="form-label fw-bold mb-2">3. זמן המשחק <span class="text-danger" aria-hidden="true">*</span></p>
-
                         
                         <div class="finder-choice-grid">
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredDuration" id="dur15" value="15" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="dur15">
-                                    
                                     15 דקות
-                                
                                 </label>
-                            
                             </div>
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredDuration" id="dur30" value="30" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="dur30">
-                                    
                                     30 דקות
-                                
                                 </label>
-                            
                             </div>
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredDuration" id="dur60" value="60" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="dur60">
-                                    
                                     שעה
-                                
                                 </label>
-                            
                             </div>
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredDuration" id="durUnlimited" value="unlimited" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="durUnlimited">
-                                    
                                     ללא הגבלה
-                                
                                 </label>
-                            
                             </div>
-                        
                         </div>
-                        
                         <p id="duration-error" class="question-error mb-0 mt-2" hidden></p>
-                    
                     </div>
-
                     <!-- Single-choice selection of the desired game category. -->
-                    
                     <div class="mb-4 form-section-box p-3 rounded-3" role="group" aria-labelledby="finderCategoryHeading" data-question="category" data-required-message="שדה חובה. יש לבחור את ז׳אנר המשחק.">
-                        
                         <p id="finderCategoryHeading" class="form-label fw-bold mb-2">4. ז׳אנר המשחק <span class="text-danger" aria-hidden="true">*</span></p>
-
                         
                         <div class="finder-choice-grid">
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredCategory" id="catCoop" value="cooperative" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="catCoop">
-                                    
                                     קואופרטיביים
-                                
                                 </label>
-                            
                             </div>
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredCategory" id="catStrategy" value="strategy" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="catStrategy">
-                                    
                                     אסטרטגיה
-                                
                                 </label>
-                            
                             </div>
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredCategory" id="catSpeed" value="speed" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="catSpeed">
-                                    
                                     זריזות
-                                
                                 </label>
-                            
                             </div>
-                            
                             <div>
-                                
                                 <input type="radio" class="btn-check" name="desiredCategory" id="catThinking" value="thinking" required>
-                                
                                 <label class="btn btn-outline-secondary w-100 radio-pill-label" for="catThinking">
-                                    
                                     חשיבה
-                                
                                 </label>
-                            
                             </div>
-                        
                         </div>
-                        
                         <p id="category-error" class="question-error mb-0 mt-2" hidden></p>
-                    
                     </div>
-
-
 
                     
                     </div>
-                
                 </form>
-                
                 <div class="finder-submit-area">
-                    
                     <button type="submit" form="takeawayForm" id="findGameBtn" class="btn btn-primary custom-btn-primary lucky-search-button">
-                        
                         <span id="findGameBtnLabel">מציאת המשחק</span>
-                        
                         <span class="lucky-chest-stage" aria-hidden="true">
-                            
                             <span class="lucky-chest-art"><img src="assets/images/icons/closed-lucky-chest-new.png" width="1536" height="1024" alt=""></span>
-                        
                         </span>
-                    
                     </button>
-                
                 </div>
-                
                 </div>
-                
                 <!-- Lucky chest displays the search state and matching game. -->
                 <aside id="finderLuckyChest" class="lucky-chest finder-chest-area" aria-labelledby="finderChestHeading" aria-busy="false">
-                    
                     <p id="finderChestHeading" class="content-heading h5 fw-bold">כאן יופיע המשחק המתאים</p>
-                    
                     <div class="finder-chest-loading-art" aria-hidden="true">
-                        
                         <img class="finder-open-chest" src="assets/images/icons/game-chest-open.png?v=20261212-1" width="1536" height="1024" alt="">
-                        
                         <div id="finderLoadingGame" class="finder-loading-game"></div>
-                        
                         <img class="finder-chest-front" src="assets/images/icons/game-chest-open.png?v=20261212-1" width="1536" height="1024" alt="">
-                    
                     </div>
-                    
                     <div class="lucky-search-loading">
-                        
                         <p id="luckyChestStatus" class="lucky-chest-status" role="status" aria-live="polite"></p>
-                    
                     </div>
-        
         <div id="takeawayResultPanel" class="takeaway-result-panel d-none">
-            
             <!-- Dynamic result region can receive keyboard focus after searching. -->
             <div id="finderDynamicOutput" tabindex="-1"></div>
-        
         </div>
-                    
                     <div id="finderChosenGame" class="mt-4" hidden></div>
-                
                 </aside>
-                    
                     <!-- Display the learner's decision about the recommended game. -->
                     <section id="finderDecisionPanel" hidden>
-                        
                         <div id="finderDecisionOutput"></div>
-                        
                         <button type="button" id="editFinderBtn" class="btn btn-outline-primary d-none">חזור לחיפוש משחק</button>
-                    
                     </section>
-                    
                     <!-- Follow-up question about the recommended game. -->
                     <section id="finderStockQuestion" class="mt-4" tabindex="-1" hidden></section>
-                
                 </div>
-
             
             </div>
-        
         </section>
-
     
     </main>
-
     
     <!-- Accessibility settings dialog with an accessible title. -->
     <dialog aria-modal="true" id="accessibilityDialog" class="accessibility-dialog" aria-labelledby="accessibilityHeading">
-        
         <div class="accessibility-dialog-header mb-3">
-            
             <h2 id="accessibilityHeading" class="h4 mb-0">נגישות</h2>
-            
             <form method="dialog">
-                
                 <button type="submit" class="dialog-close" aria-label="סגירת אפשרויות הנגישות"><span aria-hidden="true">×</span></button>
-            
             </form>
-        
         </div>
-        
         <button id="unitTextSize" class="btn btn-outline-primary" type="button" aria-pressed="false" autofocus>הגדל כתב</button>
-    
     </dialog>
-
     
     <!-- Glossary dialog opens without leaving the learning unit. -->
     <dialog aria-modal="true" id="glossaryDialog" class="glossary-dialog" aria-labelledby="glossaryHeading">
-        
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            
             <h2 id="glossaryHeading" class="h4 mb-0">מילון מושגים</h2>
-            
             <form method="dialog">
-                
                 <button type="submit" class="dialog-close" autofocus aria-label="סגירת מילון המושגים"><span aria-hidden="true">×</span></button>
-            
             </form>
-        
         </div>
-
         
         <div id="glossaryTerms"></div>
-    
     </dialog>
-
     <!-- Site footer and credits. -->
-    
     <footer class="site-footer">
-        
         <div class="site-container text-center">
-            
             <a class="footer-brand d-flex align-items-center justify-content-center gap-2 mb-2" href="#hero" aria-label="קובייה - חזרה לתחילת האתר">
-                
                 <span class="opening-logo" aria-hidden="true"><span></span></span>
-                
                 <span class="brand-title">הקובייה</span>
-            
             </a>
-            
             <ul class="list-inline mb-3 small text-start footer-links" aria-label="קישורי ניווט בתחתית האתר">
-                
                 <li class="list-inline-item"><a href="#game-value">מחוץ לקופסא</a></li>
-                
                 <li class="list-inline-item"><a href="#on-the-shelves">מדף המשחקים</a></li>
-                
                 <li class="list-inline-item"><a href="#box-secret">מה בקופסא</a></li>
-                
                 <li class="list-inline-item"><a href="#client-simulation">בוחן האקדמיה</a></li>
-                
                 <li class="list-inline-item"><a href="#takeaway">דרך צלחה</a></li>
-            
             </ul>
-            
             <p class="small text-muted">האיורים נוצרו בעזרת ChatGPT. הפיתוח והתוכן נעזרו בכלי בינה מלאכותית ועברו עריכה ובדיקה.</p>
             <div class="desktop-footer-credits">
-                
                 <p class="small text-muted text-start mb-0">
-                    
                     פותח במסגרת קורס <strong>תכנות 3</strong> (שלב 1) | Bootstrap 5 RTL | פונט Rubik (Google Fonts) | אייקונים: Flaticon UIcons.
-                
                 </p>
                 
-                
-            
             </div>
-            
             <div class="mobile-footer-credits small text-muted">
-                
                 <p>פותח במסגרת קורס <strong>תכנות 3</strong> בפקולטה לטכנולוגיות למידה, HIT.</p>
-                
                 <p><bdi lang="en">Bootstrap 5 RTL</bdi> · פונט <bdi lang="en">Rubik (Google Fonts)</bdi> ·
-                    
                     <bdi lang="en">Uicons by <a href="https://www.flaticon.com/uicons">Flaticon</a></bdi>
-                
                 </p>
                 
-                
-            
             </div>
-        
         </div>
-    
     </footer>
-
     <!-- Load the Bootstrap JavaScript bundle. -->
-    
     <script src="js/bootstrap.bundle.min.js"></script>
     <!-- Load the SCORM 1.2 interface and initialize the LMS connection. -->
-    
     <script src="js/scorm-api-wrapper.js"></script>
-    
-    <script src="js/scorm-init.js?v=20261212-2"></script>
+    <script src="js/scorm-init.js?v=1.0.7"></script>
     <!-- Load the main application logic. -->
-    
-    <script src="js/main.js?v=20261212-sync-1"></script>
-    
+    <script src="js/main.js?v=1.0.7"></script>
     
     <!-- Restore assessment progress after initializing the interface. -->
-    <script src="js/learning-progress.js?v=20261212-2"></script>
-    <script src="js/accessibility.js?v=20261212-1"></script>
-    <script src="js/mobile.js?v=20261213-reference-19"></script>
-
+    <script src="js/learning-progress.js?v=1.0.7"></script>
+    <script src="js/accessibility.js?v=1.0.7"></script>
+    <script src="js/mobile.js?v=1.0.7"></script>
 </body>
-
 
 </html>

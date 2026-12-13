@@ -1,835 +1,427 @@
 /* Mobile presentation only. */
-/* Define the following component appearance or responsive behavior. */
 .mobile-carousel-controls,.mobile-result-reopen { display:none; }
-/* Define the following component appearance or responsive behavior. */
 .mobile-dialog { border:2px solid #77bdcf; border-radius:20px; padding:20px; width:min(92vw,480px);  max-height:85dvh; overflow:auto; background:#fffaf0; color:#252525; }
-/* Define the following component appearance or responsive behavior. */
 .mobile-dialog::backdrop { background:#182c3b99; }
-/* Define the following component appearance or responsive behavior. */
 .mobile-dialog-close { display:block; margin-inline-end:auto; border:0; background:transparent; font-size: calc(28px * var(--unit-text-scale, 1)); }
-/* Define the following component appearance or responsive behavior. */
 @media(max-width:767.98px) {
- /* Define the following component appearance or responsive behavior. */
  .mobile-result-reopen:not([hidden]) { display:block; margin:16px auto; }
- /* Define the following component appearance or responsive behavior. */
  .hero-layout { display:grid!important; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important; gap:8px!important; text-align:right!important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-copy { min-width:0; }
- /* Define the following component appearance or responsive behavior. */
  .hero-title { font-size: calc((clamp(22px,6vw,34px)) * var(--unit-text-scale, 1)) !important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-tabletop { width:100%!important; min-height:0!important; margin:0!important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-property-cards { width:100%!important; height:auto!important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-subtitle,.hero-copy .btn { font-size: calc(12px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  .site-section { border:0!important; }
- /* Define the following component appearance or responsive behavior. */
  .site-section::before,.site-section::after { border:0!important; box-shadow:none!important; }
- /* Define the following component appearance or responsive behavior. */
  #navbarContent .nav-pawn { left:auto!important; right:4px!important; transform:translateY(calc(var(--nav-pawn-y) - 50%))!important; }
- /* Define the following component appearance or responsive behavior. */
  #navbarContent .nav-link { padding-inline-start:30px; }
- /* Define the following component appearance or responsive behavior. */
  .game-value-grid { display:flex!important; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px!important; padding:6px 0 14px; }
- /* Define the following component appearance or responsive behavior. */
  .game-value-card { flex:0 0 calc((100% - 12px)/2); min-width:0; padding:14px 10px!important; scroll-snap-align:start; }
- /* Define the following component appearance or responsive behavior. */
  .game-value-card .content-heading { font-size: calc(16px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  .game-value-card p { font-size: calc(13px * var(--unit-text-scale, 1))!important; line-height:1.55!important; }
- /* Define the following component appearance or responsive behavior. */
  .game-value-card-bulb { width:55px!important; height:auto!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-carousel-controls { display:flex; justify-content:center; gap:18px; margin-top:10px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-carousel-controls button { border:1px solid #82bdcc; background:#dceff3; border-radius:50%; width:40px; height:40px; font-size: calc(22px * var(--unit-text-scale, 1)); }
- /* Define the following component appearance or responsive behavior. */
  .category-tabs-wrapper { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px!important; }
- /* Define the following component appearance or responsive behavior. */
  .category-tab-btn { min-width:0!important; padding:8px 3px!important; font-size: calc(11px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer { display:grid!important;   margin:0!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer > * { width:auto!important; padding:0!important; min-width:0; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-scene {  min-height:0!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-face { padding:5px!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-title, #gamesCardsContainer .flip-back-title { font-size: calc(10px * var(--unit-text-scale, 1))!important; line-height:1.3!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-back-metrics { font-size: calc(9px * var(--unit-text-scale, 1))!important;  }
- /* Define the following component appearance or responsive behavior. */
  .flip-back-desc { font-size: calc(10px * var(--unit-text-scale, 1))!important; line-height:1.4!important; }
- /* Define the following component appearance or responsive behavior. */
  .flip-back-desc,#currentCategoryDescription { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
- /* Define the following component appearance or responsive behavior. */
 
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
  .simulation-feedback-box { font-size: calc(12px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  .site-footer { background:#dceff3; border:0!important; padding:25px 12px!important; }
- /* Define the following component appearance or responsive behavior. */
  .footer-links { display:flex; flex-wrap:nowrap; justify-content:center; gap:8px; }
- /* Define the following component appearance or responsive behavior. */
  .footer-links li { margin:0!important;  white-space:nowrap; }
- /* Define the following component appearance or responsive behavior. */
  .site-footer p { font-size: calc(11px * var(--unit-text-scale, 1))!important; text-align:center!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .finder-chest-area { width:100%!important; margin:0!important; }
-/* Define the following component appearance or responsive behavior. */
 }
-/* Define the following component appearance or responsive behavior. */
 @media(max-width:767.98px) {
- /* Define the following component appearance or responsive behavior. */
  .hero-banner { border-block-end:0!important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-layout { padding-block:30px!important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-copy { gap:14px!important; }
- /* Define the following component appearance or responsive behavior. */
  .hero-copy .btn { max-inline-size:100%; white-space:normal; }
- /* Define the following component appearance or responsive behavior. */
  .hero-copy .hero-cta-arrow { max-width:100%; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-back-metrics > div { grid-template-columns:1fr!important; text-align:center; padding:2px 0!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-back-title { min-block-size:0!important; padding:3px 1px!important; }
- /* Define the following component appearance or responsive behavior. */
  .simulation-stage-card { padding:14px 10px!important; }
- /* Define the following component appearance or responsive behavior. */
 
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
  .customer-quote-text { overflow:visible!important; }
- /* Define the following component appearance or responsive behavior. */
  .sim-feedback-alert { display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding:10px!important; }
- /* Define the following component appearance or responsive behavior. */
  .sim-feedback-alert .content-heading { font-size: calc(13px * var(--unit-text-scale, 1))!important; margin:0!important; }
- /* Define the following component appearance or responsive behavior. */
  .sim-feedback-alert p { font-size: calc(12px * var(--unit-text-scale, 1))!important; margin:0!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog #finderDecisionPanel { margin-top:16px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .finder-round-actions .btn { flex:1; font-size: calc(13px * var(--unit-text-scale, 1)); }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .finder-game-description { font-size: calc(13px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .finder-game-metrics { font-size: calc(11px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .box-inline-explanation { padding:8px!important; }
-/* Define the following component appearance or responsive behavior. */
 }
-/* Define the following component appearance or responsive behavior. */
 @media(max-width:767.98px) {
- /* Define the following component appearance or responsive behavior. */
 
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
-
- /* Define the following component appearance or responsive behavior. */
  .sim-feedback-alert { font-size: calc(12px * var(--unit-text-scale, 1)); }
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 .mobile-footer-credits,
-/* Define the following component appearance or responsive behavior. */
 .sim-copy-mobile,
-/* Define the following component appearance or responsive behavior. */
 .mobile-finder-pause[hidden] {
-    /* Set display for the following component. */
     display: none;
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (max-width: 767.98px) {
-    /* Define the following component appearance or responsive behavior. */
     :root {
-        /* Set --floating-tools-space for the following component. */
         --floating-tools-space: env(safe-area-inset-bottom, 0px);
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-layout {
-        /* Set column-gap for the following component. */
         column-gap: 0.375rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-brand .brand-cube-icon {
-        /* Set width for the following component. */
         width: 38px;
-        /* Set height for the following component. */
         height: 38px;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-brand .brand-title {
-        /* Set font-size for the following component. */
         font-size: 1.45rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-brand .brand-subtitle {
-        /* Set font-size for the following component. */
         font-size: 0.7rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .custom-navbar .navbar-toggler {
-        /* Set flex for the following component. */
         flex: 0 0 44px;
-        /* Set min-height for the following component. */
         min-height: 44px;
-        /* Set padding for the following component. */
         padding: 0;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .navbar-layout .floating-tools {
-        /* Set position for the following component. */
         position: static;
-        /* Set margin-inline-start for the following component. */
         margin-inline-start: auto;
-        /* Set gap for the following component. */
-        gap: 0.25rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .navbar-layout .floating-tool {
-        /* Set inline-size for the following component. */
         inline-size: 44px;
-        /* Set block-size for the following component. */
         block-size: 44px;
-        /* Set box-shadow for the following component. */
         box-shadow: none;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .navbar-layout .floating-tool-accessibility svg {
-        /* Set width for the following component. */
         width: 28px;
-        /* Set height for the following component. */
         height: 28px;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .navbar-layout .floating-tool-glossary img {
-        /* Set height for the following component. */
         height: 1.9rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) {
-        /* Set display for the following component. */
         display: grid !important;
-        /* Set grid-template-columns for the following component. */
         grid-template-columns: minmax(0, 1fr) 4rem;
-        /* Set align-items for the following component. */
         align-items: center;
-        /* Set gap for the following component. */
         gap: 0.5rem 0.75rem;
-        /* Set min-block-size for the following component. */
         min-block-size: 0;
-        /* Set padding for the following component. */
         padding: 0.65rem 0.85rem;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) #finderChestHeading {
-        /* Set font-size for the following component. */
         font-size: 1rem;
-        /* Set text-align for the following component. */
         text-align: start;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .finder-chest-loading-art {
-        /* Set inline-size for the following component. */
         inline-size: 100%;
-        /* Set margin for the following component. */
         margin: 0;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .lucky-search-loading {
-        /* Set display for the following component. */
         display: contents;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .lucky-chest-status {
-        /* Set grid-column for the following component. */
         grid-column: 1 / -1;
-        /* Set margin for the following component. */
         margin: 0;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-workspace > .finder-chest-area:not(.is-searching):not(.is-open) .lucky-chest-status:empty {
-        /* Set display for the following component. */
         display: none;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .desktop-footer-credits,
-    /* Define the following component appearance or responsive behavior. */
     .sim-copy-desktop {
-        /* Set display for the following component. */
         display: none;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .mobile-footer-credits,
-    /* Define the following component appearance or responsive behavior. */
     .sim-copy-mobile {
-        /* Set display for the following component. */
         display: block;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .site-footer .mobile-footer-credits {
-        /* Set color for the following component. */
         color: var(--text-secondary) !important;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .mobile-footer-credits p {
-        /* Set margin for the following component. */
         margin: 0.4rem 0 0;
-        /* Set line-height for the following component. */
         line-height: 1.5;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .mobile-footer-credits a {
-        /* Set color for the following component. */
         color: inherit;
-        /* Set text-decoration for the following component. */
         text-decoration: underline;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
-    .site-footer .footer-links {
-        /* Set flex-wrap for the following component. */
-        flex-wrap: nowrap;
-        /* Set gap for the following component. */
-        gap: clamp(3px, 1.4vw, 8px);
-    /* Define the following component appearance or responsive behavior. */
-    }
-
-    /* Define the following component appearance or responsive behavior. */
     .site-footer .footer-links a {
-        /* Set padding for the following component. */
         padding: 0.4rem clamp(3px, 1.15vw, 8px);
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .footer-links li {
-        /* Set font-size for the following component. */
         font-size: calc((clamp(9px, 2.6vw, 10px)) * var(--unit-text-scale, 1));
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     #gamesCardsContainer .flip-card-trigger {
-        /* Set position for the following component. */
         position: relative;
-        /* Set display for the following component. */
         display: block;
-        /* Set height for the following component. */
         height: 100%;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     #gamesCardsContainer .flip-card-face {
-        /* Set position for the following component. */
         position: absolute;
-        /* Set top for the following component. */
         top: 0;
-        /* Set right for the following component. */
         right: 0;
-        /* Set bottom for the following component. */
         bottom: 0;
-        /* Set left for the following component. */
         left: 0;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     #gamesCardsContainer .flip-card-back {
-        /* Set display for the following component. */
         display: flex;
-        /* Set flex-direction for the following component. */
         flex-direction: column;
-        /* Set justify-content for the following component. */
         justify-content: flex-start;
-        /* Set gap for the following component. */
         gap: 4px;
-        /* Set padding for the following component. */
         padding: 4px !important;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     #gamesCardsContainer .flip-back-desc {
-        /* Set display for the following component. */
         display: -webkit-box;
-        /* Set -webkit-box-orient for the following component. */
         -webkit-box-orient: vertical;
-        /* Set -webkit-line-clamp for the following component. */
         -webkit-line-clamp: 2;
-        /* Set flex for the following component. */
         flex: 0 0 auto;
-        /* Set padding-inline for the following component. */
         padding-inline: 1px;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     #gamesCardsContainer .flip-back-metrics {
-        /* Set display for the following component. */
         display: grid;
-        /* Set gap for the following component. */
         gap: 0 !important;
-        /* Set padding for the following component. */
         padding: 0;
-        /* Set line-height for the following component. */
         line-height: 1.15;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     #gamesCardsContainer .flip-back-metrics > div {
-        /* Set gap for the following component. */
         gap: 1px;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .simulation-stage-card .simulation-customer-request {
-        /* Set padding-inline for the following component. */
         padding-inline: 12px;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .customer-quote-text {
-        /* Set font-size for the following component. */
         font-size: calc(13px * var(--unit-text-scale, 1)) !important;
-        /* Set line-height for the following component. */
         line-height: 1.4 !important;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .mobile-dialog-close {
-        /* Set margin-inline for the following component. */
         margin-inline: 0 auto;
-        /* Set line-height for the following component. */
         line-height: 1;
         
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .finder-chest-front {
-        /* Set top for the following component. */
         top: 0;
-        /* Set right for the following component. */
         right: 0;
-        /* Set bottom for the following component. */
         bottom: 0;
-        /* Set left for the following component. */
         left: 0;
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .mobile-dialog #rerollFinderGame::before {
-        /* Set content for the following component. */
         content: "← ";
-    /* Define the following component appearance or responsive behavior. */
     }
 
-    /* Define the following component appearance or responsive behavior. */
     .mobile-finder-pause {
-        /* Set margin-block-start for the following component. */
         margin-block-start: 8px;
-        /* Set font-size for the following component. */
         font-size: calc(13px * var(--unit-text-scale, 1));
-    /* Define the following component appearance or responsive behavior. */
     }
-/* Define the following component appearance or responsive behavior. */
 }
 
 /* Shelf: five compact covers with readable details on mobile. */
-/* Define the following component appearance or responsive behavior. */
 @media (max-width: 767.98px) {
- /* Define the following component appearance or responsive behavior. */
  #on-the-shelves .site-container { padding-inline:12px; }
- /* Define the following component appearance or responsive behavior. */
  #on-the-shelves .section-intro { margin-bottom:18px; }
- /* Define the following component appearance or responsive behavior. */
  #on-the-shelves .site-container > br { display:none; }
- /* Define the following component appearance or responsive behavior. */
  #on-the-shelves .category-tabs-wrapper {  margin:0 0 18px; }
- /* Define the following component appearance or responsive behavior. */
- #on-the-shelves .category-tab-btn {  border-width:2px; border-radius:10px;  line-height:1.3; }
- /* Define the following component appearance or responsive behavior. */
+ #on-the-shelves .category-tab-btn { border-radius:10px;  line-height:1.3; }
  #categoryHeaderInline { margin-bottom:16px; }
- /* Define the following component appearance or responsive behavior. */
  #currentCategoryTitle { font-size: calc(18px * var(--unit-text-scale, 1)); margin-bottom:6px!important; }
- /* Define the following component appearance or responsive behavior. */
  #currentCategoryDescription { white-space:normal; text-wrap:pretty; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer {  align-items:stretch; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-trigger { border-radius:9px; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-front { display:grid;    box-shadow:0 2px 4px #19181414; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-title { width:100%; min-block-size:0!important; height:100%;  line-height:1.2!important; overflow-wrap:normal;  }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-img-wrapper { width:100%!important; height:100%!important; min-height:0!important; aspect-ratio:auto; border-radius:0; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-img { object-fit:contain!important; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-hint {  padding:0!important; white-space:nowrap; }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-hint i { display:none; }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog .flip-card-back { display:flex; flex-direction:column; gap:16px; padding:0; background:transparent; border:0; box-shadow:none; transform:none; }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog .flip-back-title { background:var(--category-ink); color:var(--category-title-color,#191814);  padding:12px; min-height:0; }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog .flip-back-desc { display:block; font-size: calc(16px * var(--unit-text-scale, 1))!important; line-height:1.65!important; padding:0; }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog .flip-back-metrics { font-size: calc(15px * var(--unit-text-scale, 1)); }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog .flip-back-metrics > div { padding:10px 0; }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog { text-align:start; }
-/* Define the following component appearance or responsive behavior. */
 }
-/* Define the following component appearance or responsive behavior. */
 @media (max-width:767.98px) {
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-hint { font-size:0!important; }
-/* Define the following component appearance or responsive behavior. */
 }
 /* Room for readable game covers and category labels on phones. */
-/* Define the following component appearance or responsive behavior. */
 @media (max-width:767.98px) {
- /* Define the following component appearance or responsive behavior. */
  #on-the-shelves .category-tabs-wrapper {
-  /* Set grid-template-columns for the following component. */
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  /* Set gap for the following component. */
   gap:10px!important;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #on-the-shelves .category-tab-btn {
-  /* Set min-height for the following component. */
   min-height:48px;
-  /* Set padding for the following component. */
   padding:10px 8px!important;
-  /* Set font-size for the following component. */
   font-size: calc(14px * var(--unit-text-scale, 1))!important;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer {
-  /* Set grid-template-columns for the following component. */
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  /* Set gap for the following component. */
   gap:14px!important;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-scene {
-  /* Set height for the following component. */
   height:clamp(215px,58vw,300px)!important;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-front {
-  /* Set grid-template-rows for the following component. */
   grid-template-rows:3em minmax(0,1fr) 24px;
-  /* Set padding for the following component. */
   padding:8px!important;
-  /* Set gap for the following component. */
   gap:10px!important;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-card-title {
-  /* Set font-size for the following component. */
   font-size: calc((clamp(14px,3.7vw,18px)) * var(--unit-text-scale, 1)) !important;
-  /* Set padding for the following component. */
   padding:6px!important;
-  /* Set border-radius for the following component. */
   border-radius:6px!important;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #gamesCardsContainer .flip-hint::after {
-  /* Set content for the following component. */
   content:'לפרטי המשחק';
-  /* Set font-size for the following component. */
   font-size: calc(13px * var(--unit-text-scale, 1));
- /* Define the following component appearance or responsive behavior. */
  }
-/* Define the following component appearance or responsive behavior. */
 }
-/* Define the following component appearance or responsive behavior. */
 .mobile-value-carousel { display:contents; }
-/* Define the following component appearance or responsive behavior. */
 .mobile-carousel-position { display:none; }
-/* Define the following component appearance or responsive behavior. */
 @media (max-width:767.98px) {
  /* A single complete card, with its navigation on either side. */
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel {
-  /* Set display for the following component. */
   display:grid;
-  /* Set grid-template-columns for the following component. */
   grid-template-columns:40px minmax(0,1fr) 40px;
-  /* Set align-items for the following component. */
   align-items:center;
-  /* Set gap for the following component. */
   gap:8px;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-grid {
-  /* Set grid-column for the following component. */
   grid-column:2;
-  /* Set grid-row for the following component. */
   grid-row:1;
-  /* Set min-width for the following component. */
   min-width:0;
-  /* Set gap for the following component. */
   gap:0!important;
-  /* Set padding for the following component. */
   padding:0!important;
-  /* Set scrollbar-width for the following component. */
   scrollbar-width:none;
-  /* Set overscroll-behavior-inline for the following component. */
   overscroll-behavior-inline:contain;
-  /* Set scroll-snap-type for the following component. */
   scroll-snap-type:x mandatory;
-  /* Set border-radius for the following component. */
   border-radius:16px;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-grid::-webkit-scrollbar { display:none; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card {
-  /* Set flex for the following component. */
   flex:0 0 100%;
-  /* Set box-sizing for the following component. */
   box-sizing:border-box;
-  /* Set scroll-snap-align for the following component. */
   scroll-snap-align:center;
-  /* Set padding for the following component. */
   padding:20px 14px!important;
-  /* Set min-height for the following component. */
   min-height:265px;
-  /* Set justify-content for the following component. */
   justify-content:center;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card .content-heading {  margin-bottom:12px; text-wrap:balance; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card p {   text-wrap:pretty; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card-bulb { width:70px!important; height:80px!important; margin-bottom:14px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .mobile-carousel-controls { display:contents; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .mobile-carousel-controls button { grid-row:1; width:40px; height:44px; margin:0; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .mobile-carousel-controls button:first-child { grid-column:1; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .mobile-carousel-controls button:last-child { grid-column:3; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-carousel-controls button:disabled { opacity:.35; cursor:default; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-carousel-position { display:block; grid-column:1 / -1; margin:4px 0 0; text-align:center; font-size: calc(12px * var(--unit-text-scale, 1)); color:var(--text-secondary); }
  /* Move the information buttons below the artwork so labels have room. */
- /* Define the following component appearance or responsive behavior. */
  #box-secret .game-box-visual { display:grid; width:min(100%,360px); gap:16px; }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-lens {
-  /* Set position for the following component. */
   position:static;
-  /* Set transform for the following component. */
   transform:none;
-  /* Set width for the following component. */
   width:100%;
-  /* Set grid-template-columns for the following component. */
   grid-template-columns:repeat(3,minmax(0,1fr));
-  /* Set gap for the following component. */
   gap:8px;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-lens button {
-  /* Set grid-template-columns for the following component. */
   grid-template-columns:auto 1fr;
-  /* Set grid-template-rows for the following component. */
   grid-template-rows:auto auto;
-  /* Set column-gap for the following component. */
   column-gap:6px;
-  /* Set row-gap for the following component. */
   row-gap:3px;
-  /* Set min-height for the following component. */
   min-height:70px;
-  /* Set padding for the following component. */
   padding:10px 6px;
-  /* Set border-radius for the following component. */
   border-radius:12px;
-  /* Set box-shadow for the following component. */
   box-shadow:0 2px 4px #19181412;
- /* Define the following component appearance or responsive behavior. */
  }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-tile-icon { width:20px; height:20px; }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-tile-value { font-size: calc(18px * var(--unit-text-scale, 1)); line-height:1.2; }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-tile-label { grid-column:1 / -1; font-size: calc(12px * var(--unit-text-scale, 1)); line-height:1.4; white-space:normal; text-wrap:balance; }
  /* Consistent spacing and natural text flow across the mobile page. */
- /* Define the following component appearance or responsive behavior. */
  .site-section { padding-block:32px; }
- /* Define the following component appearance or responsive behavior. */
  .section-intro { margin-bottom:22px; }
- /* Define the following component appearance or responsive behavior. */
  .section-title {   text-wrap:balance; }
- /* Define the following component appearance or responsive behavior. */
  .section-intro p { line-height:1.65!important; text-wrap:pretty; }
- /* Define the following component appearance or responsive behavior. */
  .hero-copy { overflow-wrap:break-word; }
- /* Define the following component appearance or responsive behavior. */
  #takeawayForm { padding:16px!important; }
- /* Define the following component appearance or responsive behavior. */
  #takeawayForm .form-label { font-size: calc(14px * var(--unit-text-scale, 1)); line-height:1.5; }
- /* Define the following component appearance or responsive behavior. */
  #takeawayForm .radio-pill-label { white-space:normal; line-height:1.45; padding:10px 6px; }
- /* Define the following component appearance or responsive behavior. */
  #takeawayForm input { font-size: calc(16px * var(--unit-text-scale, 1))!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog { overscroll-behavior:contain; padding:16px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog-close { min-inline-size:44px; min-block-size:44px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog :is(p,li) { overflow-wrap:break-word; text-wrap:pretty; }
- /* Define the following component appearance or responsive behavior. */
  :is(.mobile-carousel-controls button,.hotspot-lens button):focus-visible { outline:3px solid #2383ac; outline-offset:3px; }
-/* Define the following component appearance or responsive behavior. */
 }
-/* Define the following component appearance or responsive behavior. */
 @media (max-width:359.98px) {
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel { grid-template-columns:36px minmax(0,1fr) 36px; gap:5px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .mobile-carousel-controls button { width:36px; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card { padding:16px 10px!important; }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-lens { gap:5px; }
- /* Define the following component appearance or responsive behavior. */
  #box-secret .hotspot-tile-label { font-size: calc(11px * var(--unit-text-scale, 1)); }
-/* Define the following component appearance or responsive behavior. */
 }
 /* Mobile type scale: section heading, card heading, reading text, metadata. */
-/* Define the following component appearance or responsive behavior. */
 @media (max-width:767.98px) {
- /* Define the following component appearance or responsive behavior. */
  .section-title { font-size:calc(28px * var(--unit-text-scale,1)); font-weight:800; line-height:1.25; letter-spacing:normal; margin-bottom:10px!important; }
- /* Define the following component appearance or responsive behavior. */
  .section-intro p,.game-value-subtitle { font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; font-weight:400; max-inline-size:32ch; margin-inline:auto; text-wrap:pretty; }
- /* Define the following component appearance or responsive behavior. */
  #currentCategoryTitle,.finder-workspace-header .content-heading { font-size:calc(19px * var(--unit-text-scale,1)); font-weight:700; line-height:1.35; }
- /* Define the following component appearance or responsive behavior. */
  #currentCategoryDescription { display:block; overflow:visible; font-size:calc(14px * var(--unit-text-scale,1))!important; line-height:1.6!important; color:var(--text-secondary); }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card .content-heading { font-size:calc(19px * var(--unit-text-scale,1))!important; line-height:1.35; font-weight:700; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-value-carousel .game-value-card p { font-size:calc(15px * var(--unit-text-scale,1))!important; line-height:1.65!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog :is(.box-inline-explanation .content-heading,.finder-game-title) { font-size:calc(21px * var(--unit-text-scale,1)); line-height:1.35; margin-bottom:14px!important; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .box-bullet-heading { font-size:calc(14px * var(--unit-text-scale,1)); font-weight:700; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .box-inline-bullets { padding-inline-start:18px; font-size:calc(15px * var(--unit-text-scale,1)); line-height:1.65; }
- /* Define the following component appearance or responsive behavior. */
  .mobile-dialog .box-inline-bullets li + li { margin-top:12px; }
- /* Define the following component appearance or responsive behavior. */
  .shelf-detail-dialog .flip-back-title { font-size:calc(21px * var(--unit-text-scale,1)); }
- /* Define the following component appearance or responsive behavior. */
  #simulationQuestionNumber { font-size: calc(12px * var(--unit-text-scale, 1)); font-weight:500!important; color:var(--text-secondary); }
- /* Define the following component appearance or responsive behavior. */
  #simulationScenario > .content-heading,#simulationFinalHeading { font-size:calc(18px * var(--unit-text-scale,1)); line-height:1.4; }
- /* Define the following component appearance or responsive behavior. */
  #participantFitScenario,.custom-check-card .form-check-label { font-size:calc(14px * var(--unit-text-scale,1)); line-height:1.6; }
- /* Define the following component appearance or responsive behavior. */
  #participantFitHeading { font-size:calc(16px * var(--unit-text-scale,1)); line-height:1.5; }
- /* Define the following component appearance or responsive behavior. */
  .finder-game-description { line-height:1.6; }
-/* Define the following component appearance or responsive behavior. */
 }
 
-/* Define the following component appearance or responsive behavior. */
 @media (max-width:767.98px) {
-    /* Define the following component appearance or responsive behavior. */
     .navbar-layout .floating-tools .floating-tool-glossary img {
-        /* Define the following component appearance or responsive behavior. */
-        width: 3.5rem;
-        /* Define the following component appearance or responsive behavior. */
-        height: 3.5rem;
-        /* Define the following component appearance or responsive behavior. */
         max-width: none;
     }
 }
@@ -1219,7 +811,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
 
 /* Adapt the new hero to mobile while preserving readable live text. */
 @media(max-width:767.98px){
- #hero .hero-layout {display:grid!important; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important; min-height:300px; padding:30px 16px!important; gap:0!important;}
+ #hero .hero-layout {display:grid!important; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important; min-height:300px; padding:30px 16px!important;}
  #hero .hero-copy {grid-column:1;grid-row:1;gap:12px!important;}
  #hero .hero-title {font-size:calc(clamp(20px,5.2vw,30px) * var(--unit-text-scale,1))!important;}
  #hero .hero-intro .hero-subtitle {font-size:calc(13px * var(--unit-text-scale,1))!important;}
@@ -1228,24 +820,21 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
  #hero .hero-reference-art {position:absolute;width:100%;height:auto;min-height:100%;left:0;top:0;overflow:visible;}
  #hero #scormConnectionNotice {font-size:calc(11px * var(--unit-text-scale,1));}
  html[data-large-text] #hero .hero-layout {grid-template-columns:1fr!important;}
- html[data-large-text] #hero .hero-copy {grid-column:1; padding-block-start:120px;}
+ html[data-large-text] #hero .hero-copy {grid-column:1;}
  html[data-large-text] #hero .hero-tabletop {opacity:.25;}
 }
 
 /* Display the dice beside the text on mobile, without desktop cards. */
 @media(max-width:767.98px){
  #hero .hero-desktop-art {display:none!important;}
- #hero .hero-mobile-art {display:block!important;position:relative!important;inset:auto!important;grid-column:2!important;grid-row:1!important;height:auto!important;width:100%!important;align-self:center;opacity:1;}
- #hero .hero-mobile-art .hero-reference-art {position:static;width:100%;height:auto;min-height:0;overflow:hidden;}
- html[data-large-text] #hero .hero-mobile-art {grid-column:1!important;grid-row:2!important;max-width:170px!important;justify-self:center;}
+ #hero .hero-mobile-art {display:block!important;align-self:center;opacity:1;}
  html[data-large-text] #hero .hero-copy {padding-block-start:0;}
 }
 
 /* Mobile hero shows only the dice, with the text and all controls still accessible. */
 @media(max-width:767.98px){
  #hero .hero-mobile-art .hero-reference-art {position:absolute;width:0;height:0;min-height:0;overflow:hidden;}
- #hero .hero-mobile-die {display:block;width:100%;height:auto;}
- #hero .hero-mobile-art {overflow:visible!important;}
+ #hero .hero-mobile-die {display:block;}
  #client-simulation .simulation-stage-card {border-radius:14px;}
  #simulationReveal {max-width:100%;transform:none;}
 }
@@ -1254,7 +843,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
 @media (max-width: 767.98px) {
  html[data-large-text] #hero .hero-layout {grid-template-columns:minmax(0,1fr)!important;gap:16px!important;min-height:0;padding-block:24px!important;}
  html[data-large-text] #hero .hero-copy {min-width:0;width:100%;padding:0;}
- html[data-large-text] #hero .hero-mobile-art {opacity:1;max-width:170px!important;}
+ html[data-large-text] #hero .hero-mobile-art {opacity:1;}
  html[data-large-text] :is(.site-container,.section-intro,.hero-copy,.form-section-box,.simulation-stage-card,.simulation-answer-grid,.finder-workspace,.finder-numeric-group,.finder-choice-grid,.custom-check-card) {min-width:0;max-width:100%;box-sizing:border-box;}
  html[data-large-text] :is(.section-intro p,.content-heading,.customer-quote-text,.form-label,.form-check-label,.radio-pill-label,.simulation-reveal-action,.finder-game-description,.flip-card-title,.flip-hint) {white-space:normal!important;overflow-wrap:break-word;line-height:1.5;}
  html[data-large-text] #on-the-shelves .category-tabs-wrapper {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
@@ -1382,35 +971,33 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
 .shelf-carousel-arrow {display:none;}
 @media(max-width:767.98px){
  #hero {max-width:100%;overflow:visible;}
- #hero .hero-banner {background-image:none!important;background-color:#faf0e5;overflow:visible;border-radius:8px;box-shadow:none;}
- #hero .hero-layout {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:12px!important;padding:26px 16px!important;align-items:center;}
- #hero .hero-copy {min-width:0;display:contents;}
- #hero .hero-title {grid-column:1;grid-row:1;font-size:calc(clamp(22px,6vw,34px)*var(--unit-text-scale,1))!important;align-self:center;overflow-wrap:break-word;}
- #hero .hero-mobile-art {grid-column:2!important;grid-row:1!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%!important;pointer-events:auto;overflow:visible!important;}
+ #hero .hero-banner {background-image:none!important;background-color:#faf0e5;overflow:visible;border-radius:8px;}
+ #hero .hero-layout {grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:12px!important;padding:26px 16px!important;align-items:center;}
+ #hero .hero-copy {min-width:0;}
+ #hero .hero-title {font-size:calc(clamp(22px,6vw,34px)*var(--unit-text-scale,1))!important;align-self:center;}
+ #hero .hero-mobile-art {position:relative!important;inset:auto!important;height:auto!important;pointer-events:auto;}
  #hero .hero-mobile-art::after {content:none!important;}
  #hero .hero-mobile-art .hero-reference-art {position:absolute!important;width:0!important;height:0!important;}
  #hero .hero-intro,#hero .custom-btn-primary,#hero #scormConnectionNotice,#hero #scormLearnerGreeting {grid-column:1/-1;min-width:0;max-width:100%;justify-self:start;}
- #hero #scormConnectionNotice {width:100%;height:auto;}
- #hero .reference-die {position:relative;width:100%;max-width:180px;margin:auto;}
- #hero .reference-die summary {display:block;position:relative;list-style:none;cursor:pointer;padding-bottom:10px;}
+ #hero #scormConnectionNotice {width:100%;}
+ #hero .reference-die {position:relative;width:100%;margin:auto;}
+ #hero .reference-die summary {display:block;list-style:none;cursor:pointer;padding-bottom:10px;}
  #hero .reference-die summary::-webkit-details-marker {display:none;}
  #hero .reference-die summary:focus-visible {outline:3px solid #292318;outline-offset:3px;border-radius:8px;}
  #hero .hero-mobile-die {width:100%;height:auto;overflow:visible;}
- #hero .dice-action {display:block;width:fit-content;margin:-30% auto 0;position:relative;padding:4px 8px;border:1px solid #90521b;border-radius:999px;background:#fff2d9;color:#452908;font-size:calc(12px*var(--unit-text-scale,1));font-weight:700;text-align:center;}
+ #hero .dice-action {display:block;width:fit-content;margin:-30% auto 0;padding:4px 8px;border:1px solid #90521b;border-radius:999px;background:#fff2d9;color:#452908;font-size:calc(12px*var(--unit-text-scale,1));font-weight:700;text-align:center;}
  #hero .reference-die-games {display:flex;justify-content:center;gap:4px;padding:8px 0;}
- #hero .reference-die-games img {width:30%;height:auto;object-fit:contain;}
+ #hero .reference-die-games img {object-fit:contain;}
  
  #box-secret .hotspot-lens button {border:2px solid #78bb55;background:#fff;border-radius:12px;}
  #box-secret .game-box-visual {max-width:100%;margin-inline:auto;}
  #simulationRevealPanel:not([hidden]) {padding:24px 10px;overflow:visible;}
  html:not([data-large-text]) #simulationReveal {width:94%;max-width:100%;height:auto;min-height:180px;background:#ff9f32;transform:rotate(-2deg);margin-inline:auto;}
- #takeaway .finder-workspace {background:#f8e6aa;}
  #takeaway .finder-numeric-group {grid-template-columns:minmax(0,1fr)!important;}
  #takeaway .finder-step-controls {justify-content:flex-start;}
  .site-footer {background:#f7f1e7!important;}
  .site-footer .footer-brand {direction:ltr;}
  .site-footer .footer-brand .brand-title {direction:rtl;}
- .site-footer .footer-links {justify-content:center;gap:6px;}
 }
 @media(min-width:360px) and (max-width:767.98px){
  html:not([data-large-text]) .shelf-carousel {display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:5px;}
@@ -1422,12 +1009,10 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
  html:not([data-large-text]) .shelf-carousel #gamesCardsContainer .flip-card-scene {height:clamp(178px,47vw,255px)!important;}
 }
 @media(max-width:359.98px){
- #hero .hero-layout {grid-template-columns:minmax(0,1fr)!important;}
  #hero .hero-title {grid-column:1;grid-row:1;}
- #hero .hero-mobile-art {grid-column:1!important;grid-row:2!important;max-width:140px!important;justify-self:center;}
+ #hero .hero-mobile-art {max-width:140px!important;justify-self:center;}
 }
 @media(max-width:767.98px){
- html[data-large-text] #hero .hero-layout {grid-template-columns:minmax(0,1fr)!important;}
- html[data-large-text] #hero .hero-mobile-art {grid-column:1!important;grid-row:2!important;max-width:170px!important;justify-self:center;}
+ html[data-large-text] #hero .hero-mobile-art {max-width:170px!important;justify-self:center;}
  html[data-large-text] #simulationReveal {transform:none;}
 }
