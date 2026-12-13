@@ -875,14 +875,6 @@ function initUnitAccessibility() {
         }
     });
 
-    navbar.addEventListener("keydown", event => {
-        if (event.key === "Escape" && menu.classList.contains("show")) {
-            event.preventDefault();
-            window.bootstrap.Collapse.getInstance(menu)?.hide();
-            menuToggle.focus({ preventScroll: true });
-        }
-    });
-
     menu.addEventListener("click", function (event) {
         if (menu.classList.contains("show") && event.target.closest("a[href^='#']")) {
             window.bootstrap.Collapse.getInstance(menu)?.hide();
