@@ -435,7 +435,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
 
 @media (max-width: 767.98px) {
     #simulationOptionsRow {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         justify-content: start;
         min-inline-size: 0;
         max-inline-size: 100%;
@@ -451,7 +451,7 @@ html[data-large-text] :is(.customer-quote-text, .sim-metrics-list, .radio-pill-l
         max-inline-size: 100%;
         margin-inline: auto;
         gap: .65rem !important;
-        padding: .4rem !important;
+        padding: .75rem !important;
     }
     /* Use readable names and allow long names to wrap naturally. */
     .simulation-stage-card .sim-card-title {
