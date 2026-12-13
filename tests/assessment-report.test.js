@@ -42,7 +42,20 @@
     // Choose the next step from the current state.
     if (writes['cmi.core.score.raw'] !== '80' || writes['cmi.core.lesson_status'] !== 'failed') throw Error('Mandatory gate failed');
     // Choose the next step from the current state.
-    if (writes['cmi.comments'] !== 'טעות בשאלת התאמת מספר המשתתפים') throw Error('Failure reason missing');
+    if (!writes['cmi.comments'].includes('טעות בשאלת התאמת מספר המשתתפים')) throw Error('Failure reason missing');
+    const detail = 'cmi.interactions.6.';
+    if (writes[detail + 'type'] !== 'fill-in' || writes[detail + 'result'] !== 'wrong') throw Error('Readable report row missing');
+    if (!writes[detail + 'student_response'].includes('שאלת חובה') ||
+        !writes[detail + 'student_response'].includes('הגיל והזמן מתאימים') ||
+        !writes[detail + 'student_response'].includes('שאלת החובה נכשלה')) throw Error('Hebrew question, answer or failure explanation missing');
+    if (!writes[detail + 'correct_responses.0.pattern'].includes('כל ששת המשתתפים')) throw Error('Readable correct answer missing');
+    for (const choice of ['recommend', 'search', 'take-turns']) {
+        const readable = buildParticipantFitExplanation(choice);
+        if (readable.response.length > 255 || readable.correct.length > 255) throw Error('Readable report exceeds SCORM 1.2 limit');
+    }
+    prepare('take-turns');
+    attemptScormInteractionReport();
+    if (!writes[detail + 'student_response'].includes('שניים ימתינו') || writes[detail + 'result'] !== 'wrong') throw Error('Alternative mandatory failure not explained');
     // Apply the next step of the current operation.
     prepare("search", 2);
     // Apply the next step of the current operation.
@@ -80,7 +93,7 @@
     // Choose the next step from the current state.
     if (!learningUnitState.finalScoreSaved || !controls.retryAssessmentReport.hidden) throw Error('Retry failed');
     // Choose the next step from the current state.
-    if (learningUnitState.interactionIndices.size !== 6) throw Error('Retry duplicated assessment interactions');
+    if (learningUnitState.interactionIndices.size !== 7) throw Error('Retry duplicated assessment interactions');
     // Return the result to the caller.
     return 'Assessment reporting passed: grades, mandatory gate, failure reason, read-only mode and retry';
 // Finish the current block or data structure.

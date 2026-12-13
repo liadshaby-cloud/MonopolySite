@@ -1384,6 +1384,8 @@ function resetLuckyChest() {
     finderLoadingTimer = null;
     document.getElementById("finderLoadingGame").innerHTML = "";
     document.getElementById("finderDecisionPanel").hidden = true;
+    document.getElementById("finderDecisionOutput").innerHTML = "";
+    document.getElementById("finderDynamicOutput").innerHTML = "";
     finderRevealSequence++;
     const chest = document.getElementById("finderLuckyChest");
     showFinderStockQuestion();
@@ -1524,38 +1526,13 @@ function findBestMatchingGame(ageNum, playersNum, desiredDuration, desiredCatego
     const durationFits = game => desiredDuration === "unlimited" || game.durationBucket === desiredDuration;
     const categoryGames = gamesCatalog.filter(function (g) {
         return g.category === desiredCategory && g.showOnShelf !== false &&
+            ageNum >= g.minAge && playersNum >= g.minPlayers && playersNum <= g.maxPlayers &&
+            durationFits(g) &&
             !excludedIds.has(g.id) && (excludedIds.size === 0 || g.inStock);
     });
     if (!categoryGames.length) return null;
-
-    // Score each game in the requested category by how closely it matches players, age, and duration
-    let bestGame = categoryGames[0];
-    let bestScore = -1;
-
-    for (let i = 0; i < categoryGames.length; i++) {
-        const game = categoryGames[i];
-        let score = 0;
-
-        const playersFit = playersNum >= game.minPlayers && playersNum <= game.maxPlayers;
-        const ageFit = ageNum >= game.minAge;
-
-        if (playersFit) score += 4;
-        if (ageFit) score += 3;
-        if (durationFits(game)) score += 3;
-
-        if (score > bestScore) {
-            bestScore = score;
-            bestGame = game;
-        }
-    }
-
-    const isExactFit =
-        playersNum >= bestGame.minPlayers &&
-        playersNum <= bestGame.maxPlayers &&
-        ageNum >= bestGame.minAge &&
-        durationFits(bestGame);
-
-    return buildFinderMatch(bestGame, isExactFit);
+    // Every result must meet all requested criteria, including later stock searches.
+    return buildFinderMatch(categoryGames[0], true);
 }
 
 function buildFinderMatch(bestGame, isExactFit = false) {
@@ -1721,11 +1698,15 @@ async function renderFinderResult(criteria, matchResult, shownIds = new Set()) {
     finderLoadingTimer = null;
     document.getElementById("finderLoadingGame").innerHTML = "";
     chest.classList.remove("is-searching");
-    if (!matchResult?.primaryGame) {
+    if (!matchResult?.primaryGame || !matchResult.isExactFit) {
         chest.setAttribute("aria-busy", "false");
-        status.textContent = "לא נמצא משחק מתאים. נסו לשנות את פרטי החיפוש.";
+        status.textContent = "לא נמצא משחק שמתאים לכל הנתונים שהזנתם. חזרו לחיפוש ושנו את ההעדפות.";
         submitButton.disabled = false;
         document.getElementById("findGameBtnLabel").textContent = "מציאת המשחק";
+        document.getElementById("finderDecisionPanel").hidden = false;
+        document.getElementById("editFinderBtn").classList.remove("d-none");
+        status.setAttribute("tabindex", "-1");
+        status.focus({ preventScroll: true });
         return;
     }
     chest.classList.add("is-open");
@@ -1736,14 +1717,10 @@ async function renderFinderResult(criteria, matchResult, shownIds = new Set()) {
     const output = document.getElementById("finderDynamicOutput");
 
     const primary = matchResult.primaryGame;
-    const catMeta = categoriesMeta[primary.category];
-
     const timeExplanation = criteria?.desiredDuration === "unlimited"
         ? " לא הוגדרה מגבלת זמן."
         : " המשחק מתאים גם למסגרת הזמן המבוקשת.";
-    const fitExplanation = !criteria ? "" : matchResult.isExactFit
-        ? `התאמה מלאה! המשחק מתאים לגיל ${criteria.ageNum} (דירוג +${primary.minAge}) ול-${criteria.playersNum} משתתפים (טווח ${formatPlayerRange(primary)}).${timeExplanation}`
-        : `זהו המשחק הקרוב ביותר בקטגוריית ${catMeta.shortName} לנתונים שהזנתם. שימו לב על הקופסה שנתוני המשחק: משתתפים ${formatPlayerRange(primary)}, גיל +${primary.minAge} ומשך ${primary.durationMinutes} דקות.`;
+    const fitExplanation = !criteria ? "" : `התאמה מלאה! המשחק מתאים לגיל ${criteria.ageNum} (דירוג +${primary.minAge}) ול-${criteria.playersNum} משתתפים (טווח ${formatPlayerRange(primary)}).${timeExplanation}`;
 
     const seen = new Set(shownIds);
     seen.add(primary.id);
@@ -1795,6 +1772,19 @@ async function renderFinderResult(criteria, matchResult, shownIds = new Set()) {
 // ============================================================================
 // SCORM 1.2 - Milestone 3: detailed interactions and final score/status
 // ============================================================================
+function buildParticipantFitExplanation(choice) {
+    const answers = {
+        recommend: "נמליץ על המשחק כי הגיל והזמן מתאימים",
+        search: "נחפש משחק שמתאים לכל ששת המשתתפים",
+        "take-turns": "נמליץ על המשחק ושניים ימתינו לתורם"
+    };
+    const question = "שאלת חובה: משחק ל-6 משתתפים, אך האריזה מתאימה ל-2-4.";
+    const correct = `${question} תשובה: ${answers.search}. נכון: כולם צריכים לשחק יחד.`;
+    const response = choice === "search" ? correct
+        : `${question} תשובה: ${answers[choice] || "לא נבחרה תשובה"}. שגוי: המשחק אינו מתאים לכל המשתתפים; שאלת החובה נכשלה.`;
+    return {response, correct};
+}
+
 function attemptScormInteractionReport() {
     const state = learningUnitState;
     const answer = state.simulationSummary;
@@ -1827,6 +1817,11 @@ function attemptScormInteractionReport() {
 
     rows.push({id: "kubiya.takeaway.participant-fit", type: "choice", response: answer.participantFit,
         correct: "search", result: requiredAnswerProvided ? "correct" : "wrong"});
+    // SCORM 1.2 has no interaction description field. A supplementary fill-in
+    // row exposes the scenario, chosen answer and explanation in Moodle's report.
+    const explanation = buildParticipantFitExplanation(answer.participantFit);
+    rows.push({id: "kubiya.takeaway.participant-fit.explanation", type: "fill-in",
+        ...explanation, result: requiredAnswerProvided ? "correct" : "wrong"});
 
     try {
         writeScormInteractions(api, rows, state.interactionIndices);
@@ -1839,7 +1834,7 @@ function attemptScormInteractionReport() {
             ["cmi.core.lesson_status", lessonStatus],
             ["cmi.core.exit", "logout"]
         ];
-        finalFields.unshift(["cmi.comments", failureReason]);
+        finalFields.unshift(["cmi.comments", failureReason ? `${failureReason}. ${explanation.response}\nהתשובה הנכונה: ${explanation.correct}` : ""]);
         for (const [name, value] of finalFields) {
             if (api.set(name, value) !== true) throw new Error("SCORM write failed: " + name);
         }
